@@ -116,11 +116,41 @@ export function formatTokenFraction(tokenCount, contextWindowSize) {
 }
 
 /**
+ * Strips C0 and C1 control characters from payload-supplied text. Agent names
+ * and effort labels come from agent files and plugins; an embedded escape
+ * sequence must not be able to repaint the terminal or forge a segment. The
+ * range is built from character codes so the source holds no literal control
+ * character, and it uses no Node API, which a mod's hook module does not have.
+ * This restores the stripping that the deleted `subagent-statusline.mjs` did.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function sanitizeDisplayText(text) {
+  const controlChars = new RegExp(
+    "[" +
+      String.fromCharCode(0) +
+      "-" +
+      String.fromCharCode(31) +
+      String.fromCharCode(127) +
+      "-" +
+      String.fromCharCode(159) +
+      "]",
+    "g",
+  );
+  return text.replace(controlChars, "");
+}
+
+/**
  * @param {unknown} effort an effort level string, or a numeric token budget.
- * @returns {string | null}
+ * @returns {string | null} the effort text with control characters removed, or
+ *   null when nothing usable is left.
  */
 export function formatEffort(effort) {
-  if (typeof effort === "string" && effort.length > 0) return effort;
+  if (typeof effort === "string") {
+    const clean = sanitizeDisplayText(effort);
+    return clean.length > 0 ? clean : null;
+  }
   if (typeof effort === "number" && Number.isFinite(effort))
     return formatTokenCount(effort);
   return null;
@@ -149,13 +179,17 @@ export function renderAgentRow(props, env) {
     contextWindowSize,
     columns,
   } = /** @type {Record<string, unknown>} */ (props);
-  const label =
+  const rawLabel =
     typeof name === "string" && name.length > 0
       ? name
       : typeof type === "string" && type.length > 0
         ? type
         : null;
-  if (label === null) return null;
+  if (rawLabel === null) return null;
+  // The label is attacker-influenced text (an agent's name), so it is cleaned
+  // before it reaches the terminal; a label that cleans to nothing is no label.
+  const label = sanitizeDisplayText(rawLabel);
+  if (label.length === 0) return null;
 
   const palette = resolvePalette(env);
   const segments = [label];
