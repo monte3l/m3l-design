@@ -23,7 +23,7 @@ Written 2026-11-29 by `/customize` (adopt mode, inventory schema 6, m3l-groundwo
   - `worktrees`: `repair-core-bare.mjs`.
 - **Status line theme question:** not asked. The rule skips it when the project keeps its own `statusline.mjs`.
 - **Removed:** the deprecated `subagentStatusLine` key and `.claude/hooks/subagent-statusline.mjs`, because Claude Code removed the setting. The `subagent-rows` mod replaces them.
-- **Plugins:** `typescript-lsp@claude-plugins-official` was newly enabled. The six existing entries were confirmed and none was removed.
+- **Plugins:** `typescript-lsp@claude-plugins-official` was enabled and then removed again: the owner disables it in `~/.claude/settings.json`, and a project entry overrode that choice. The six existing entries were confirmed and none was removed.
 - **Added by hand:** `test/harness-shell-portability.test.mjs` (25 tests) and `CLAUDE.md` rows for the new hooks, mod and agents.
 - **Gates after Round 1:** the full `node --test` run with the 80% coverage gate exits 0 (86.7% lines, 86.0% branches), Biome with `--error-on-warnings`, `bash -n` and shellcheck, `reuse lint`, `node bin/build-design-tokens.mjs --check`, `node source/docs-kit/build.mjs --check` and `claude plugin validate` on the mod all pass.
 
@@ -90,7 +90,7 @@ Only `harness-guidance` ran. `typescript-guidance` was skipped: the repository h
 
 ## Plugin follow-ups
 
-- Newly enabled: `typescript-lsp@claude-plugins-official`. Run `claude plugin install typescript-lsp@claude-plugins-official --scope project` once on each machine, and put `typescript-language-server` on `PATH`. This repository has no TypeScript, so the plugin has little to serve; it was your choice.
+- Not enabled: `typescript-lsp@claude-plugins-official`. This repository has no TypeScript, and the owner disables the plugin in `~/.claude/settings.json`, which a project entry would override.
 - The other six entries still need a one-time `claude plugin install <id> --scope project` on a machine that lacks them: `context7`, `skill-creator`, `github`, `claude-md-management`, `security-guidance` and `claude-security`, each `@claude-plugins-official`. Official-marketplace plugins auto-update by default, so their code can change on disk without a review.
 - Prerequisites named by enabled plugins: `security-guidance` needs Python 3.8 or later and `claude-security` needs Python 3.9 or later on `PATH`.
 - Context7 is now load-bearing: `code-implementer` declares `mcpServers: [context7]`, which resolves to nothing without it.
