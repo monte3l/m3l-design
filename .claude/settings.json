@@ -173,6 +173,9 @@
       }
     ]
   },
+  "env": {
+    "GROUNDWORK_STATUSLINE_THEME": "m3l-design"
+  },
   "statusLine": {
     "type": "command",
     "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/statusline.mjs\"",
