@@ -186,7 +186,6 @@
     "claude-md-management@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
     "claude-security@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
     "m3l-prompt-optimizer@monte3l": true,
     "m3l-mentor@monte3l": true
   }
