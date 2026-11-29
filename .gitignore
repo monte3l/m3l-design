@@ -9,3 +9,7 @@ tmp/
 .groundwork/*
 !.groundwork/adoption-report.md
 !.groundwork/customization-report.md
+!.groundwork/installed-packs.json
+!.groundwork/groundwork.lock.json
+!.groundwork/answers.json
+!.groundwork/base/
