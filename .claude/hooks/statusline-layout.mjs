@@ -1,11 +1,13 @@
 // SPDX-FileCopyrightText: Copyright the m3l-groundwork contributors
 // SPDX-License-Identifier: MIT
 /**
- * Pure presentation primitives shared by both status-line entry points
- * (`statusline.mjs`, `subagent-statusline.mjs`): terminal-width fitting, ANSI
- * colors, and the two small formatters both scripts need. No I/O, no
- * shebang, no direct-run block -- this module is only ever imported, and
- * neither entry point imports the other.
+ * Pure presentation primitives for the status line entry point
+ * (`statusline.mjs`): terminal-width fitting, ANSI colors, and the small
+ * formatters it needs. The `subagent-rows` mod under
+ * `.claude/skills/subagent-rows/` vendors its own copy (see its
+ * `hooks/row-format.mjs`), since a mod may import only files inside its own
+ * folder. No I/O, no shebang, no direct-run block -- this module is only
+ * ever imported.
  *
  * Anthropic's own statusLine docs (code.claude.com/docs/en/statusline) state
  * that a statusLine script must read the `COLUMNS`/`LINES` env vars to learn
