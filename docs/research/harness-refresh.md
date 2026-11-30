@@ -1,7 +1,7 @@
 
 # Harness refresh tracker
 
-<!-- harness-refresh: last-verified=2026-11-29 claude-code-version=2.1.332 -->
+<!-- harness-refresh: last-verified=2026-11-30 claude-code-version=2.1.332 -->
 
 Living record of `harness-guidance` (refresh mode) sweeps — the per-facet,
 per-source state a run diffs against, so each sweep reports what
@@ -12,8 +12,8 @@ dated file.
 First sweep: 2026-10-20, run from `/customize`. Second sweep: 2026-10-22, also
 from `/customize`. Third sweep: 2026-11-29, from `/customize` (groundwork 1.6.1).
 The Claude Code CHANGELOG was read for 2.1.295 to 2.1.308, and on 2026-11-29 for
-2.1.316 to 2.1.332 (`changelog read back to 2.1.295`); entries 2.1.309 to 2.1.315
-were not read by any agent in the third sweep. Anything older is covered through
+2.1.316 to 2.1.332 (`changelog read back to 2.1.295`), and on 2026-11-30 for
+2.1.309 to 2.1.314 (2.1.313 and 2.1.315 have no section). Anything older is covered through
 the docs pages below, not the changelog.
 
 ## Outstanding drift
@@ -79,7 +79,7 @@ Resolved on 2026-10-22: the fail-open guards (all four now set `onFailure`), sid
 | `cc-features-settings` | 2026-11-29 | Drift: `subagentStatusLine` removed and the Read deny rules widened (both applied above). The hooks page now lists 34 events. `permissions.blockWritesOutsideWorkingDirectories` (2.1.314) is opt-in and not recommended by Anthropic |
 | `agent-subagent-design` | 2026-11-29 | No drift in the fields in use. An omitted `permissionMode` inherits the session mode. The field list gains `experimental`. The docs do not say that `claude --debug` reports unknown frontmatter fields (the 2026-10-22 claim was not confirmed). The Bash read-only gap stays covered by `guard-readonly-agent-bash.mjs` |
 | `skills-context-engineering` | 2026-11-29 | No drift. All 11 skill bodies are under 500 lines (maximum 305) and the longest description, `customize`, is about 940 characters. `PreSkillShellCommand` (2.1.332) is new. The `subagent-rows` mod loads as `subagent-rows@skills-dir` after the trust dialog and `claude plugin validate` passes |
-| `hooks-lifecycle` | 2026-11-29 | No drift in the registered hooks. Exit 2 with stderr is still the block path, and `if: "Bash(git *)"` is current. `PreToolUse` does not fire for a skill's inline shell commands (see open items). Compaction-hook `agent_type` support is version-unconfirmed (2.1.321 or 2.1.324) |
+| `hooks-lifecycle` | 2026-11-29 | No drift in the registered hooks. Exit 2 with stderr is still the block path, and `if: "Bash(git *)"` is current. `PreToolUse` does not fire for a skill's inline shell commands (handled by the `PreSkillShellCommand` registration, applied in the third sweep). Compaction-hook `agent_type` support is version-unconfirmed (2.1.321 or 2.1.324) |
 
 ## Claims by facet
 
@@ -94,7 +94,7 @@ Resolved on 2026-10-22: the fail-open guards (all four now set `onFailure`), sid
 
 - The built-in marketplace is `claude-plugins-official`, and `anthropic-plugin-directory` is not a documented id. A project-scope `enabledPlugins` entry enables a plugin but does not install it, and every collaborator installs with `claude plugin install <name>@<marketplace> --scope project`. Official-marketplace plugins auto-update by default. Sources: https://code.claude.com/docs/en/plugins/security, https://code.claude.com/docs/en/plugins/loading and https://code.claude.com/docs/en/plugins/install (retrieved 2026-10-22).
 - Secrets belong behind `Read` deny rules such as `Read(./.env)`. `Write(...)`, `NotebookEdit` and `Glob` path rules are accepted but never consulted, and a `Read` deny also blocks `Edit` and `Write` on the same path. Source: https://code.claude.com/docs/en/permissions (retrieved 2026-10-22).
-- `statusLine` is `{type, command, padding?, refreshInterval?}` and `subagentStatusLine` is `{type, command}`. Both stay blank until the workspace trust dialog is accepted. Source: https://code.claude.com/docs/en/statusline (retrieved 2026-10-22).
+- `statusLine` is `{type, command, padding?, refreshInterval?}` and `subagentStatusLine` (removed since, see the third sweep) was `{type, command}`. Both stayed blank until the workspace trust dialog is accepted. Source: https://code.claude.com/docs/en/statusline (retrieved 2026-10-22).
 - Settings precedence, highest first: managed, `--settings`, `settings.local.json`, `settings.json`, user. A `deny` from any scope beats an `allow` from any scope. Sources: https://code.claude.com/docs/en/settings and https://code.claude.com/docs/en/permissions (retrieved 2026-10-22).
 - Claude Code 2.1.305 to 2.1.308 add `sandbox.allowNestedUserNamespaces`, change `allowedMcpServers` filtering and the `axScreenReader` scope, and add the `claude_code.safety_event` OpenTelemetry event. This repository sets none of those keys. Source: https://code.claude.com/docs/en/changelog (retrieved 2026-10-22).
 - The hooks page lists 33 events. This repository registers `PreToolUse`, `PostToolUse`, `PreCompact` and `SessionStart`. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-10-22).
@@ -102,7 +102,7 @@ Resolved on 2026-10-22: the fail-open guards (all four now set `onFailure`), sid
 
 ### agent-subagent-design
 
-- Valid agent frontmatter fields include `name`, `description`, `tools`, `disallowedTools`, `model`, `effort`, `maxTurns`, `color`, `skills`, `mcpServers`, `hooks`, `permissionMode`, `memory`, `background`, `isolation`, `initialPrompt`, `omitClaudeMd` and `autoCompactWindow`. Unknown fields are ignored, and `claude --debug` reports them (2.1.296 or later). Source: https://code.claude.com/docs/en/sub-agents (retrieved 2026-10-22).
+- Valid agent frontmatter fields include `name`, `description`, `tools`, `disallowedTools`, `model`, `effort`, `maxTurns`, `color`, `skills`, `mcpServers`, `hooks`, `permissionMode`, `memory`, `background`, `isolation`, `initialPrompt`, `omitClaudeMd` and `autoCompactWindow`. Unknown fields are ignored. The earlier claim that `claude --debug` reports them was not confirmed on 2026-11-29. Source: https://code.claude.com/docs/en/sub-agents (retrieved 2026-10-22).
 - A project agent named `Explore` overrides the built-in and keeps its own `model`. Source: https://code.claude.com/docs/en/sub-agents (retrieved 2026-10-22).
 - `tools` is an allowlist, and `disallowedTools` is applied before it. Bash in a read-only agent appears in the docs' examples but is not called a recommended practice. Command-level control needs `permissions.deny` or a frontmatter `PreToolUse` hook, and a specifier in `disallowedTools` removes the whole Bash tool. Source: https://code.claude.com/docs/en/sub-agents (retrieved 2026-10-22).
 - The platform's Code Review pairs finder agents with a verification pass (Find, Verify, Rank, Post) and takes `REVIEW.md` and `CLAUDE.md` from the base branch. Source: https://code.claude.com/docs/en/code-review (retrieved 2026-10-22).
@@ -120,7 +120,7 @@ Resolved on 2026-10-22: the fail-open guards (all four now set `onFailure`), sid
 - Exit 2 blocks on PreToolUse, shows stderr to Claude on PostToolUse, and shows it to the user only on SessionStart. Any other non-zero code is a non-blocking error unless the hook sets `onFailure: "block"`. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-10-22).
 - A matcher of letters, digits, `_`, `-`, spaces, `,` and `|` is an exact-name list, so `Edit|Write` and `Write|Edit` are equal. A `Bash` matcher tests the tool name, and command text is matched only by the `if` field. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-10-22).
 - `CLAUDE_PROJECT_DIR` stays at the original checkout inside a linked worktree, while the payload `cwd` follows the worktree. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-10-22).
-- SessionStart matchers are `startup`, `resume`, `clear`, `compact` and `fork`. This one was checked against two page digests, not a verbatim quote. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-10-22).
+- SessionStart matchers are `startup`, `resume`, `clear`, `compact` and `fork`. Confirmed on 2026-11-30 against the page's raw "Matcher patterns" table, whose row reads `| SessionStart | how the session started | startup, resume, clear, compact, fork |`. The same table gives `PreSkillShellCommand` the matchers `Bash` and `PowerShell`. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-11-30).
 - `PreCompact` matchers are `manual` and `auto`, its input holds `trigger` and `custom_instructions`, and exit 2 or `"decision": "block"` blocks compaction. `PostCompact` has `trigger` and `compact_summary` and no decision control. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-10-22).
 - Interactive sessions hold back hooks from every settings file until the workspace trust dialog is accepted, while `claude -p` and SDK sessions treat the folder as trusted. Source: https://code.claude.com/docs/en/hooks (retrieved 2026-10-22).
 
@@ -133,13 +133,19 @@ Resolved on 2026-10-22: the fail-open guards (all four now set `onFailure`), sid
 - The hooks page lists 34 events. `PreSkillShellCommand` (2.1.332) can refuse a skill's inline shell commands, which `PreToolUse` never sees. Exit 2 with stderr is still the documented block path, and a top-level `"decision": "block"` on exit 0 now holds in more cases (2.1.326). Source: https://code.claude.com/docs/en/hooks (retrieved 2026-11-29).
 - A project skill folder holding `.claude-plugin/plugin.json` loads as `<name>@skills-dir` after the workspace trust dialog, and a `defaultEnabled` manifest value applies unless settings override it. Source: https://code.claude.com/docs/en/plugins/loading (retrieved 2026-11-29).
 
+## Gap-closure claims (2026-11-30)
+
+Closes three coverage gaps from the third sweep. Nothing here changes `.claude/`.
+
+- CHANGELOG 2.1.309 to 2.1.314, read from raw text and recorded here in paraphrase. 2.1.309 to 2.1.312 and 2.1.314 mention no `SessionStart` change. 2.1.314 cuts a `PreCompact` hook's output at 10,000 characters, which `write-compact-handoff.mjs` should stay under. 2.1.314 adds `permissions.blockWritesOutsideWorkingDirectories`, which this repository does not set. 2.1.312 lets a subagent's `autoCompactWindow` lower, never raise, the session's window, and makes a hook `timeout` under 1 second count as 1. 2.1.309 and 2.1.311 fix Bash permission checks, including an `Edit(path)` deny that missed a Bash redirect. Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (retrieved 2026-11-30).
+- The sub-agents page was read to its end. A plugin subagent ignores `hooks`, `mcpServers` and `permissionMode`. A project agent's frontmatter hooks and inline `mcpServers` load only after the folder is trusted. Nested subagents run up to three layers deep by default (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`), and 20 run at once by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). Fork mode is on by default from 2.1.302. Source: https://code.claude.com/docs/en/sub-agents (retrieved 2026-11-30).
+
 ## Coverage gaps
 
-- The CHANGELOG was read for 2.1.295 to 2.1.308 and 2.1.316 to 2.1.332. Entries 2.1.309 to 2.1.315 were not read, and several 2.1.316 to 2.1.332 items came from a summarizing fetch (the compaction-hook `agent_type` fix is 2.1.321 or 2.1.324, unconfirmed).
+- The CHANGELOG was read for 2.1.295 to 2.1.314 and 2.1.316 to 2.1.332. Several 2.1.316 to 2.1.332 items came from a summarizing fetch (the compaction-hook `agent_type` fix is 2.1.321 or 2.1.324, unconfirmed).
 - The settings reference was truncated before the `extraKnownMarketplaces` schema and the `sandbox` page, and the permissions reference was not read in full. The Code Review general-availability date has no source on its page.
 - `https://claude.com/resources/articles/skills-over-mcp-tasks-and-more` (2026-11-24) was not fetched.
-- The hooks guide and the settings reference were read in parts (roughly the first 100,000 and 200,000 characters). The last ~10,000 characters of the sub-agents page were not read.
+- The hooks guide and the settings reference were read in parts (roughly the first 100,000 and 200,000 characters). The hooks page's SessionStart section itself (as opposed to its matcher table) was still not read as raw text.
 - `https://www.anthropic.com/news` was fetched on 2026-10-22 and holds no model release or deprecation after 2026-10-20. `https://www.anthropic.com/engineering` and `https://claude.com/blog` returned an index with no subagent or code-review post.
 - "How the Claude Code team does code review" is published on `claude.dev`, which is not on the allowlist, so it was not read and nothing is cited from it. One sweep agent fetched that page before checking the allowlist, and its content was discarded.
-- The SessionStart matcher list (`startup`, `resume`, `clear`, `compact`, `fork`) was matched against a table row on 2026-11-29, through a summarizing fetch, so it is extraction-level and not raw page text.
 - The Claude Code GitHub Action and CI wiring were read this time, but only as coverage notes. The repository does not install the action.

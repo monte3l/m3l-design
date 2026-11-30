@@ -1,5 +1,5 @@
 ---
-reviewed: 2026-11-26
+reviewed: 2026-11-30
 ---
 
 # Roadmap
@@ -13,19 +13,16 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Next 12 months
 
-- **Reach the OpenSSF Silver badge and Baseline level 3.** Tracked in [#60](https://github.com/monte3l/m3l-design/issues/60). The criteria and their answers are in [`.bestpractices.json`](.bestpractices.json). What is left is entering them on bestpractices.dev and keeping them true as the repository changes.
+- Nothing new is planned. The OpenSSF Silver badge and Baseline level 3 are reached, and the criteria and their answers stay in [`.bestpractices.json`](.bestpractices.json), to be kept true as the repository changes. Gold needs a second author and an outside contributor, which [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) describes, and has no committed date.
 
 ## Known limits
 
 - **One person authors changes.** The second owner approves every change today. What is missing is a second person who also authors changes and can cut a release alone. There is no committed date. See [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet).
-- **Scorecard's Signed-Releases scores 4, not 10.** Each release since v1.3.3 carries its attestation bundle as an asset, which the check reads. It scored 4 on 2026-11-25 because no release carries a provenance file, and v1.3.1 and v1.3.2 have no bundle. The score rises as those two leave the check's last five releases.
-- **Two Scorecard checks are low until time passes.** `Maintained` is expected to clear once the repository is 90 days old, on 2027-01-09, and `Code-Review` rises as reviewed changes outnumber the first commits. Nothing to do but wait.
+- **Scorecard's `Maintained` check scores 0 until the repository is 90 days old.** It was created on 2026-10-11, so the check clears around 2027-01-09. Nothing to do but wait.
 
 ## Unverified
 
-| Claim | Source | Date |
-| ----- | ------ | ---- |
-| Scorecard's `Maintained` check clears once the repository is 90 days old | Carried over from the previous roadmap. The Scorecard checks documentation was not re-read for this change | 2026-11-20 |
+Nothing at present.
 
 ## What this project will not do
 
