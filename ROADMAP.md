@@ -13,7 +13,11 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Next 12 months
 
-- Nothing new is planned. The OpenSSF Silver badge and Baseline level 3 are reached, and the criteria and their answers stay in [`.bestpractices.json`](.bestpractices.json), to be kept true as the repository changes. Gold needs a second author and an outside contributor, which [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) describes, and has no committed date.
+- **Roles that [m3l-themes](https://github.com/monte3l/m3l-themes) needs, none yet committed.** There is no date, and no issue until someone takes one on. Without them, the matching m3l-themes work waits or maps colours itself.
+  - **Syntax colour roles.** A role group for code, which the VS Code theme's TextMate scopes and semantic tokens need ([m3l-themes#11](https://github.com/monte3l/m3l-themes/issues/11)). The CodeBlock docs say syntax tokens are out of v1 scope.
+  - **An ANSI palette.** Cyan and magenta scales, or an ANSI token group, for a 16-colour terminal palette. The terminal ports wait on it.
+  - **An icon glyph set.** The brand logos are all there is. File and product icon themes wait on it.
+- Nothing else is planned. The OpenSSF Silver badge and Baseline level 3 are reached, and the criteria and their answers stay in [`.bestpractices.json`](.bestpractices.json), to be kept true as the repository changes. Gold needs a second author and an outside contributor, which [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) describes, and has no committed date.
 
 ## Known limits
 
