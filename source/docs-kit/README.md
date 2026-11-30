@@ -6,7 +6,7 @@ payload, so `sync-design.sh` copies it into every consumer and `SHA256SUMS`
 covers it. A consumer keeps only a config file, its own parity checks and its
 deploy wiring.
 
-The kit has no dependencies. It needs Node 24 and `git`, and `git` 2.21 or later for page freshness.
+The kit has no dependencies. It needs Node 22 or later and `git`, and `git` 2.21 or later for page freshness.
 
 ## Use
 
