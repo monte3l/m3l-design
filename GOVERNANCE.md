@@ -64,7 +64,7 @@ This satisfies `access_continuity`, which allows a small project to rely on keys
 
 ## Bus factor
 
-Today's bus factor is **1**, stated plainly. Both owners have full access and one of them approves nearly every change, but one person has written all of them. As of 2026-11-17, `enri3l` authored all 33 merged pull requests written by a person. The rest were opened by Dependabot (8) and the release App (4). `giulmonte` approved 30 of the 33. The other three are the first pull requests, which landed before the `main` ruleset existed (see the Code-Review row in [`SECURITY.md`](SECURITY.md#accepted-openssf-scorecard-findings)). Growing past 1 means the second owner also authoring changes and cutting a release alone. It is on the [roadmap](ROADMAP.md).
+Today's bus factor is **1**, stated plainly. Both owners have full access and one of them approves nearly every change, but one person has written all of them. As of 2026-11-30, `enri3l` authored all 56 merged pull requests written by a person. The rest were opened by Dependabot (17), the release App (8) and the sync App (5). `giulmonte` approved 53 of the 56. The other three are the first pull requests, which landed before the `main` ruleset existed. Growing past 1 means the second owner also authoring changes and cutting a release alone. It is on the [roadmap](ROADMAP.md).
 
 ## Gold-level criteria this project does not meet
 
@@ -73,7 +73,7 @@ Two Gold criteria cannot honestly be met today. Each is recorded **Unmet** in `.
 - **`bus_factor`** needs two or more people who can run the project. See above.
 - **`contributors_unassociated`** needs at least two significant contributors who are not affiliated with the same organization. Both people with access belong to `monte3l`, so more contribution from either leaves it Unmet. It needs a significant contributor from outside the organization.
 
-`two_person_review` is **Met**: the ruleset requires an approval from someone other than the author, and 30 of the 33 pull requests written by a person had one.
+`two_person_review` is **Met**: the ruleset requires an approval from someone other than the author, and 53 of the 56 pull requests written by a person had one.
 
 `version_tags_signed` is **Unmet** and only suggested: release tags are lightweight tags made by release-please. Releases are immutable, so a tag cannot be moved, and every release asset carries a Sigstore-backed attestation, which `gh release verify` and `bin/sync-design.sh` check.
 
