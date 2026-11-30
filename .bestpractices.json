@@ -320,7 +320,7 @@
   "osps_do_06_01_status": "Met",
   "osps_do_06_01_justification": "https://github.com/monte3l/m3l-design/blob/main/CONTRIBUTING.md#adding-a-dependency describes how a dependency is selected, obtained and tracked. The payload has none.",
   "osps_do_07_01_status": "Met",
-  "osps_do_07_01_justification": "https://github.com/monte3l/m3l-design/blob/main/CONTRIBUTING.md#setup and https://github.com/monte3l/m3l-design/blob/main/README.md#working-on-this-repo. There is no package.json and nothing to install beyond Node 24, reuse, shellcheck and jq.",
+  "osps_do_07_01_justification": "https://github.com/monte3l/m3l-design/blob/main/CONTRIBUTING.md#setup and https://github.com/monte3l/m3l-design/blob/main/README.md#working-on-this-repo. There is no package.json and nothing to install beyond Node 22 or later, reuse, shellcheck and jq.",
   "osps_gv_01_01_status": "Met",
   "osps_gv_01_01_justification": "https://github.com/monte3l/m3l-design/blob/main/GOVERNANCE.md#roles names enri3l and giulmonte, the only people with access.",
   "osps_gv_01_02_status": "Met",

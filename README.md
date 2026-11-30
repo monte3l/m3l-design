@@ -135,8 +135,8 @@ adopting a release is a plain copy.
 | Who | Needs |
 | --- | --- |
 | Consumers running a sync | bash, `git`, [`gh`](https://cli.github.com/) 2.81 or later (for release verification), and `sha256sum` or `shasum` |
-| Consumers building a docs site | Node 24 and `git`, for the docs kit |
-| Maintainers | Node 24 (`.node-version` is the authority), [`reuse`](https://reuse.software/), `shellcheck` and `jq`. There is no `package.json` at the root. The linter installs from `tools/lint` with `npm ci --ignore-scripts` |
+| Consumers building a docs site | Node 22 or later and `git`, for the docs kit |
+| Maintainers | Node 26 (`.node-version` is the authority; CI also runs 24 and 22), [`reuse`](https://reuse.software/), `shellcheck` and `jq`. There is no `package.json` at the root. The linter installs from `tools/lint` with `npm ci --ignore-scripts` |
 
 ## Versioning policy
 
