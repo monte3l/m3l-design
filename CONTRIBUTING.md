@@ -9,7 +9,7 @@ open one, the issue is the contribution, and a collaborator will pick it up.
 
 | Tool | Why |
 | --- | --- |
-| Node 24 (`.node-version` is the authority) | The generator, the resolver, the tests and the docs kit |
+| Node 26 (`.node-version` is the authority; 22 and 24 also work) | The generator, the resolver, the tests and the docs kit |
 | `git` | Everything |
 | [`reuse`](https://reuse.software/) | The licensing check |
 | `shellcheck` and `jq` | The shell and JSON checks |
@@ -103,8 +103,9 @@ by the gate, so loading it from a test is part of adding it.
 | Where | How | Triggered by |
 | --- | --- | --- |
 | CI: the `Checks` lane of `verify.yml`, on `ubuntu-latest` with the Node version in `.node-version` | `node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80`, then the generated-file, checksum, docs-site, shell and JSON checks | Every pull request and every push to `main` |
+| CI: the `node-lts-1` and `node-lts-2` lanes, on Node 24 and Node 22 | The generated-file, checksum and docs-site checks and the same `node --test` run, so a Node 26 feature that an older line lacks fails the pull request | Every pull request and every push to `main` |
 | CI: the `DCO sign-off` and `Payload commit types` lanes | A commit-message check and `bin/check-payload-commits.mjs` | Every pull request |
-| Your machine, any OS with Node 24 | `node --test`, and the commands in [Pull requests](#pull-requests) | By hand |
+| Your machine, any OS with Node 22 or later | `node --test`, and the commands in [Pull requests](#pull-requests) | By hand |
 
 The tests need no network. Regenerating the brand rasters needs headless Chrome,
 but checking them does not, so no test depends on it.

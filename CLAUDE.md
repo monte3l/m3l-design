@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Node 24 (`.node-version`), no `package.json` at the root. Nothing to install to use or sync the system, and the linter installs from `tools/lint` with `npm ci --ignore-scripts`.
+Node 26 (`.node-version`), also run on Node 24 and 22 by the `node-lts-1` and `node-lts-2` lanes of `verify.yml`, no `package.json` at the root. Nothing to install to use or sync the system, and the linter installs from `tools/lint` with `npm ci --ignore-scripts`.
 
 | Command | What it does |
 | --- | --- |
