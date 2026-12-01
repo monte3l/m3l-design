@@ -18,8 +18,8 @@ If one owner is unavailable, the other cannot merge their own pull request. The 
 
 | Role | Held by | Responsibilities |
 | --- | --- | --- |
-| **Owner and maintainer** | [Enrico Lionello](https://github.com/enri3l) (`enri3l`) | Writes most changes, triages issues, makes design decisions, holds admin on the repository and ownership of the `monte3l` organization |
-| **Owner and reviewer** | [Giulia Montevecchi](https://github.com/giulmonte) (`giulmonte`) | Approves and merges pull requests, holds the same admin and ownership rights, and is the code owner who approves the maintainer's changes |
+| **Owner and maintainer** | [Giulia Montevecchi](https://github.com/giulmonte) (`giulmonte`) | Triages issues, makes design decisions, approves and merges pull requests, holds admin on the repository and ownership of the `monte3l` organization |
+| **Owner and author** | [Enrico Lionello](https://github.com/enri3l) (`enri3l`) | Writes most changes today, holds the same admin and ownership rights, and is the code owner who approves the maintainer's changes |
 | **Security contact** | Both owners | Receive reports through [private vulnerability reporting](SECURITY.md#reporting-a-vulnerability) and follow the [response process](SECURITY.md#response-process) |
 | **Contributor** | Anyone opening an issue | Follows [`CONTRIBUTING.md`](CONTRIBUTING.md). Pull requests are limited to collaborators, so an issue is the contribution |
 
