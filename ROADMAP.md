@@ -8,8 +8,8 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Now
 
-- Keep every consumer on the current release. When this project publishes one, `design-resync.yml` in `monte3l/.github` opens a re-sync pull request in each repository that vendors the system, and a person reads the notes and the checks before merging it.
-- Hold the quality gates: the generated files are current, the payload matches `SHA256SUMS`, the docs site builds with every link resolving and the docs matching the payload, the tests pass with at least 80% coverage of the JavaScript, and every required check on `main` is green.
+- Keep every consumer on the current release. When this project publishes one, `design-resync.yml` in `monte3l/.github` opens a re-sync pull request in each repository that vendors the system, and a person reads the notes and the checks before merging it. (ongoing: true)
+- Hold the quality gates: the generated files are current, the payload matches `SHA256SUMS`, the docs site builds with every link resolving and the docs matching the payload, the tests pass with at least 80% coverage of the JavaScript, and every required check on `main` is green. (ongoing: true)
 
 ## Next 12 months
 
