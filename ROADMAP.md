@@ -8,8 +8,8 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Now
 
-- Keep every consumer on the current release. When this project publishes one, `design-resync.yml` in `monte3l/.github` opens a re-sync pull request in each repository that vendors the system, and a person reads the notes and the checks before merging it. (ongoing: true)
-- Hold the quality gates: the generated files are current, the payload matches `SHA256SUMS`, the docs site builds with every link resolving and the docs matching the payload, the tests pass with at least 80% coverage of the JavaScript, and every required check on `main` is green. (ongoing: true)
+- Keep every consumer on the current release. When this project publishes one, `design-resync.yml` in `monte3l/.github` opens a re-sync pull request in each repository that vendors the system, and a person reads the notes and the checks before merging it. (ongoing: true) (tracker: M3L-107)
+- Hold the quality gates: the generated files are current, the payload matches `SHA256SUMS`, the docs site builds with every link resolving and the docs matching the payload, the tests pass with at least 80% coverage of the JavaScript, and every required check on `main` is green. (ongoing: true) (tracker: M3L-108)
 
 ## Next 12 months
 
@@ -21,7 +21,7 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Known limits
 
-- **One person authors changes.** The second owner approves every change today. What is missing is a second person who also authors changes and can cut a release alone. There is no committed date. See [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet).
+- **One person authors changes.** The second owner approves every change today. What is missing is a second person who also authors changes and can cut a release alone. There is no committed date. See [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet). (tracker: M3L-109)
 - **Scorecard's `Maintained` check scores 0 until the repository is 90 days old.** It was created on 2026-10-11, so the check clears around 2027-01-09. Nothing to do but wait. (tracker: M3L-61)
 
 ## Unverified
