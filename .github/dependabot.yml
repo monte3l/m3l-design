@@ -12,6 +12,12 @@ updates:
       default-days: 7
     labels:
       - dependencies
+    # Patch and minor updates arrive as one pull request per entry each week,
+    # which the dependabot-automerge workflow approves and merges. A major update
+    # stays a pull request of its own and waits for a person.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   # tools/deploy/ pins the exact wrangler version docs.yml installs,
   # through a committed lockfile. Its job holds a Cloudflare API token, so it
@@ -26,6 +32,9 @@ updates:
       prefix: ci
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   # tools/lint/ pins the exact Biome version the Checks lane lints with,
   # through a committed lockfile. It holds no secret, so it gets the same
@@ -40,3 +49,6 @@ updates:
       prefix: ci
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
