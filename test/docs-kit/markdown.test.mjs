@@ -173,6 +173,30 @@ describe("renderMarkdown: paragraphs and emphasis", () => {
     expect(result.italics).toEqual(["_real italic_"]);
   });
 
+  // GFM's flanking rule for `*`: an opening star followed by whitespace, or a
+  // closing star preceded by whitespace, is literal text. Release-please copies
+  // a commit subject such as "add color-ansi-* terminal palette and
+  // color-cyan-* scale" into CHANGELOG.md, and the unflanked regex read the
+  // span between the two wildcards as italic.
+  it("does not read wildcard stars in a changelog line as italic", () => {
+    const line = "* add color-ansi-* terminal palette and color-cyan-* scale\n";
+    const result = lib.renderMarkdown(line);
+    expect(result.html).not.toContain("<em>");
+    expect(result.italics).toEqual([]);
+  });
+
+  it("does not treat a spaced star pair as italic ('a * b * c')", () => {
+    const result = lib.renderMarkdown("a * b * c\n");
+    expect(result.html).toBe('<p class="body">a * b * c</p>');
+    expect(result.italics).toEqual([]);
+  });
+
+  it("still renders a multi-word star italic whose stars touch the text", () => {
+    const result = lib.renderMarkdown("a *two words* span\n");
+    expect(result.html).toBe('<p class="body">a <em>two words</em> span</p>');
+    expect(result.italics).toEqual(["*two words*"]);
+  });
+
   it("applies the same intraword guard to the __bold__ delimiter ('dunder__method__name')", () => {
     expect(lib.renderMarkdown("dunder__method__name\n").html).toBe(
       '<p class="body">dunder__method__name</p>',
