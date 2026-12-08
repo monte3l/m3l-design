@@ -6,6 +6,23 @@ All notable changes to m3l-design. The format follows
 the release workflow from the Conventional Commits since the last release,
 grouped as Added, Changed and Fixed; the sections before them are as written.
 
+## [1.7.0](https://github.com/monte3l/m3l-design/compare/v1.6.1...v1.7.0) (2026-12-08)
+
+
+### Added
+
+* **docs-kit:** add a highlight option for coloured code blocks ([#136](https://github.com/monte3l/m3l-design/issues/136)) ([d5dc5a2](https://github.com/monte3l/m3l-design/commit/d5dc5a25dfbc90ba0535bb7e1c18341f1ad33747))
+* **icons:** add m3l-icons.woff icon font ([#135](https://github.com/monte3l/m3l-design/issues/135)) ([36139f8](https://github.com/monte3l/m3l-design/commit/36139f81f427e478ea0740a0fd2d3b76654346dc))
+* **icons:** add root folder and file kind glyphs ([#133](https://github.com/monte3l/m3l-design/issues/133)) ([0902c93](https://github.com/monte3l/m3l-design/commit/0902c93994f6abaa9c59279609fa35afde38c930))
+* **icons:** add the icon glyph set with status and folder glyphs ([#131](https://github.com/monte3l/m3l-design/issues/131)) ([046ed4e](https://github.com/monte3l/m3l-design/commit/046ed4e22a1d62c6ec199138fc65c570390efe78))
+* **icons:** add VS Code workbench glyphs ([#134](https://github.com/monte3l/m3l-design/issues/134)) ([b72c9e8](https://github.com/monte3l/m3l-design/commit/b72c9e8875daadd970e246177c02d948dbf879ca))
+* **tokens:** add color-ansi-* terminal palette and color-cyan-* scale ([#130](https://github.com/monte3l/m3l-design/issues/130)) ([cd228da](https://github.com/monte3l/m3l-design/commit/cd228da70d1b18f9e0d2f2b10b32b827ad8acada))
+
+
+### Fixed
+
+* **docs-kit:** require flanking stars for italic emphasis ([#137](https://github.com/monte3l/m3l-design/issues/137)) ([0ca1cc6](https://github.com/monte3l/m3l-design/commit/0ca1cc606dfb878e3780f272077181389dc3fb38))
+
 ## [1.6.1](https://github.com/monte3l/m3l-design/compare/v1.6.0...v1.6.1) (2026-12-08)
 
 
