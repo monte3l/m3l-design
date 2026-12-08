@@ -8,7 +8,8 @@
       "test/**/*.mjs",
       "source/lib/**/*.mjs",
       "source/docs-kit/**/*.mjs",
-      "docs.config.mjs"
+      "docs.config.mjs",
+      "tools/fuzz/*.js"
     ]
   },
   "formatter": { "enabled": false },

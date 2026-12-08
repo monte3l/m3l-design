@@ -73,6 +73,14 @@ jobs:
           npm ci --ignore-scripts --prefix tools/lint
           tools/lint/node_modules/.bin/biome lint --error-on-warnings .
 
+      # Property-based fuzz tests with fast-check, pinned with an integrity hash
+      # in tools/fuzz/package-lock.json. The file name is outside node --test's
+      # default patterns, so the step above runs without installing anything.
+      - name: Property-based fuzz tests
+        run: |
+          npm ci --ignore-scripts --prefix tools/fuzz
+          node --test tools/fuzz/properties.js
+
       - name: JSON files parse
         run: |
           find source artifact -name '*.json' -print0 \
