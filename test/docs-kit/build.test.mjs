@@ -497,3 +497,56 @@ describe("build.mjs local images", () => {
     assertFails(check(root), 'link target does not exist in the repo: "docs/missing.svg"');
   });
 });
+
+describe("build.mjs with a highlight module", () => {
+  // A dependency-free stand-in for a shiki adapter: colours every "echo" token.
+  const MODULE = `export default async () => (code, lang) =>
+  lang !== "sh" ? undefined : code.split("\\n").map((line) => line.split(/(echo)/).filter(Boolean)
+    .map((text) => text === "echo" ? { text, light: "#065da0", dark: "#8ec5ff" } : { text, light: null, dark: null }));
+`;
+  async function highlightFixture(module = MODULE) {
+    const root = await fixture();
+    await put(root, "README.md", "# Fixture\n\n```sh\necho hi\n```\n\n```\necho plain\n```\n");
+    await put(root, "scripts/highlight.mjs", module);
+    await put(root, "docs.config.mjs", CONFIG.replace("  manifest:", '  highlight: "scripts/highlight.mjs",\n  manifest:'));
+    assert.equal(git(root, "add", "-A").status, 0);
+    return root;
+  }
+  const build = (root) => spawnSync(process.execPath, [BUILD, "--out", "_site"], { cwd: root, encoding: "utf8" });
+
+  it("writes class-based spans, the generated stylesheet and its link, and --check passes", async () => {
+    const root = await highlightFixture();
+    const result = build(root);
+    assert.equal(result.status, 0, result.stderr);
+    const html = await readFile(path.join(root, "_site/index.html"), "utf8");
+    assert.match(html, /<code class="code"><span class="m3l-hl-[0-9a-f]{10}">echo<\/span> hi<\/code>/);
+    assert.match(html, /<code class="code">echo plain<\/code>/);
+    assert.match(html, /<link rel="stylesheet" href="assets\/kit\/highlight\.css">/);
+    assert.doesNotMatch(html, /style="/);
+    const css = await readFile(path.join(root, "_site/assets/kit/highlight.css"), "utf8");
+    assert.match(css, /\.m3l-hl-[0-9a-f]{10} \{ color: #065da0; \}/);
+    assert.match(css, /:root\[data-theme="dark"\] \.m3l-hl-[0-9a-f]{10} \{ color: #8ec5ff; \}/);
+    assert.equal(check(root).status, 0);
+  });
+
+  it("adds no stylesheet or link without a highlight module", async () => {
+    const root = await fixture();
+    assert.equal(build(root).status, 0);
+    assert.doesNotMatch(await readFile(path.join(root, "_site/index.html"), "utf8"), /highlight\.css/);
+    await assert.rejects(readFile(path.join(root, "_site/assets/kit/highlight.css")), { code: "ENOENT" });
+  });
+
+  it("fails when the module does not default-export a function", async () => {
+    assertFails(check(await highlightFixture("export default 1;\n")), "must default-export an async function");
+  });
+
+  it("fails when the module does not resolve to a highlighter", async () => {
+    assertFails(check(await highlightFixture("export default async () => 1;\n")), "must resolve to a function");
+  });
+
+  it("fails when the module cannot be loaded", async () => {
+    const root = await highlightFixture();
+    await rm(path.join(root, "scripts/highlight.mjs"));
+    assertFails(check(root), "fail  highlight module:");
+  });
+});
