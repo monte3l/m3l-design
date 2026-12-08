@@ -11,7 +11,7 @@ organization: warm, legible foundations for everything monte3l builds. It
 covers the colour, type, shape and motion tokens, seven plain HTML and CSS
 components, and the contrast tables that show every pairing passes WCAG 2.2 AA.
 
-- **Version:** `v1.6.0` (the system's "v1, signed off 2026-09-26") <!-- x-release-please-version -->
+- **Version:** `v1.6.1` (the system's "v1, signed off 2026-09-26") <!-- x-release-please-version -->
 - **Docs:** [design.monte3l.com](https://design.monte3l.com), built from this repository by its own docs kit
 - **License:** MIT, with the two bundled fonts under SIL OFL-1.1. See [License](#license).
 - **Credits:** Enrico Lionello ([`enri3l`](https://github.com/enri3l)) and Giulia Montevecchi ([`giulmonte`](https://github.com/giulmonte)), for monte3l. See [AUTHORS.md](AUTHORS.md).
@@ -208,7 +208,6 @@ and run:
 | `node source/docs-kit/build.mjs --out _site` | Write the docs site |
 | `bash -n bin/*.sh && shellcheck bin/*.sh` | Lint the shell scripts |
 | `npm ci --ignore-scripts --prefix tools/lint`, then `tools/lint/node_modules/.bin/biome lint .` | Lint the JavaScript. CI runs this |
-| `npm ci --ignore-scripts --prefix tools/fuzz`, then `node --test tools/fuzz/properties.js` | Run the property-based fuzz tests. CI runs this |
 | `reuse lint` | The REUSE licensing check |
 
 Change `source/dtcg/` and regenerate. Never edit `tokens.css` or `SHA256SUMS` by
