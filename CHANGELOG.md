@@ -6,6 +6,14 @@ All notable changes to m3l-design. The format follows
 the release workflow from the Conventional Commits since the last release,
 grouped as Added, Changed and Fixed; the sections before them are as written.
 
+## [1.6.1](https://github.com/monte3l/m3l-design/compare/v1.6.0...v1.6.1) (2026-12-08)
+
+
+### Fixed
+
+* **docs-kit:** say the kit needs Node 22 or later ([2bc86f1](https://github.com/monte3l/m3l-design/commit/2bc86f1a57b9abd43183a3db3e7492901e29ce06))
+* keep the freshness report the same from day to day ([#125](https://github.com/monte3l/m3l-design/issues/125)) ([af40b83](https://github.com/monte3l/m3l-design/commit/af40b834a71d3406938a361cf631d96dbbf0db43))
+
 ## [1.6.0](https://github.com/monte3l/m3l-design/compare/v1.5.0...v1.6.0) (2026-11-26)
 
 
