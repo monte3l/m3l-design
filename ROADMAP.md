@@ -17,7 +17,7 @@ What this project intends to do, and not do, over roughly the next year. It list
   - **Syntax colour roles.** A role group for code, which the VS Code theme's TextMate scopes and semantic tokens need ([m3l-themes#11](https://github.com/monte3l/m3l-themes/issues/11)). The CodeBlock docs say syntax tokens are out of v1 scope. (tracker: M3L-6)
   - **An ANSI palette.** Cyan and magenta scales, or an ANSI token group, for a 16-colour terminal palette. The terminal ports wait on it.
   - **An icon glyph set.** The brand logos are all there is. File and product icon themes wait on it.
-- Nothing else is planned. The OpenSSF Silver badge and Baseline level 3 are reached, and the criteria and their answers stay in [`.bestpractices.json`](.bestpractices.json), to be kept true as the repository changes. Gold needs a second author and an outside contributor, which [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) describes, and has no committed date.
+- Nothing else is planned. The OpenSSF Silver badge and Baseline level 3 are reached, and the criteria and their answers stay in [`.bestpractices.json`](.bestpractices.json), to be kept true as the repository changes. Gold needs the second owner to author changes and a significant contributor from outside the organization, which [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) describes. The organization stays at two members, so Gold is not planned.
 
 ## Known limits
 
