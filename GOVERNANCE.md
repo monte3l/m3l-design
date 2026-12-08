@@ -6,13 +6,13 @@ The model is a **small-team, owner-run** one: no board and no vote. It exists to
 
 ## Decision-making
 
-- **Day-to-day changes** (a docs fix, a CI change, a token tweak) are proposed as a pull request by one owner and approved by the other. The `main` ruleset requires one approval from a code owner who is not the author, approval of the last push, resolved review threads, signed commits and the required checks. Its bypass list is empty, so nobody can skip any of it.
+- **Day-to-day changes** (a docs fix, a CI change, a token tweak) are proposed as a pull request by one owner and approved by the other. The `main` ruleset requires one approval, approval of the last push by someone other than its pusher, resolved review threads, signed commits, the required checks and code scanning, and merges through a merge queue. Its bypass list is empty, so nobody can skip any of it. Code-owner review is off so that the dependency-update App can approve a Dependabot minor or patch update. A major update waits for an owner, and every other change still needs the other owner's approval.
 - **Larger changes** (a new component, a removed or renamed token, a change to the docs kit's contract or to what `bin/sync-design.sh` verifies) are discussed in an issue first, so the reasoning is public and searchable. Removing or renaming anything in the public API is a major release: see [Versioning policy](README.md#versioning-policy).
-- **Releases** follow [Releasing](README.md#releasing). The release pull request is opened by the release App, and a code owner other than its author merges it. A published release is immutable, so a mistake is fixed by the next version.
+- **Releases** follow [Releasing](README.md#releasing). The release pull request is opened by the release App, and an owner approves and merges it. A published release is immutable, so a mistake is fixed by the next version.
 - **Disputes.** The two owners decide together. If they disagree, the change does not merge: the ruleset needs both. A contributor who disagrees with a decision can reopen it in the issue.
 - **Security decisions** (triaging a report, accepting or dismissing a Scorecard finding) follow [`SECURITY.md`](SECURITY.md).
 
-If one owner is unavailable, the other cannot merge their own pull request. The only way around that is to switch the ruleset to `disabled` and back, which GitHub logs, and which is reserved for the emergency in [Access continuity](#access-continuity).
+The organization has two members and will stay at two, so the ruleset asks for one approval, not two: a second would block every merge. If one owner is unavailable, the other cannot merge their own pull request. The only way around that is to switch the ruleset to `disabled` and back, which GitHub logs, and which is reserved for the emergency in [Access continuity](#access-continuity).
 
 ## Roles
 

@@ -77,7 +77,7 @@ force-push your own branch.
    the token's name in the subject: the release workflow writes `CHANGELOG.md`
    from it.
 5. Resolve every review thread. A pull request merges when its required checks
-   pass and a code owner other than its author approves it.
+   pass and an owner other than its author approves it.
 
 Markdown here follows the system itself: bold, never italics, and tables for
 tabular data.
@@ -138,7 +138,7 @@ A change that breaks a row with an enforcing check fails a required check. Biome
 
 ## Code review
 
-Every pull request needs one approval from a code owner other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. What a reviewer checks:
+Every pull request needs one approval from someone other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. For a change by one owner, that is the other owner. A Dependabot minor or patch update is approved by the dependency-update App, and a major update waits for an owner. What a reviewer checks:
 
 - **Correctness.** The change does what it says, with tests.
 - **Fail-closed behavior.** A check that fails is reported, never swallowed.
