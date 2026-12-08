@@ -177,7 +177,7 @@ defects. Do not "fix" the first one into a standing bypass.
 
 | Check | Score | Why it stays |
 | --- | --- | --- |
-| Branch-Protection | 8 | The top tier asks for two approvals. The organization has two members, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has an empty bypass list on purpose. Every other protection is on: a code-owner approval, approval of the last push, stale-review dismissal, an up-to-date branch, required checks, signed commits, and no force-push or deletion |
+| Branch-Protection | 8 | The top tier asks for two approvals and a code-owner review. The organization has two members and will stay at two, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has an empty bypass list on purpose. Code-owner review is off so that the dependency-update App's approval counts for a Dependabot PR, and a person who is not the author still approves every other change. Every other protection is on: one approval, approval of the last push, stale-review dismissal, resolved review threads, a merge queue, required checks, code scanning, signed commits, and no force-push or deletion |
 | Maintained | 0 | Scorecard scores any repository under 90 days old as 0. This one was created on 2026-10-11, so it resolves itself on 2027-01-09 |
 | Fuzzing | 0 | Not applicable. The inputs are CSS, design tokens in JSON and a copy script. The resolver reads this repository's own token files, and `sync-design.sh` verifies a fixed hash list, so no untrusted input reaches a parser. A fuzzing library would also end the repository's no-dependency rule |
 
