@@ -74,8 +74,10 @@ export function iconInline(name) {
 export function iconSvg(name) {
   const { size, stroke } = GRID;
   return [
+    // REUSE-IgnoreStart -- the two lines below are the SPDX tag of each generated file; it matches this file's own
     "<!-- SPDX-FileCopyrightText: 2026 Enrico Lionello (enri3l), Giulia Montevecchi (giulmonte), monte3l -->",
-    `<!-- SPDX-License-${"Identifier"}: MIT -->`,
+    "<!-- SPDX-License-Identifier: MIT -->",
+    // REUSE-IgnoreEnd
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconBody(name)}</svg>`,
     "",
   ].join("\n");
