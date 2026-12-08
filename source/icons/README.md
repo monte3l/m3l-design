@@ -36,8 +36,30 @@ A test holds every glyph to these rules.
 | `file-lock` | kinds | A lock file that pins dependency versions: the file with a padlock |
 | `file-test` | kinds | A test: the file with a check mark |
 | `file-archive` | kinds | An archive such as zip or tar: the file with a zip and its pull |
+| `files` | workbench | The Explorer view: two pages, one behind the other |
+| `search` | workbench | The Search view: a magnifying glass |
+| `source-control` | workbench | The Source Control view: three commits and a branch joining the main line |
+| `debug-alt` | workbench | The Run and Debug view: a play triangle with a bug |
+| `extensions` | workbench | The Extensions view: four squares, one lifted out of the grid |
+| `account` | workbench | The Accounts menu: a head and shoulders |
+| `settings-gear` | workbench | The Manage menu and settings: a gear |
+| `add` | workbench | Add: a plus |
+| `close` | workbench | Close or remove: a cross |
+| `ellipsis` | workbench | More actions: three dots |
+| `chevron-right` | workbench | A collapsed tree item or section |
+| `chevron-down` | workbench | An expanded tree item or section |
+| `chevron-left` | workbench | Back or previous |
+| `chevron-up` | workbench | Collapse, maximize or previous |
+| `refresh` | workbench | Refresh: a circular arrow |
+| `collapse-all` | workbench | Collapse all: two stacked boxes with a minus |
+| `filter` | workbench | Filter: a funnel |
+| `check` | workbench | Done or selected: a check mark |
+| `new-file` | workbench | New file: the page with a plus |
+| `new-folder` | workbench | New folder: the folder with a plus |
 
 Every file kind is the `file` glyph with one mark inside the page, so the kinds read as one family and a theme can fall back to `file` for anything else. Which file names and extensions map to which kind is the theme's choice, not the set's. The root folders add a peak, the shape of the logo, to `folder` and `folder-open`.
+
+A workbench glyph is named by its codicon ID, the ID the [VS Code product icon reference](https://code.visualstudio.com/api/references/icons-in-labels#icon-listing) lists in its Codicon library, so a product icon theme maps each glyph to that ID as it is. The reference says a product icon theme can replace each workbench icon by its own ID or every icon by its codicon ID. Many workbench IDs default to the same codicon: `debug-alt` is the default of `run-view-icon` and the debug views, and `chevron-right` and `chevron-down` stand for many collapsed and expanded states. The workbench group covers the activity bar and the most common view actions, not every codicon.
 
 `icons.json` lists the same glyphs with their group, title and file name, in this order. A consumer reads it rather than the file names, so a new glyph needs no code change on its side.
 
@@ -49,5 +71,5 @@ Every file kind is the `file` glyph with one mark inside the page, so the kinds 
 
 ### What the set does not have yet
 
-- The workbench glyphs a product icon theme replaces. They are planned next.
+- Every codicon. The workbench group starts with the activity bar and the most common view actions; more glyphs join it when a theme needs them. What VS Code shows for an icon a product icon theme leaves out is not yet confirmed.
 - An icon font. A VS Code product icon theme takes its glyphs only from a font, so it needs one built from these outlines. Where that build lives is still open.

@@ -136,6 +136,66 @@ describe("file glyphs", () => {
   });
 });
 
+describe("workbench glyphs", () => {
+  // Codicon IDs checked against the Codicon library listing in the VS Code
+  // product icon reference (code.visualstudio.com/api/references/icons-in-labels,
+  // read 2026-12-08). A product icon theme maps a glyph to its ID as it is.
+  const CODICON_IDS = new Set([
+    "files",
+    "search",
+    "source-control",
+    "debug-alt",
+    "extensions",
+    "account",
+    "settings-gear",
+    "add",
+    "close",
+    "ellipsis",
+    "chevron-right",
+    "chevron-down",
+    "chevron-left",
+    "chevron-up",
+    "refresh",
+    "collapse-all",
+    "filter",
+    "check",
+    "new-file",
+    "new-folder",
+  ]);
+
+  it("are each named by a codicon ID from the reference", () => {
+    const workbench = names.filter((name) => ICONS[name].group === "workbench");
+    assert.deepEqual(workbench.sort(), [...CODICON_IDS].sort());
+  });
+});
+
+describe("arc points", () => {
+  const withBody = (d, fn) => {
+    const saved = ICONS.file.body;
+    ICONS.file.body = [["path", { d }]];
+    try {
+      return fn();
+    } finally {
+      ICONS.file.body = saved;
+    }
+  };
+
+  it("add the extreme points an arc passes through, and only those", () => {
+    // The upper half of a circle of radius 6 around (10, 17): its top is at y 11, its bottom (y 23) is not drawn.
+    const points = withBody("M4 17a6 6 0 0 1 12 0", () => iconPoints("file"));
+    assert.ok(points.some(([x, y]) => x === 10 && y === 11));
+    assert.ok(!points.some(([, y]) => y > 17));
+    // The same ends with the other sweep draw the lower half.
+    const lower = withBody("M4 17a6 6 0 0 0 12 0", () => iconPoints("file"));
+    assert.ok(lower.some(([x, y]) => x === 10 && y === 23));
+  });
+
+  it("refuse an elliptical or rotated arc", () => {
+    assert.throws(() => withBody("M4 10a6 4 0 0 1 12 0", () => iconPoints("file")), /circular and unrotated/);
+    assert.throws(() => withBody("M4 10a6 6 30 0 1 12 0", () => iconPoints("file")), /circular and unrotated/);
+  });
+});
+
 describe("status glyphs", () => {
   const status = names.filter((name) => ICONS[name].group === "status");
 
