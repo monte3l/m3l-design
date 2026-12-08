@@ -71,14 +71,14 @@ describe("freshness.mjs report", () => {
   it("exits 0 and says so when every page is within the limit", async () => {
     const result = await cli(await repo(), ["--today", "2026-03-01"]);
     assert.equal(result.code, 0, result.err);
-    assert.equal(result.out, "All 2 pages were committed or reviewed within 180 days (today is 2026-03-01).");
+    assert.equal(result.out, "All 2 pages were committed or reviewed within 180 days.");
   });
 
   it("exits 1 with a Markdown table of the pages that are past the limit, oldest problem first by page", async () => {
     const result = await cli(await repo(), ["--today", "2026-11-20"]);
     assert.equal(result.code, 1, result.err);
-    assert.match(result.out, /^1 of 2 pages need a look \(limit 180 days, today is 2026-11-20\)\./);
-    assert.match(result.out, /\| Page \| Finding \| Detail \|\n\| --- \| --- \| --- \|\n\| `README\.md` \| STALE \| last touched 2026-01-10 \(last commit\), 314 days ago \|/);
+    assert.match(result.out, /^1 of 2 pages need a look \(limit 180 days\)\.\n/);
+    assert.match(result.out, /\| Page \| Finding \| Detail \|\n\| --- \| --- \| --- \|\n\| `README\.md` \| STALE \| last touched 2026-01-10 \(last commit\) \|/);
     assert.ok(!result.out.includes("docs/a.md"), "a page within the limit is not listed");
     assert.match(result.out, /set `reviewed: YYYY-MM-DD` in its frontmatter/);
     assert.equal(result.err, "");
@@ -111,14 +111,25 @@ describe("freshness.mjs report", () => {
     assert.match(bad.out, /\| `README\.md` \| INVALID \| reviewed "soon" is not a date written YYYY-MM-DD \|/);
     const future = await cli(await repo({ readme: "---\nreviewed: 2027-01-01\n---\n# Fixture\n" }), ["--today", "2026-11-20"]);
     assert.equal(future.code, 1);
-    assert.match(future.out, /\| FUTURE \| reviewed 2027-01-01 is after today \(2026-11-20\) \|/);
+    assert.match(future.out, /\| FUTURE \| reviewed 2027-01-01 is in the future \|/);
     assert.match(future.out, /\| STALE \|/, "the page is still aged by its commit");
   });
 
   it("uses the clock for today when --today is not given", async () => {
-    const result = await cli(await repo(), [], { now: () => "2026-03-01" });
-    assert.equal(result.code, 0);
-    assert.match(result.out, /today is 2026-03-01/);
+    assert.equal((await cli(await repo(), [], { now: () => "2026-03-01" })).code, 0);
+    assert.equal((await cli(await repo(), [], { now: () => "2026-11-20" })).code, 1);
+  });
+
+  it("prints the same report on different days while the findings stay the same", async () => {
+    const root = await repo({ readme: "---\nreviewed: 2027-01-01\n---\n# Fixture\n" });
+    const first = await cli(root, ["--today", "2026-11-20"]);
+    const later = await cli(root, ["--today", "2026-12-08"]);
+    assert.equal(first.code, 1, first.err);
+    assert.equal(later.code, 1, later.err);
+    assert.equal(later.out, first.out, "a body that changes every day would edit the issue on every run");
+    assert.doesNotMatch(first.out, /today|days ago|2026-11-20/);
+    const fresh = await cli(await repo(), ["--today", "2026-03-01"]);
+    assert.equal((await cli(await repo(), ["--today", "2026-03-02"])).out, fresh.out);
   });
 });
 
