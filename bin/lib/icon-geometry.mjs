@@ -87,6 +87,56 @@ export const ICONS = Object.freeze({
   "new-folder": { group: "workbench", title: "New folder", body: [path("M10 16H2V4h6l2 2h8v4"), path("M15 12v6M12 15h6")] },
 });
 
+/**
+ * The font file and the code point of each glyph in it. The code points sit in
+ * the Unicode Private Use Area, from U+E000, so no text ever renders as a
+ * glyph by accident. They are listed by hand, not counted from the set order,
+ * because a product icon theme stores them: a glyph keeps its code point for
+ * good, and a new glyph takes the next free one.
+ */
+export const FONT = Object.freeze({ family: "m3l-icons", file: "m3l-icons.woff" });
+
+export const CODEPOINTS = Object.freeze({
+  info: 0xe000,
+  success: 0xe001,
+  warning: 0xe002,
+  danger: 0xe003,
+  file: 0xe004,
+  folder: 0xe005,
+  "folder-open": 0xe006,
+  "folder-root": 0xe007,
+  "folder-root-open": 0xe008,
+  "file-code": 0xe009,
+  "file-markup": 0xe00a,
+  "file-data": 0xe00b,
+  "file-docs": 0xe00c,
+  "file-image": 0xe00d,
+  "file-config": 0xe00e,
+  "file-lock": 0xe00f,
+  "file-test": 0xe010,
+  "file-archive": 0xe011,
+  files: 0xe012,
+  search: 0xe013,
+  "source-control": 0xe014,
+  "debug-alt": 0xe015,
+  extensions: 0xe016,
+  account: 0xe017,
+  "settings-gear": 0xe018,
+  add: 0xe019,
+  close: 0xe01a,
+  ellipsis: 0xe01b,
+  "chevron-right": 0xe01c,
+  "chevron-down": 0xe01d,
+  "chevron-left": 0xe01e,
+  "chevron-up": 0xe01f,
+  refresh: 0xe020,
+  "collapse-all": 0xe021,
+  filter: 0xe022,
+  check: 0xe023,
+  "new-file": 0xe024,
+  "new-folder": 0xe025,
+});
+
 const element = ([tag, attrs]) =>
   `<${tag} ${Object.entries(attrs)
     .map(([name, value]) => `${name}="${value}"`)
@@ -124,12 +174,19 @@ export function iconSvg(name) {
   ].join("\n");
 }
 
-/** The manifest a consumer reads to find a glyph: name, group, title and file, in set order. */
+/** A code point as the manifest writes it: upper-case hex, four digits or more, no prefix. */
+export const codepointHex = (codepoint) => codepoint.toString(16).toUpperCase().padStart(4, "0");
+
+/**
+ * The manifest a consumer reads to find a glyph: name, group, title, file and
+ * code point in the font, in set order, plus the font's family and file.
+ */
 export function iconManifest() {
   return `${JSON.stringify(
     {
       grid: GRID,
-      icons: Object.entries(ICONS).map(([name, { group, title }]) => ({ name, group, title, file: `${name}.svg` })),
+      font: FONT,
+      icons: Object.entries(ICONS).map(([name, { group, title }]) => ({ name, group, title, file: `${name}.svg`, codepoint: codepointHex(CODEPOINTS[name]) })),
     },
     null,
     2,

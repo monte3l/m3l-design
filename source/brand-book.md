@@ -323,6 +323,10 @@ treated as canonical when the two disagree.
   needs, and the workbench glyphs a product icon theme replaces. A file kind
   is the file glyph with one mark inside the page. A workbench glyph is named
   by its VS Code codicon ID.
+- The same generator builds `m3l-icons.woff`, an icon font of the whole set
+  for a VS Code product icon theme. Each glyph has a fixed code point in the
+  Private Use Area, and its outline is the stroke drawn as filled shapes, so
+  it matches the SVG.
 - Icons are decorative (`aria-hidden="true"`) whenever a text label next to
   them says the same thing.
 
