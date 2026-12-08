@@ -115,6 +115,126 @@
       "group": "kinds",
       "title": "Archive",
       "file": "file-archive.svg"
+    },
+    {
+      "name": "files",
+      "group": "workbench",
+      "title": "Explorer",
+      "file": "files.svg"
+    },
+    {
+      "name": "search",
+      "group": "workbench",
+      "title": "Search",
+      "file": "search.svg"
+    },
+    {
+      "name": "source-control",
+      "group": "workbench",
+      "title": "Source control",
+      "file": "source-control.svg"
+    },
+    {
+      "name": "debug-alt",
+      "group": "workbench",
+      "title": "Run and debug",
+      "file": "debug-alt.svg"
+    },
+    {
+      "name": "extensions",
+      "group": "workbench",
+      "title": "Extensions",
+      "file": "extensions.svg"
+    },
+    {
+      "name": "account",
+      "group": "workbench",
+      "title": "Account",
+      "file": "account.svg"
+    },
+    {
+      "name": "settings-gear",
+      "group": "workbench",
+      "title": "Settings",
+      "file": "settings-gear.svg"
+    },
+    {
+      "name": "add",
+      "group": "workbench",
+      "title": "Add",
+      "file": "add.svg"
+    },
+    {
+      "name": "close",
+      "group": "workbench",
+      "title": "Close",
+      "file": "close.svg"
+    },
+    {
+      "name": "ellipsis",
+      "group": "workbench",
+      "title": "More actions",
+      "file": "ellipsis.svg"
+    },
+    {
+      "name": "chevron-right",
+      "group": "workbench",
+      "title": "Chevron right",
+      "file": "chevron-right.svg"
+    },
+    {
+      "name": "chevron-down",
+      "group": "workbench",
+      "title": "Chevron down",
+      "file": "chevron-down.svg"
+    },
+    {
+      "name": "chevron-left",
+      "group": "workbench",
+      "title": "Chevron left",
+      "file": "chevron-left.svg"
+    },
+    {
+      "name": "chevron-up",
+      "group": "workbench",
+      "title": "Chevron up",
+      "file": "chevron-up.svg"
+    },
+    {
+      "name": "refresh",
+      "group": "workbench",
+      "title": "Refresh",
+      "file": "refresh.svg"
+    },
+    {
+      "name": "collapse-all",
+      "group": "workbench",
+      "title": "Collapse all",
+      "file": "collapse-all.svg"
+    },
+    {
+      "name": "filter",
+      "group": "workbench",
+      "title": "Filter",
+      "file": "filter.svg"
+    },
+    {
+      "name": "check",
+      "group": "workbench",
+      "title": "Check",
+      "file": "check.svg"
+    },
+    {
+      "name": "new-file",
+      "group": "workbench",
+      "title": "New file",
+      "file": "new-file.svg"
+    },
+    {
+      "name": "new-folder",
+      "group": "workbench",
+      "title": "New folder",
+      "file": "new-folder.svg"
     }
   ]
 }

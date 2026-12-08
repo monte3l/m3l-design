@@ -319,8 +319,10 @@ treated as canonical when the two disagree.
   first in the set and keep their v1 shapes. Keep one distinct shape per
   status.
 - The set grows in groups. Today it has the status glyphs, the file and
-  folder glyphs (root folders included) and the file kinds a file icon theme
-  needs. A file kind is the file glyph with one mark inside the page.
+  folder glyphs (root folders included), the file kinds a file icon theme
+  needs, and the workbench glyphs a product icon theme replaces. A file kind
+  is the file glyph with one mark inside the page. A workbench glyph is named
+  by its VS Code codicon ID.
 - Icons are decorative (`aria-hidden="true"`) whenever a text label next to
   them says the same thing.
 

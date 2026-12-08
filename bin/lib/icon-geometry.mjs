@@ -27,6 +27,7 @@ export const GROUPS = Object.freeze({
   status: "Status: the Callout, Badge and Input glyphs. One distinct shape per status.",
   files: "Files: the base glyphs a file icon theme needs.",
   kinds: "File kinds: the file glyph with a mark for what the file holds.",
+  workbench: "Workbench: the VS Code interface glyphs a product icon theme replaces, each named by its codicon ID.",
 });
 
 const circle = (cx, cy, r) => ["circle", { cx, cy, r }];
@@ -58,6 +59,32 @@ export const ICONS = Object.freeze({
   "file-lock": { group: "kinds", title: "Lock file", body: [PAGE, FOLD, path("M7 13h6v3H7Z"), path("M8.5 13v-3h3v3")] },
   "file-test": { group: "kinds", title: "Test", body: [PAGE, FOLD, path("M7 12.5 9 14.5l4-5")] },
   "file-archive": { group: "kinds", title: "Archive", body: [PAGE, FOLD, path("m10 8 1 1-1 1 1 1"), path("M9 13.5h2v2H9Z")] },
+  // Workbench glyphs. Each name is a codicon ID from the VS Code product icon
+  // reference, so a product icon theme can map the glyph to that ID as it is.
+  files: { group: "workbench", title: "Explorer", body: [path("M2 6h7l3 3v9H2Z"), path("M9 6v3h3"), path("M6 6V2h6l5 5v8h-5")] },
+  search: { group: "workbench", title: "Search", body: [circle(8.5, 8.5, 5.5), path("m12.5 12.5 5 5")] },
+  "source-control": { group: "workbench", title: "Source control", body: [circle(6, 4, 2), circle(6, 16, 2), circle(14, 6, 2), path("M6 6v8"), path("M14 8v1a4 4 0 0 1-4 4H6")] },
+  "debug-alt": { group: "workbench", title: "Run and debug", body: [path("M3 3l8 5-8 5Z"), circle(13.5, 14, 3), path("M9 14h1.5M16.5 14H18")] },
+  extensions: { group: "workbench", title: "Extensions", body: [path("M3 3h5v5H3Z"), path("M3 12h5v5H3Z"), path("M12 12h5v5h-5Z"), path("M13 2h5v5h-5Z")] },
+  account: { group: "workbench", title: "Account", body: [circle(10, 7, 3.5), path("M4 17a6 6 0 0 1 12 0")] },
+  "settings-gear": {
+    group: "workbench",
+    title: "Settings",
+    body: [circle(10, 10, 5.5), circle(10, 10, 2), path("M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18"), path("m4.34 4.34 1.77 1.77m7.78 7.78 1.77 1.77M4.34 15.66l1.77-1.77m7.78-7.78 1.77-1.77")],
+  },
+  add: { group: "workbench", title: "Add", body: [path("M10 4v12M4 10h12")] },
+  close: { group: "workbench", title: "Close", body: [path("m5 5 10 10m0-10L5 15")] },
+  ellipsis: { group: "workbench", title: "More actions", body: [path("M5 10h.01M10 10h.01M15 10h.01")] },
+  "chevron-right": { group: "workbench", title: "Chevron right", body: [path("m8 5 5 5-5 5")] },
+  "chevron-down": { group: "workbench", title: "Chevron down", body: [path("m5 8 5 5 5-5")] },
+  "chevron-left": { group: "workbench", title: "Chevron left", body: [path("m12 5-5 5 5 5")] },
+  "chevron-up": { group: "workbench", title: "Chevron up", body: [path("m5 12 5-5 5 5")] },
+  refresh: { group: "workbench", title: "Refresh", body: [path("M16 10a6 6 0 1 1-1.76-4.24"), path("M15 2v4h-4")] },
+  "collapse-all": { group: "workbench", title: "Collapse all", body: [path("M6 2h12v12"), path("M2 6h12v12H2Z"), path("M5 12h6")] },
+  filter: { group: "workbench", title: "Filter", body: [path("M2 4h16l-6 7v6l-4-2v-4Z")] },
+  check: { group: "workbench", title: "Check", body: [path("m4 10.5 4 4 8-9")] },
+  "new-file": { group: "workbench", title: "New file", body: [path("M10 18H4V2h7l4 4v4"), path("M11 2v4h4"), path("M15 12v6M12 15h6")] },
+  "new-folder": { group: "workbench", title: "New folder", body: [path("M10 16H2V4h6l2 2h8v4"), path("M15 12v6M12 15h6")] },
 });
 
 const element = ([tag, attrs]) =>
@@ -111,9 +138,11 @@ export function iconManifest() {
 
 /**
  * Every coordinate of a glyph's centre lines, as absolute [x, y] points. It
- * follows the path commands the set uses (M, L, H, V, Z and their relative
+ * follows the path commands the set uses (M, L, H, V, A, Z and their relative
  * forms) and adds a circle's four extreme points, so a test can hold every
- * glyph inside the live area. An unknown command throws rather than pass.
+ * glyph inside the live area. An arc must be circular and unrotated; it adds
+ * its end point and each extreme point of its circle that it passes through.
+ * An unknown command throws rather than pass.
  */
 export function iconPoints(name) {
   const points = [];
@@ -156,6 +185,39 @@ export function iconPoints(name) {
           const v = next();
           y = relative ? y + v : v;
           break;
+        }
+        case "A": {
+          const r = next();
+          const ry = next();
+          const rotation = next();
+          const large = next();
+          const sweep = next();
+          const dx = next();
+          const dy = next();
+          if (r !== ry || rotation !== 0) throw new Error(`icon ${name}: an arc must be circular and unrotated`);
+          const [x0, y0] = [x, y];
+          x = relative ? x + dx : dx;
+          y = relative ? y + dy : dy;
+          // The centre, from the SVG endpoint parameterisation with rx = ry and no rotation.
+          const [mx, my] = [(x0 - x) / 2, (y0 - y) / 2];
+          const half = Math.hypot(mx, my);
+          const reach = Math.sqrt(Math.max(0, r * r - half * half)) / half;
+          const sign = large === sweep ? -1 : 1;
+          const [cx, cy] = [(x0 + x) / 2 + sign * reach * my, (y0 + y) / 2 - sign * reach * mx];
+          const radius = Math.max(r, half);
+          // Add each extreme point of the circle that the arc passes through.
+          const angle = (px, py) => Math.atan2(py - cy, px - cx);
+          const turn = 2 * Math.PI;
+          const from = angle(x0, y0);
+          const span = (((sweep ? angle(x, y) - from : from - angle(x, y)) % turn) + turn) % turn;
+          for (const k of [0, 1, 2, 3]) {
+            const at = (k * Math.PI) / 2;
+            const travelled = (((sweep ? at - from : from - at) % turn) + turn) % turn;
+            if (travelled > span) continue;
+            points.push([Math.round((cx + radius * Math.cos(at)) * 100) / 100, Math.round((cy + radius * Math.sin(at)) * 100) / 100]);
+          }
+          points.push([Math.round(x * 100) / 100, Math.round(y * 100) / 100]);
+          continue;
         }
         case "Z":
           [x, y] = start;
