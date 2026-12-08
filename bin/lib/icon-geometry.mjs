@@ -26,10 +26,13 @@ export const GRID = Object.freeze({ size: 20, stroke: 2, live: [2, 18] });
 export const GROUPS = Object.freeze({
   status: "Status: the Callout, Badge and Input glyphs. One distinct shape per status.",
   files: "Files: the base glyphs a file icon theme needs.",
+  kinds: "File kinds: the file glyph with a mark for what the file holds.",
 });
 
 const circle = (cx, cy, r) => ["circle", { cx, cy, r }];
 const path = (d) => ["path", { d }];
+const PAGE = path("M4 2h8l4 4v12H4Z");
+const FOLD = path("M12 2v4h4");
 
 /**
  * The glyphs, by file name. `title` names what the glyph shows, for the docs
@@ -41,9 +44,20 @@ export const ICONS = Object.freeze({
   success: { group: "status", title: "Success", body: [circle(10, 10, 8), path("M6.5 10.5 9 13l4.5-5.5")] },
   warning: { group: "status", title: "Warning", body: [path("M10 2.5 18 17H2Z"), path("M10 8v3.5M10 14.5v.01")] },
   danger: { group: "status", title: "Danger", body: [path("M7 2h6l5 5v6l-5 5H7l-5-5V7Z"), path("m7.5 7.5 5 5m0-5-5 5")] },
-  file: { group: "files", title: "File", body: [path("M4 2h8l4 4v12H4Z"), path("M12 2v4h4")] },
+  file: { group: "files", title: "File", body: [PAGE, FOLD] },
   folder: { group: "files", title: "Folder", body: [path("M2 4h6l2 2h8v10H2Z")] },
   "folder-open": { group: "files", title: "Open folder", body: [path("M2 16V4h6l2 2h6v3"), path("M2 16 5 9h13l-3 7Z")] },
+  "folder-root": { group: "files", title: "Root folder", body: [path("M2 4h6l2 2h8v10H2Z"), path("m7 13 3-3 3 3")] },
+  "folder-root-open": { group: "files", title: "Open root folder", body: [path("M2 16V4h6l2 2h6v3"), path("M2 16 5 9h13l-3 7Z"), path("m8 14 2-2 2 2")] },
+  "file-code": { group: "kinds", title: "Code", body: [PAGE, FOLD, path("M8.5 9.5 6.5 12l2 2.5"), path("m11.5 9.5 2 2.5-2 2.5")] },
+  "file-markup": { group: "kinds", title: "Markup", body: [PAGE, FOLD, path("M9 9.5 7 12l2 2.5"), path("m13 9-2 6")] },
+  "file-data": { group: "kinds", title: "Data", body: [PAGE, FOLD, path("M7 10h.01M7 14h.01"), path("M10 10h3M10 14h3")] },
+  "file-docs": { group: "kinds", title: "Documentation", body: [PAGE, FOLD, path("M7 10h6M7 14h4")] },
+  "file-image": { group: "kinds", title: "Image", body: [PAGE, FOLD, path("m7 15 3-4 3 4"), path("M8 9v.01")] },
+  "file-config": { group: "kinds", title: "Configuration", body: [PAGE, FOLD, circle(10, 12, 2), path("M10 8.5v.01M10 15.5v.01M6.5 12h.01M13.5 12h.01")] },
+  "file-lock": { group: "kinds", title: "Lock file", body: [PAGE, FOLD, path("M7 13h6v3H7Z"), path("M8.5 13v-3h3v3")] },
+  "file-test": { group: "kinds", title: "Test", body: [PAGE, FOLD, path("M7 12.5 9 14.5l4-5")] },
+  "file-archive": { group: "kinds", title: "Archive", body: [PAGE, FOLD, path("m10 8 1 1-1 1 1 1"), path("M9 13.5h2v2H9Z")] },
 });
 
 const element = ([tag, attrs]) =>

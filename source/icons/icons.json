@@ -49,6 +49,72 @@
       "group": "files",
       "title": "Open folder",
       "file": "folder-open.svg"
+    },
+    {
+      "name": "folder-root",
+      "group": "files",
+      "title": "Root folder",
+      "file": "folder-root.svg"
+    },
+    {
+      "name": "folder-root-open",
+      "group": "files",
+      "title": "Open root folder",
+      "file": "folder-root-open.svg"
+    },
+    {
+      "name": "file-code",
+      "group": "kinds",
+      "title": "Code",
+      "file": "file-code.svg"
+    },
+    {
+      "name": "file-markup",
+      "group": "kinds",
+      "title": "Markup",
+      "file": "file-markup.svg"
+    },
+    {
+      "name": "file-data",
+      "group": "kinds",
+      "title": "Data",
+      "file": "file-data.svg"
+    },
+    {
+      "name": "file-docs",
+      "group": "kinds",
+      "title": "Documentation",
+      "file": "file-docs.svg"
+    },
+    {
+      "name": "file-image",
+      "group": "kinds",
+      "title": "Image",
+      "file": "file-image.svg"
+    },
+    {
+      "name": "file-config",
+      "group": "kinds",
+      "title": "Configuration",
+      "file": "file-config.svg"
+    },
+    {
+      "name": "file-lock",
+      "group": "kinds",
+      "title": "Lock file",
+      "file": "file-lock.svg"
+    },
+    {
+      "name": "file-test",
+      "group": "kinds",
+      "title": "Test",
+      "file": "file-test.svg"
+    },
+    {
+      "name": "file-archive",
+      "group": "kinds",
+      "title": "Archive",
+      "file": "file-archive.svg"
     }
   ]
 }

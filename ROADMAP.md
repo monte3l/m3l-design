@@ -15,7 +15,7 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 - **Roles that [m3l-themes](https://github.com/monte3l/m3l-themes) needs, none yet committed.** There is no date, and no issue until someone takes one on. Without them, the matching m3l-themes work waits or maps colours itself.
   - **Syntax colour roles.** A role group for code, which the VS Code theme's TextMate scopes and semantic tokens need ([m3l-themes#11](https://github.com/monte3l/m3l-themes/issues/11)). The CodeBlock docs say syntax tokens are out of v1 scope. (tracker: M3L-6)
-  - **An icon glyph set.** The grid, the generator, the status glyphs and the base file and folder glyphs are in `source/icons/`. File kinds and the workbench glyphs a product icon theme replaces are still to come, and a product icon theme also needs the glyphs as an icon font. (tracker: M3L-212)
+  - **An icon glyph set.** The grid, the generator, the status glyphs, the file and folder glyphs and the file kinds are in `source/icons/`. The workbench glyphs a product icon theme replaces are still to come, and a product icon theme also needs the glyphs as an icon font. (tracker: M3L-212)
 - Nothing else is planned. The OpenSSF Silver badge and Baseline level 3 are reached, and the criteria and their answers stay in [`.bestpractices.json`](.bestpractices.json), to be kept true as the repository changes. Gold needs the second owner to author changes and a significant contributor from outside the organization, which [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) describes. The organization stays at two members, so Gold is not planned.
 
 ## Known limits

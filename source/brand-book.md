@@ -318,8 +318,9 @@ treated as canonical when the two disagree.
 - The four status glyphs (circle-i, circle-check, triangle, octagon) were the
   first in the set and keep their v1 shapes. Keep one distinct shape per
   status.
-- The set grows in groups. Today it has the status glyphs and the base file
-  and folder glyphs a file icon theme needs.
+- The set grows in groups. Today it has the status glyphs, the file and
+  folder glyphs (root folders included) and the file kinds a file icon theme
+  needs. A file kind is the file glyph with one mark inside the page.
 - Icons are decorative (`aria-hidden="true"`) whenever a text label next to
   them says the same thing.
 
