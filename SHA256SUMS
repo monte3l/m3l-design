@@ -43,7 +43,7 @@ ca369a56f09cb72fff6bbfd2bf7c62e8ac3c974a9609fe8df46d75d0cd21f5d3  source/docs-ki
 09f86a509e6b9403e80b75402be017c3c7fe9956d0f89a4ba054374686947883  source/docs-kit/lib/freshness.mjs
 1df75623dbef330f77241816e1da4d12eb76a135dac28fbbf6d46d23118d2669  source/docs-kit/lib/highlight.mjs
 5a50a1f4d1fbc728739a1ac4ec8b43077a0136257e61aaae1a17cbefe838fd28  source/docs-kit/lib/live-site.mjs
-557ffd5e8eb9a4d5c3a9c41037f2ae88c7d9deb180519ba28019b96f801d5fb9  source/docs-kit/lib/markdown.mjs
+3f376333dfa0be722d0fbf380dfa88a8ecced4e0a8c366da0b6dfbdc8794f167  source/docs-kit/lib/markdown.mjs
 6106ef065db490c705de63ded4016c326fe705f4691f2c8eb25a85ccae7dcb80  source/docs-kit/lib/parity.mjs
 e5632e64da4f8a9a40d6ac91754027221e752ae73de3967e5848d546f88c922b  source/docs-kit/lib/site-headers.mjs
 9d2a5c51d6168ca4472f7b6e751fa696a7d0dc471ab20bd5f71a64c7db7c2661  source/docs-kit/site.css

@@ -450,9 +450,11 @@ function parseBlocks(lines, nested = false) {
 // (or start/end of string) on both outer sides -- GFM's own intraword rule
 // for underscore emphasis -- so `snake_case_name` is never misread as
 // `snake<em>case</em>name`; `*`/`**` carry no such restriction, matching
-// GFM there too.
+// GFM there too. A single `*` follows GFM's flanking rule instead: it opens
+// only when no whitespace follows and closes only when none precedes, so a
+// wildcard such as `color-ansi-* palette and color-cyan-*` stays literal.
 const INLINE_TOKEN_RE =
-  /`([^`]+)`|\[(!\[[^\]]*\]\([^)]+\))\]\(([^)]+)\)|!\[([^\]]*)\]\(([^)]+)\)|\[\^([^\]]+)\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+?)\*\*|(?<![\w_])__([^_]+?)__(?![\w_])|\*([^*]+?)\*|(?<![\w_])_([^_]+?)_(?![\w_])/g;
+  /`([^`]+)`|\[(!\[[^\]]*\]\([^)]+\))\]\(([^)]+)\)|!\[([^\]]*)\]\(([^)]+)\)|\[\^([^\]]+)\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+?)\*\*|(?<![\w_])__([^_]+?)__(?![\w_])|\*(?![\s*])([^*]+?)(?<![\s*])\*|(?<![\w_])_([^_]+?)_(?![\w_])/g;
 
 function renderFootnoteRef(label, ctx) {
   if (!ctx.footnoteDefs.has(label)) {
