@@ -19,6 +19,7 @@
  * a raw HTML tag outside a code span is not parsed as markup, only ever
  * escaped and printed as literal text.
  */
+import { HighlightError, renderHighlighted } from "./highlight.mjs";
 
 /** Thrown for a markdown construct this renderer cannot render correctly. */
 export class MarkdownError extends Error {
@@ -507,12 +508,20 @@ function renderInline(text, ctx) {
   return result;
 }
 
-function renderCodeBlock(lang, text) {
+function renderCodeBlock(lang, text, ctx) {
   const label = lang || "text";
+  const lines = ctx.highlight ? ctx.highlight(text, lang || "text") : undefined;
+  let codeHtml;
+  try {
+    codeHtml = lines === undefined ? escapeHtml(text) : renderHighlighted(text, lines, ctx.colorPairs);
+  } catch (cause) {
+    if (cause instanceof HighlightError) throw new MarkdownError(`code block (${label}): ${cause.message}`, { cause });
+    throw cause;
+  }
   return [
     `<figure class="m3l-code-block">`,
     `<figcaption class="m3l-code-block__header caption"><span class="m3l-code-block__lang">${escapeHtml(label)}</span></figcaption>`,
-    `<pre tabindex="0" aria-label="${escapeHtml(label)}"><code class="code">${escapeHtml(text)}</code></pre>`,
+    `<pre tabindex="0" aria-label="${escapeHtml(label)}"><code class="code">${codeHtml}</code></pre>`,
     `</figure>`,
   ].join("");
 }
@@ -582,7 +591,7 @@ function renderBlock(block, ctx) {
       return `<h${block.level} id="${heading.slug}" class="${HEADING_CLASS[block.level]}">${renderInline(block.text, ctx)}</h${block.level}>`;
     }
     case "code":
-      return renderCodeBlock(block.lang, block.text);
+      return renderCodeBlock(block.lang, block.text, ctx);
     case "hr":
       return "<hr>";
     case "blockquote":
@@ -653,6 +662,8 @@ function renderFootnotesSection(ctx) {
  * unchanged by every caller in this repo); it defaults to the identity
  * function, which is enough for a standalone render but never enough for a
  * real multi-page site -- see `source/docs-kit/build.mjs`'s own resolver.
+ * `highlight(code, lang)` is the optional highlighter of `lib/highlight.mjs`;
+ * each colour pair it uses is added to `colorPairs`.
  */
 export function renderMarkdown(rawSource, options = {}) {
   const resolveLink = options.resolveLink ?? ((href) => href);
@@ -666,6 +677,8 @@ export function renderMarkdown(rawSource, options = {}) {
     footnoteOrder: new Map(),
     headingQueue: [...headings],
     italics: [],
+    highlight: options.highlight ?? null,
+    colorPairs: options.colorPairs ?? new Map(),
   };
   const blocks = parseBlocks(lines);
   const bodyHtml = renderBlocks(blocks, ctx);

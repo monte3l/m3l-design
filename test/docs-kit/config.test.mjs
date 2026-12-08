@@ -35,6 +35,7 @@ describe("configProblems", () => {
         nav: [{ href: "index.html", label: "Docs" }],
         manifest: "package.json",
         brand: true,
+        highlight: "scripts/site/highlight.mjs",
       }),
       [],
     );
@@ -115,6 +116,11 @@ describe("configProblems", () => {
     for (const key of ["generators", "parity", "nav"]) {
       one({ [key]: "x" }, new RegExp(`"${key}" must be an array`));
     }
+  });
+
+  it("requires highlight to be a non-empty path string", () => {
+    one({ highlight: ["h.mjs"] }, /"highlight" must be a module path string/);
+    one({ highlight: " " }, /"highlight" must be a module path string/);
   });
 
   it("requires manifest to be a path string", () => {
