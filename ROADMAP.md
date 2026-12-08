@@ -21,7 +21,7 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Known limits
 
-- **One person authors changes.** The second owner approves every change today. What is missing is a second person who also authors changes and can cut a release alone. There is no committed date. See [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet). (tracker: M3L-109)
+- **One person authors changes.** The second owner approves every change today and has merged release pull requests alone. What is missing is a second person who also authors changes. There is no committed date. See [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet). (tracker: M3L-109)
 - **Scorecard's `Maintained` check scores 0 until the repository is 90 days old.** It was created on 2026-10-11, so the check clears around 2027-01-09. Nothing to do but wait. (tracker: M3L-61)
 
 ## Unverified
