@@ -25,6 +25,19 @@ A test holds every glyph to these rules.
 | `file` | files | A file: a page with a folded corner |
 | `folder` | files | A closed folder |
 | `folder-open` | files | An open folder |
+| `folder-root` | files | The root folder of a workspace: a closed folder with a peak |
+| `folder-root-open` | files | The root folder, open: an open folder with a peak |
+| `file-code` | kinds | Source code: the file with angle brackets |
+| `file-markup` | kinds | Markup such as HTML, XML or SVG: the file with an opening bracket and a slash |
+| `file-data` | kinds | Data such as JSON, YAML, TOML or CSV: the file with two key and value rows |
+| `file-docs` | kinds | Documentation such as Markdown or plain text: the file with two lines of text |
+| `file-image` | kinds | An image: the file with a peak and a sun |
+| `file-config` | kinds | Configuration such as dotfiles and tool settings: the file with a gear |
+| `file-lock` | kinds | A lock file that pins dependency versions: the file with a padlock |
+| `file-test` | kinds | A test: the file with a check mark |
+| `file-archive` | kinds | An archive such as zip or tar: the file with a zip and its pull |
+
+Every file kind is the `file` glyph with one mark inside the page, so the kinds read as one family and a theme can fall back to `file` for anything else. Which file names and extensions map to which kind is the theme's choice, not the set's. The root folders add a peak, the shape of the logo, to `folder` and `folder-open`.
 
 `icons.json` lists the same glyphs with their group, title and file name, in this order. A consumer reads it rather than the file names, so a new glyph needs no code change on its side.
 
@@ -36,5 +49,5 @@ A test holds every glyph to these rules.
 
 ### What the set does not have yet
 
-- File kinds (code, markup, data, docs, image, config, lock, test, archive) and the workbench glyphs a product icon theme replaces. They are planned, in that order.
+- The workbench glyphs a product icon theme replaces. They are planned next.
 - An icon font. A VS Code product icon theme takes its glyphs only from a font, so it needs one built from these outlines. Where that build lives is still open.

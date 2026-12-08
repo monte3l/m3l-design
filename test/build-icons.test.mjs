@@ -114,6 +114,28 @@ describe("grid rules", () => {
   });
 });
 
+describe("file glyphs", () => {
+  it("draw every file kind as the file glyph with a mark inside the page", () => {
+    const kinds = names.filter((name) => ICONS[name].group === "kinds");
+    assert.ok(kinds.length > 0);
+    for (const name of kinds) {
+      assert.ok(name.startsWith("file-"), `${name}: a file kind is named file-<kind>`);
+      assert.ok(iconBody(name).startsWith(iconBody("file")), `${name} does not start with the file glyph`);
+      assert.ok(iconBody(name).length > iconBody("file").length, `${name} has no mark`);
+    }
+  });
+
+  it("draw each root folder as its folder with a mark added", () => {
+    for (const [root, base] of [
+      ["folder-root", "folder"],
+      ["folder-root-open", "folder-open"],
+    ]) {
+      assert.ok(iconBody(root).startsWith(iconBody(base)), `${root} does not start with ${base}`);
+      assert.ok(iconBody(root).length > iconBody(base).length, `${root} has no mark`);
+    }
+  });
+});
+
 describe("status glyphs", () => {
   const status = names.filter((name) => ICONS[name].group === "status");
 
