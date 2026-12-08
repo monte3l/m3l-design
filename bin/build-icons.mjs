@@ -4,13 +4,15 @@
 
 /**
  * Generates the icon glyph set under `source/icons/` from one geometry module
- * (`bin/lib/icon-geometry.mjs`): one SVG per glyph and `icons.json`, the
- * manifest a consumer reads.
+ * (`bin/lib/icon-geometry.mjs`): one SVG per glyph, `icons.json`, the
+ * manifest a consumer reads, and `m3l-icons.woff`, the icon font a VS Code
+ * product icon theme needs (`bin/lib/icon-font.mjs`).
  *
  *   node bin/build-icons.mjs          write every file
  *   node bin/build-icons.mjs --check  fail if a file is stale, missing or not in the set
  *
- * Every output is plain text, so `--check` compares byte for byte. After
+ * Every output is deterministic, the font included, so `--check` compares
+ * byte for byte. After
  * writing, run `node bin/build-design-tokens.mjs`, because `SHA256SUMS` covers
  * everything under `source/`.
  */
@@ -19,7 +21,8 @@ import { realpathSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { ICONS, iconManifest, iconSvg } from "./lib/icon-geometry.mjs";
+import { iconFont } from "./lib/icon-font.mjs";
+import { FONT, ICONS, iconManifest, iconSvg } from "./lib/icon-geometry.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const ICON_DIR = path.join(root, "source/icons");
@@ -27,9 +30,9 @@ export const ICON_DIR = path.join(root, "source/icons");
 /** Hand-written files that live beside the generated ones. */
 const KEEP = new Set(["README.md"]);
 
-/** Every generated file, as [name, content], in set order. */
+/** Every generated file, as [name, bytes], in set order. */
 export function iconFiles() {
-  return [...Object.keys(ICONS).map((name) => [`${name}.svg`, iconSvg(name)]), ["icons.json", iconManifest()]];
+  return [...Object.keys(ICONS).map((name) => [`${name}.svg`, Buffer.from(iconSvg(name), "utf8")]), ["icons.json", Buffer.from(iconManifest(), "utf8")], [FONT.file, iconFont()]];
 }
 
 /** Write the set into `dir`. Returns the names written. */
@@ -37,7 +40,7 @@ export async function build(dir = ICON_DIR) {
   await mkdir(dir, { recursive: true });
   const written = [];
   for (const [name, content] of iconFiles()) {
-    await writeFile(path.join(dir, name), content, "utf8");
+    await writeFile(path.join(dir, name), content);
     written.push(name);
   }
   return written;
@@ -55,12 +58,12 @@ export async function check(dir = ICON_DIR) {
   for (const [name, content] of expected) {
     let existing = null;
     try {
-      existing = await readFile(path.join(dir, name), "utf8");
+      existing = await readFile(path.join(dir, name));
     } catch (cause) {
       if (cause.code !== "ENOENT") throw cause;
     }
     if (existing === null) problems.push(`${name} is missing`);
-    else if (existing !== content) problems.push(`${name} is out of date`);
+    else if (!existing.equals(content)) problems.push(`${name} is out of date`);
   }
   let present = [];
   try {

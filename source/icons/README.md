@@ -61,7 +61,23 @@ Every file kind is the `file` glyph with one mark inside the page, so the kinds 
 
 A workbench glyph is named by its codicon ID, the ID the [VS Code product icon reference](https://code.visualstudio.com/api/references/icons-in-labels#icon-listing) lists in its Codicon library, so a product icon theme maps each glyph to that ID as it is. The reference says a product icon theme can replace each workbench icon by its own ID or every icon by its codicon ID. Many workbench IDs default to the same codicon: `debug-alt` is the default of `run-view-icon` and the debug views, and `chevron-right` and `chevron-down` stand for many collapsed and expanded states. The workbench group covers the activity bar and the most common view actions, not every codicon.
 
-`icons.json` lists the same glyphs with their group, title and file name, in this order. A consumer reads it rather than the file names, so a new glyph needs no code change on its side.
+`icons.json` lists the same glyphs with their group, title, file name and code point in the font, in this order, and names the font. A consumer reads it rather than the file names, so a new glyph needs no code change on its side.
+
+### The icon font
+
+`m3l-icons.woff` holds every glyph of the set, because a VS Code product icon theme takes its glyphs only from a font, and VS Code recommends WOFF ([Product Icon Theme guide](https://code.visualstudio.com/api/extension-guides/product-icon-theme#font-definitions)). The same generator builds it from the same geometry, so the font and the SVGs never drift apart.
+
+| Rule | Value | Why |
+| --- | --- | --- |
+| Family | `m3l-icons` | One family for the whole set |
+| Code points | Unicode Private Use Area, from U+E000, listed by hand in `icons.json` | No text renders as a glyph by accident. A product icon theme stores the code point, so a glyph keeps its own for good and a new glyph takes the next free one |
+| Em | 1000 units, ascender 1000, descender 0 | The glyph fills the em square like a codicon, so it sits where a codicon sat. One grid unit is 50 font units |
+| Outlines | Each stroke drawn as filled shapes at the stroke's width: a rectangle per straight segment, a band per arc, a ring per circle, and a disc at every end and corner for the round caps and joins | A font glyph is filled, not stroked. The shapes overlap and the non-zero fill draws their union, so the glyph matches the SVG |
+| Format | WOFF 1.0 with every table stored uncompressed, no timestamp | The bytes are the same on every run and every Node version, so `--check` compares them and `SHA256SUMS` covers the font. A VS Code extension package is zipped, so the size costs nothing there |
+
+A product icon theme maps a codicon ID to a glyph with `fontCharacter`, written as a CSS escape of the code point, for example `"add": { "fontCharacter": "\\E019" }`. The font has no other characters, not even a space.
+
+The font is built here, not in the theme repository, because it is part of the glyph set: one generator, one licence and one release for the outlines and the font, and any other consumer gets the same file.
 
 ### Using a glyph
 
@@ -72,4 +88,3 @@ A workbench glyph is named by its codicon ID, the ID the [VS Code product icon r
 ### What the set does not have yet
 
 - Every codicon. The workbench group starts with the activity bar and the most common view actions; more glyphs join it when a theme needs them. What VS Code shows for an icon a product icon theme leaves out is not yet confirmed.
-- An icon font. A VS Code product icon theme takes its glyphs only from a font, so it needs one built from these outlines. Where that build lives is still open.
