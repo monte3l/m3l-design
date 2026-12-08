@@ -109,6 +109,11 @@ is later than the commit date.
 A page git has never seen has no commit date and is not aged unless it has a
 `reviewed` date.
 
+The report names the limit and each page's last-touched date, never today's date
+or an age in days. The same findings print the same text on any day, so a
+workflow that updates an issue only when its body changed leaves it alone until
+a finding does.
+
 > [!WARNING]
 > A shallow clone has only the newest commits, so every date it gave would be
 > wrong in a quiet way. `freshness.mjs` exits 3 instead, and a build that sets

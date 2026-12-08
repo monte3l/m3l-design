@@ -89,7 +89,7 @@ describe("freshnessFindings", () => {
     const out = freshnessFindings({ pages: [dates("a.md", "2026-05-23")], today: TODAY });
     assert.equal(out.length, 1);
     assert.equal(out[0].kind, "STALE");
-    assert.match(out[0].detail, /last touched 2026-05-23 \(last commit\), 181 days ago/);
+    assert.match(out[0].detail, /^last touched 2026-05-23 \(last commit\)$/);
   });
 
   it("takes the newer of the commit date and a usable reviewed date", () => {
@@ -123,7 +123,7 @@ describe("freshnessFindings", () => {
   it("reports a future reviewed date, and never lets it hide an old page", () => {
     const out = freshnessFindings({ pages: [dates("a.md", "2025-01-01", valid("2027-01-01"))], today: TODAY });
     assert.deepEqual(out.map((f) => f.kind), ["FUTURE", "STALE"]);
-    assert.match(out[0].detail, /reviewed 2027-01-01 is after today \(2026-11-20\)/);
+    assert.match(out[0].detail, /^reviewed 2027-01-01 is in the future$/);
     assert.deepEqual(freshnessFindings({ pages: [dates("a.md", "2026-11-19", valid(TODAY))], today: TODAY }), [], "today itself is not the future");
   });
 
