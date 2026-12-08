@@ -64,7 +64,7 @@ This satisfies `access_continuity`, which allows a small project to rely on keys
 
 ## Bus factor
 
-Today's bus factor is **1**, stated plainly. Both owners have full access and one of them approves nearly every change, but one person has written all of them. As of 2026-11-30, `enri3l` authored all 56 merged pull requests written by a person. The rest were opened by Dependabot (17), the release App (8) and the sync App (5). `giulmonte` approved 53 of the 56. The other three are the first pull requests, which landed before the `main` ruleset existed. Growing past 1 means the second owner also authoring changes and cutting a release alone. It is on the [roadmap](ROADMAP.md).
+Today's bus factor is **1**, stated plainly. Both owners have full access and one of them approves nearly every change, but one person has written all of them. As of 2026-11-30, `enri3l` authored all 56 merged pull requests written by a person. The rest were opened by Dependabot (17), the release App (8) and the sync App (5). `giulmonte` approved 53 of the 56. The other three are the first pull requests, which landed before the `main` ruleset existed. Releasing does not hang on that one person. The release App opens the release pull request, so either owner can approve and merge it alone, and as of 2026-12-08 `giulmonte` had done so for five of the seven releases since the App took over (v1.3.0 to v1.3.2, v1.4.0 and v1.5.0). Growing past 1 means the second owner also authoring changes. It is on the [roadmap](ROADMAP.md).
 
 ## Gold-level criteria this project does not meet
 
@@ -77,4 +77,4 @@ Two Gold criteria cannot honestly be met today. Each is recorded **Unmet** in `.
 
 `version_tags_signed` is **Unmet** and only suggested: release tags are lightweight tags made by release-please. Releases are immutable, so a tag cannot be moved, and every release asset carries a Sigstore-backed attestation, which `gh release verify` and `bin/sync-design.sh` check.
 
-Closing the first two means onboarding a second active maintainer and an outside contributor, not a code or process change. See [`ROADMAP.md`](ROADMAP.md).
+Neither is a code or process change. `bus_factor` closes when the second owner also authors changes, which needs no new person. `contributors_unassociated` is not expected to close: the organization stays at its two members, so no significant contributor from outside it is planned. See [`ROADMAP.md`](ROADMAP.md).
