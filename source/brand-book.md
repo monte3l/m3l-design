@@ -297,10 +297,22 @@ treated as canonical when the two disagree.
 
 ## Iconography
 
-- v1 has no icon set (out of scope; see "v1 — complete"). The four status
-  glyphs in the Callout README are simple 20×20 outline shapes (stroke 2,
-  `currentColor`), made only to carry status. If an icon set is adopted,
-  replace them and keep one distinct shape per status.
+- The icon glyph set lives in `source/icons/`: one SVG per glyph and
+  `icons.json`, the manifest a consumer reads. `bin/build-icons.mjs` writes
+  every file from one geometry module, so none is edited by hand. Its README
+  lists the glyphs and how to use them.
+- One grid for every glyph: a 20×20 viewBox, one stroke of 2 with round caps
+  and round joins, no fill, `currentColor` only. Every point of a stroke's
+  centre line sits inside 2 to 18 on both axes, so the stroke never leaves
+  the 1 to 19 box. Round caps and joins echo the rounded peaks of the logo.
+- The glyphs are original drawings made for this set, under the MIT licence
+  like the rest of the code and components. They are not brand assets and do
+  not borrow from another icon set.
+- The four status glyphs (circle-i, circle-check, triangle, octagon) were the
+  first in the set and keep their v1 shapes. Keep one distinct shape per
+  status.
+- The set grows in groups. Today it has the status glyphs and the base file
+  and folder glyphs a file icon theme needs.
 - Icons are decorative (`aria-hidden="true"`) whenever a text label next to
   them says the same thing.
 
@@ -397,7 +409,8 @@ none is urgent:
   `on-danger` text token.
 - No Input hover border. There is no hover-border token.
 - No syntax-highlighting tokens for CodeBlock.
-- No chosen icon set. The status glyphs cover status only.
+- No chosen icon set. The status glyphs covered status only. The icon
+  glyph set in `source/icons/` has since started to close this gap.
 
 **One token decision, since closed:**
 

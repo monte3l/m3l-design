@@ -1,0 +1,54 @@
+{
+  "grid": {
+    "size": 20,
+    "stroke": 2,
+    "live": [
+      2,
+      18
+    ]
+  },
+  "icons": [
+    {
+      "name": "info",
+      "group": "status",
+      "title": "Information",
+      "file": "info.svg"
+    },
+    {
+      "name": "success",
+      "group": "status",
+      "title": "Success",
+      "file": "success.svg"
+    },
+    {
+      "name": "warning",
+      "group": "status",
+      "title": "Warning",
+      "file": "warning.svg"
+    },
+    {
+      "name": "danger",
+      "group": "status",
+      "title": "Danger",
+      "file": "danger.svg"
+    },
+    {
+      "name": "file",
+      "group": "files",
+      "title": "File",
+      "file": "file.svg"
+    },
+    {
+      "name": "folder",
+      "group": "files",
+      "title": "Folder",
+      "file": "folder.svg"
+    },
+    {
+      "name": "folder-open",
+      "group": "files",
+      "title": "Open folder",
+      "file": "folder-open.svg"
+    }
+  ]
+}
