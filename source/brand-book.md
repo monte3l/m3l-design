@@ -94,6 +94,13 @@ practical target yet. Where the accent already clears AAA in light mode
   Their indicator/icon tokens are staggered in lightness so success vs danger
   still reads under red-green colour blindness. Status is never colour alone:
   callouts always carry an icon and a text label.
+- **Terminal palette:** `color-ansi-*` holds the 16 ANSI colours per theme.
+  Red, green, yellow, blue and magenta reuse the status and accent text
+  values. Cyan has its own scale, `color-cyan-*`, the OKLab midpoint of blue
+  and green at every step, so it moves with both. Bright colours sit one step
+  further from the background; in dark that is the `200` step, the OKLab
+  midpoint of 100 and 300. Every slot that carries text is at least 4.5:1 on
+  `color-surface-default`.
 - Every text/surface and UI/surface pairing, per theme, is in
   **Contrast** (`foundations/contrast.md`). All pass WCAG 2.2 AA.
 - Light-mode accent on `color-neutral-0` (`#fefcfd`, the warm page white) is
