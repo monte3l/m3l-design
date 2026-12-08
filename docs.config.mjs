@@ -23,6 +23,7 @@ export default {
     { src: "source/brand-book.md", out: "brand-book.html", group: "Foundations", label: "Brand book", summary: "Voice, colour, type and logo rules for everything monte3l publishes" },
     { src: "source/foundations/contrast.md", out: "contrast.html", group: "Foundations", label: "Contrast", summary: "Contrast ratios for every text and surface colour pair, in both themes" },
     { src: "source/brand/README.md", out: "brand-assets.html", group: "Foundations", label: "Brand assets", summary: "The logo, favicon and social assets, and how they are generated" },
+    { src: "source/icons/README.md", out: "icons.html", group: "Foundations", label: "Icons", summary: "The icon glyph set: its grid, its glyphs and how to use them" },
     { src: "source/components/Badge/README.md", out: "components/badge.html", group: "Components", label: "Badge", summary: "The Badge component: variants, states and markup" },
     { src: "source/components/Button/README.md", out: "components/button.html", group: "Components", label: "Button", summary: "The Button component: variants, states and markup" },
     { src: "source/components/Callout/README.md", out: "components/callout.html", group: "Components", label: "Callout", summary: "The Callout component, used for GitHub alerts: severities and markup" },
