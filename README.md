@@ -208,6 +208,7 @@ and run:
 | `node source/docs-kit/build.mjs --out _site` | Write the docs site |
 | `bash -n bin/*.sh && shellcheck bin/*.sh` | Lint the shell scripts |
 | `npm ci --ignore-scripts --prefix tools/lint`, then `tools/lint/node_modules/.bin/biome lint .` | Lint the JavaScript. CI runs this |
+| `npm ci --ignore-scripts --prefix tools/fuzz`, then `node --test tools/fuzz/properties.js` | Run the property-based fuzz tests. CI runs this |
 | `reuse lint` | The REUSE licensing check |
 
 Change `source/dtcg/` and regenerate. Never edit `tokens.css` or `SHA256SUMS` by

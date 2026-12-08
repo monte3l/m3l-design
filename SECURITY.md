@@ -88,7 +88,7 @@ static analysis (SAST), meaning CodeQL. It describes what is enforced today.
 | CodeQL default setup, `javascript-typescript` and `actions`. Its `CodeQL` check is required on `main` | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
 | Gitleaks and GitHub secret scanning with push protection | Every push and pull request, and weekly in full | Fails the PR, or blocks the push |
 | ScanCode (`scancode.yml`) with `policies.yml` | Every push and pull request | Fails the check on a license in a file that the policy does not list. Not a required check, because the action is still beta |
-| Dependabot alerts, security updates and version updates (`dependabot.yml`) | Weekly, for GitHub Actions and the `tools/deploy` and `tools/lint` npm directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
+| Dependabot alerts, security updates and version updates (`dependabot.yml`) | Weekly, for GitHub Actions and the `tools/deploy`, `tools/fuzz` and `tools/lint` npm directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
 | zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails the check. It runs only when a workflow changes, so it cannot be a required check |
 
 ### Remediation thresholds
@@ -109,7 +109,7 @@ linters are not required, and a reviewer treats a failure in either as blocking.
 ### Process
 
 1. **Identify.** The checks above, plus Dependabot and GitHub security advisories.
-2. **Prioritize.** Severity first, then whether the code ships. The release payload has no dependency, so a finding in an npm tool directory (`tools/deploy`, which runs only in the deploy job, or `tools/lint`, which runs only in the `Checks` lane) affects CI, not a consumer.
+2. **Prioritize.** Severity first, then whether the code ships. The release payload has no dependency, so a finding in an npm tool directory (`tools/deploy`, which runs only in the deploy job, or `tools/fuzz` and `tools/lint`, which run only in the `Checks` lane) affects CI, not a consumer.
 3. **Remediate.** Update, replace or remove the dependency by moving its pinned version.
 4. **Accept, only when nothing else works.** A finding that does not affect the project and has no patched version is dismissed in GitHub with its reason, and a vulnerability judged not exploitable is recorded under the next heading.
 
@@ -179,12 +179,18 @@ defects. Do not "fix" the first one into a standing bypass.
 | --- | --- | --- |
 | Branch-Protection | 8 | The top tier asks for two approvals and a code-owner review. The organization has two members and will stay at two, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has an empty bypass list on purpose. Code-owner review is off so that the dependency-update App's approval counts for a Dependabot PR, and a person who is not the author still approves every other change. Every other protection is on: one approval, approval of the last push, stale-review dismissal, resolved review threads, a merge queue, required checks, code scanning, signed commits, and no force-push or deletion |
 | Maintained | 0 | Scorecard scores any repository under 90 days old as 0. This one was created on 2026-10-11, so it resolves itself on 2027-01-09 |
-| Fuzzing | 0 | Not applicable. The inputs are CSS, design tokens in JSON and a copy script. The resolver reads this repository's own token files, and `sync-design.sh` verifies a fixed hash list, so no untrusted input reaches a parser. A fuzzing library would also end the repository's no-dependency rule |
 
 Signed-Releases scores 10 (scan of 2026-11-29), so it is not a finding. Scorecard
 credits each of the last five releases for being immutable, and every release
 since v1.3.3 also carries its attestation bundle (`vX.Y.Z.sigstore.json`) as an
 asset. No provenance file is needed for the top score.
+
+Fuzzing is not a finding either. Scorecard credits only OSS-Fuzz,
+ClusterFuzzLite or, for JavaScript, a `fast-check` import in a `.js` file, so
+the property-based fuzz tests that take outside text (commit messages and paths
+in `check-payload-commits.mjs`, and the docs kit's Markdown renderer) live in
+`tools/fuzz/properties.js` and run in the `Checks` lane. The seeded tests in
+`test/docs-kit/*.property.test.mjs` need no library and stay as they are.
 
 The OpenSSF Best Practices badge is at Silver, with Baseline levels 1 to 3 met,
 at [project 15706](https://www.bestpractices.dev/projects/15706). The answers
