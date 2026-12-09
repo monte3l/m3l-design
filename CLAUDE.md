@@ -61,6 +61,7 @@ Everything under `.claude/` is wired in `.claude/settings.json`, and every hook 
 | Hook | Event | What it does |
 | --- | --- | --- |
 | `.claude/hooks/block-generated.sh` | PreToolUse, Edit or Write | Refuses hand edits to `tokens.css` and `SHA256SUMS` and points at `bin/build-design-tokens.mjs` |
+| `.claude/hooks/require-signoff.sh` | PreToolUse, Bash (registered first) | Blocks a `git commit` without `-s` or `--signoff`, because the `dco` lane rejects commits without a sign-off. Text inside quotes and heredocs does not count. Without `jq` it falls back to `perl`, then to the raw payload. An org-managed starter from `monte3l/.github` (`blueprint/files/`), kept byte-identical. Fails closed (`onFailure: block`). Tested in `test/harness-require-signoff.test.mjs` |
 | `.claude/hooks/guard-secret-writes.mjs` | PreToolUse, Edit or Write, and Bash | Blocks writing `.env*` files or real secret values. On Bash it is a best-effort text check; its limits are in the hook's header comment. Fails closed (`onFailure: block`) |
 | `.claude/hooks/guard-readonly-agent-bash.mjs` | PreToolUse, Bash | Best effort, asks by default. Limits the agents in its `READONLY_AGENTS` (`Explore`, `code-reviewer`, `silent-failure-hunter`, `token-change-reviewer`) to a short list of read-only commands; the list is in the hook's header comment. Other agents and the main session pass untouched. Fails closed (`onFailure: block`) |
 | `.claude/hooks/guard-no-commonjs.mjs` | PreToolUse, Edit or Write | Blocks `require`, `module.exports` and `__dirname` in JavaScript |
