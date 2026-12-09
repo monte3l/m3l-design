@@ -48,6 +48,12 @@
       "status": "kept"
     },
     {
+      "path": ".claude/hooks/guard-git-push-signed.mjs",
+      "source": "core",
+      "baseSha256": "c1c5b0fc78b5c3f29cc7858160765591b207796fd6534521b61e9e80021bc109",
+      "status": "kept"
+    },
+    {
       "path": ".claude/hooks/guard-no-commonjs.mjs",
       "source": "core",
       "baseSha256": "59a9b156e32b9b81b3a78d5ae2e219938449057871331dd08cad1987f829ca86",
@@ -262,6 +268,12 @@
       "source": "core",
       "baseSha256": "43951a4515cd85eee98b431319c9680a471ea8563c78be425674e1b00d54c4ea",
       "status": "kept"
+    },
+    {
+      "path": "bin/lib/signed-range.mjs",
+      "source": "core",
+      "baseSha256": "9a2ebb49c674b998f2609b0e5ef0db231de8c274c2078e02437662c1e613cc36",
+      "status": "installed"
     },
     {
       "path": "bin/lib/verify-steps.packs.json",
