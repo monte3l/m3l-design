@@ -10,7 +10,11 @@
       "Read(**/secrets/**)",
       "Edit(**/.env)",
       "Edit(**/.env.*)",
-      "Edit(**/secrets/**)"
+      "Edit(**/secrets/**)",
+      "Read(**/credentials.json)",
+      "Read(**/secrets.yaml)",
+      "Edit(**/package-lock.json)",
+      "Edit(**/.git/**)"
     ]
   },
   "hooks": {
@@ -85,6 +89,12 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-shell-portability.mjs\"",
+            "timeout": 30,
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-git-push-signed.mjs\"",
             "timeout": 30,
             "onFailure": "block"
           },
