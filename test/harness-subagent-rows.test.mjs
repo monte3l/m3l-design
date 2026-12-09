@@ -3,11 +3,12 @@
 
 // The subagent-rows mod draws each subagent row from payload text: an agent's name and effort come from agent
 // files and plugins. An escape sequence in either must never reach the terminal, because it could repaint the
-// screen, set the window title (OSC) or forge a row segment. The old subagent-statusline.mjs stripped C0 and C1
-// control characters, and the mod must do the same.
+// screen, set the window title (OSC) or forge a row segment. Since groundwork 1.7.0 the mod's row-format.mjs removes
+// whole escape sequences and every C0 and C1 control character, and register.mjs runs the payload text through it.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { formatEffort, renderAgentRow, sanitizeDisplayText } from "../.claude/skills/subagent-rows/hooks/register.mjs";
+import { formatEffort, renderAgentRow } from "../.claude/skills/subagent-rows/hooks/register.mjs";
+import { sanitizeDisplayText } from "../.claude/skills/subagent-rows/hooks/row-format.mjs";
 
 const ESC = "\u001b";
 const BEL = "\u0007";
@@ -19,8 +20,10 @@ const hasControl = (text) => [...text].some((ch) => ch.charCodeAt(0) < 32 || (ch
 const withoutSgr = (text) => text.replace(new RegExp(`${ESC}\\[[0-9;]*m`, "g"), "");
 
 describe("sanitizeDisplayText", () => {
-  it("removes C0 and C1 control characters and keeps the text around them", () => {
-    assert.equal(sanitizeDisplayText(`a${ESC}b${BEL}c${CSI}d\u007fe\u0000f`), "abcdef");
+  it("removes control characters and the escape sequences they open, and keeps the text around them", () => {
+    // ESC takes the character after it, and the 8-bit CSI takes its final byte `d`.
+    assert.equal(sanitizeDisplayText(`a${ESC}b${BEL}c${CSI}d\u007fe\u0000f`), "acef");
+    assert.equal(sanitizeDisplayText(`a\u0001b\u007fc\u0085d`), "abcd");
   });
 
   it("leaves ordinary and non-ASCII text alone", () => {
@@ -30,7 +33,7 @@ describe("sanitizeDisplayText", () => {
 
 describe("formatEffort", () => {
   it("cleans a string effort", () => {
-    assert.equal(formatEffort(`high${ESC}[2J`), "high[2J");
+    assert.equal(formatEffort(`high${ESC}[2J`), "high");
   });
 
   it("returns null for an effort that is only control characters or empty", () => {
