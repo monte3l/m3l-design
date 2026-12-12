@@ -48,6 +48,7 @@ CI (`.github/workflows/verify.yml`) also runs `jq empty` on every JSON file unde
 - Releases are immutable, and a published tag can never be reused. They are automatic: the `Release` workflow opens a release pull request, and merging it publishes. Never merge it or publish a release without being asked. `/release` reviews that pull request and rehearses the consumer syncs.
 - This repository adopts itself at the source tier (`design/README.md`: `Version adopted` plus `Tier: source`). The docs kit accepts that tier only here, where `designDir` is `.`. Release-please bumps that line and the README's `Version:` line through an `x-release-please-version` comment. Never edit either by hand, and keep the comment on its line.
 - **Commits**: Conventional Commits, `git commit -s` for the DCO sign-off, and a GPG or SSH signature. Use `writing-commits` rather than hand-writing the trailers.
+- **Plugins**: `enabledPlugins` in `.claude/settings.json` turns plugins on but installs nothing. Each contributor runs `claude plugin install <name>@claude-plugins-official --scope project` once per clone. The `m3l-*` plugins from the `monte3l` marketplace stay out of `.claude/settings.json`: each contributor who wants one runs `claude plugin install <name>@monte3l --scope local`, which enables it in the uncommitted `.claude/settings.local.json` for that clone only.
 
 ## Path-scoped rules
 
