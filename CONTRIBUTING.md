@@ -136,6 +136,13 @@ but checking them does not, so no test depends on it.
 
 A change that breaks a row with an enforcing check fails a required check. Biome runs as a linter only: its formatter is off, so layout follows `.editorconfig` and is checked in review.
 
+## Decision records
+
+Decision records are kept in the owners' private Confluence space, not in this
+repository. The owners edit them there directly, without a pull request, and
+the page history records each change. A pull request that a decision shapes
+says so in its description.
+
 ## Code review
 
 Every pull request needs one approval from someone other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. For a change by one owner, that is the other owner. A Dependabot minor or patch update is approved by the dependency-update App, and a major update waits for an owner. What a reviewer checks:
