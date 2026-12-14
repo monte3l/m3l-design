@@ -75,6 +75,22 @@ function renderFontFamilyList(value) {
     .join(", ");
 }
 
+/**
+ * Returns the authored em value of a single semantic token from its
+ * `org.monte3l.m3l-design.em` extension. DTCG dimensions allow only px and
+ * rem, so an em-authored token (`paragraph-spacing`, `display-tracking`)
+ * keeps its em value there.
+ */
+function requireEm(tree, key) {
+  const em = tree[key]?.$extensions?.["org.monte3l.m3l-design"]?.em;
+  if (typeof em !== "number") {
+    throw new DesignTokenError(
+      `source/dtcg: semantic.tokens.json's ${key} has no org.monte3l.m3l-design.em extension`,
+    );
+  }
+  return em;
+}
+
 /** Renders the non-color, theme-invariant custom properties shared by every theme. */
 function renderSharedVars(light, text) {
   const families = [
@@ -91,20 +107,13 @@ function renderSharedVars(light, text) {
     flattenFamily(light, "inset", "inset", formatDimension),
     flattenFamily(light, "display-size", "display-size", formatDimension),
     flattenFamily(light, "display-weight", "display-weight", (v) => String(v)),
+    flattenFamily(light, "display-line-height", "display-line-height", (v) => String(v)),
   ].flat();
-
-  const paragraphSpacingNode = light["paragraph-spacing"];
-  const paragraphSpacingEm =
-    paragraphSpacingNode?.$extensions?.["org.monte3l.m3l-design"]?.em;
-  if (paragraphSpacingEm === undefined) {
-    throw new DesignTokenError(
-      "source/dtcg: semantic.tokens.json's paragraph-spacing has no org.monte3l.m3l-design.em extension",
-    );
-  }
 
   const lines = [
     ...families.map(({ name, value }) => `  --${name}: ${value};`),
-    `  --paragraph-spacing: ${formatEm(paragraphSpacingEm)};`,
+    `  --display-tracking: ${formatEm(requireEm(light, "display-tracking"))};`,
+    `  --paragraph-spacing: ${formatEm(requireEm(light, "paragraph-spacing"))};`,
     `  --font-sans: ${renderFontFamilyList(requireLeafValue(light, "font-family.sans"))};`,
     `  --font-mono: ${renderFontFamilyList(requireLeafValue(light, "font-family.mono"))};`,
     `  --font-display: ${renderFontFamilyList(requireLeafValue(light, "font-family.display"))};`,

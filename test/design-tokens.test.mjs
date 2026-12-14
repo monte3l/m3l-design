@@ -90,11 +90,35 @@ describe("resolver parity with source/tokens.json", () => {
       ...lib.flattenFamily(tree, "focus-ring", "focus-ring", dim),
     ]));
 
-  it("displayType (display-size plus display-weight)", () =>
+  it("displayType (display-size, -weight, -line-height and -tracking)", () =>
     assertFamilyParity("displayType", (tree) => [
       ...lib.flattenFamily(tree, "display-size", "display-size", dim),
       ...lib.flattenFamily(tree, "display-weight", "display-weight", String),
+      ...lib.flattenFamily(tree, "display-line-height", "display-line-height", String),
+      {
+        name: "display-tracking",
+        value: `${tree["display-tracking"].$extensions["org.monte3l.m3l-design"].em}em`,
+      },
     ]));
+
+  it("display-tracking's rem value is its em value at display-size-sm", () => {
+    const node = trees.light["display-tracking"];
+    const em = node.$extensions["org.monte3l.m3l-design"].em;
+    const sm = lib.requireLeafValue(trees.light, "display-size.sm");
+    assert.equal(node.$value.unit, "rem");
+    assert.equal(sm.unit, "rem");
+    assert.ok(Math.abs(node.$value.value - em * sm.value) < 1e-9);
+  });
+
+  it("display line height tightens as the display size grows", () => {
+    const steps = ["sm", "md", "lg", "xl"];
+    const heights = steps.map((s) => lib.requireLeafValue(trees.light, `display-line-height.${s}`));
+    const sizes = steps.map((s) => lib.requireLeafValue(trees.light, `display-size.${s}`).value);
+    for (let i = 1; i < steps.length; i++) {
+      assert.ok(sizes[i] > sizes[i - 1], `display-size-${steps[i]} is larger`);
+      assert.ok(heights[i] <= heights[i - 1], `display-line-height-${steps[i]} is not looser`);
+    }
+  });
 
   it("tokens.css declares every font family and font face tokens.json lists", () => {
     const css = read("tokens.css");

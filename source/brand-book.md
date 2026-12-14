@@ -200,9 +200,32 @@ normal`, tabular lining figures (`tnum`, which Atkinson Next has but
   Atkinson Hyperlegible Next.
 - Sizes: `display-size-sm` 4rem · `-md` 5rem · `-lg` 6rem · `-xl` 8rem.
   Weights: `display-weight-semibold` 600 · `-bold` 700 · `-extrabold` 800.
+- Line height, one per size: `display-line-height-sm` 1.1 · `-md` 1.08 ·
+  `-lg` 1.05 · `-xl` 1.0. Large type needs less leading than body text, and
+  the bigger the title, the less it needs. Tracking: `display-tracking`
+  −0.02em at every size, in em so it scales with the title. Both follow the
+  display scales of the major design systems and Inter's own tracking curve.
+- **Display titles are the one exception to the 1.5 line-height floor**,
+  because a title is one or two lines that are read as a shape, not running
+  text. WCAG 1.4.12 still applies: a user override to line height 1.5 and
+  letter spacing 0.12em must not clip or overlap. So never give a display
+  title a fixed `height`, `max-height` or `overflow: hidden`; let its box
+  grow with its lines.
 - These are tokens, not a type style class: the fixed style set above is
-  unchanged. Line height and tracking for display titles are not set by a
-  token yet.
+  unchanged. A title uses them together:
+
+  ```css
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: var(--display-size-lg);
+    font-weight: var(--display-weight-bold);
+    line-height: var(--display-line-height-lg);
+    letter-spacing: var(--display-tracking);
+  }
+  ```
+
+  Pair each size with the line height of the same step. Under a fluid size
+  (`clamp()` between two steps), use the line height of the larger step.
 
 ---
 

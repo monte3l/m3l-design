@@ -65,7 +65,7 @@ const GROUPS = [
   ["Colour", /^color-/],
   ["Space", /^(space|inset|gap)-/],
   ["Radius", /^radius-/],
-  ["Type", /^(font|text|line|measure|letter)-/],
+  ["Type", /^(font|text|line|measure|letter|display)-/],
   ["Motion", /^(duration|easing|motion)-/],
   ["Elevation and layers", /^(shadow|z-index|border|focus)-/],
   ["Breakpoints", /^breakpoint-/],
