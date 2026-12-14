@@ -90,6 +90,34 @@ describe("resolver parity with source/tokens.json", () => {
       ...lib.flattenFamily(tree, "focus-ring", "focus-ring", dim),
     ]));
 
+  it("displayType (display-size plus display-weight)", () =>
+    assertFamilyParity("displayType", (tree) => [
+      ...lib.flattenFamily(tree, "display-size", "display-size", dim),
+      ...lib.flattenFamily(tree, "display-weight", "display-weight", String),
+    ]));
+
+  it("tokens.css declares every font family and font face tokens.json lists", () => {
+    const css = read("tokens.css");
+    // tokens.json quotes some single-word names ("SFMono-Regular") that the
+    // build leaves bare, so compare the lists without quotes.
+    const unquote = (list) => list.replaceAll('"', "");
+    for (const [name, list] of Object.entries(tokensJson.type.families)) {
+      const declared = new RegExp(`^  --font-${name}: (.+);$`, "m").exec(css);
+      assert.ok(declared, `tokens.css declares --font-${name}`);
+      assert.equal(unquote(declared[1]), unquote(list), `--font-${name}`);
+    }
+    for (const face of tokensJson.type.fonts) {
+      const rule = [
+        "@font-face {",
+        `  font-family: "${face.family}";`,
+        `  src: url("source/${face.file}") format("woff2");`,
+        `  font-weight: ${face.weight};`,
+        `  font-style: ${face.style};`,
+      ].join("\n");
+      assert.ok(css.includes(rule), `@font-face for ${face.family}`);
+    }
+  });
+
   it("every duration is 0ms under reduced motion", () => {
     const actual = lib.flattenFamily(trees.reduced, "duration", "duration", dim);
     assert.equal(actual.length, familyTokens("duration").length);
@@ -155,17 +183,14 @@ describe("credit files travel with the payload", () => {
   });
 
   it("each font ships with its OFL text", () => {
-    for (const font of ["next", "mono"]) {
+    for (const font of ["atkinson-hyperlegible-next", "atkinson-hyperlegible-mono", "inter-tight"]) {
       assert.ok(
-        existsSync(
-          path.join(root, `source/fonts/atkinson-hyperlegible-${font}-latin-wght-normal.woff2`),
-        ),
+        existsSync(path.join(root, `source/fonts/${font}-latin-wght-normal.woff2`)),
         `${font} font present`,
       );
-      assert.ok(
-        existsSync(path.join(root, `source/licenses/OFL-atkinson-hyperlegible-${font}.txt`)),
-        `${font} OFL text present`,
-      );
+      const ofl = path.join(root, `source/licenses/OFL-${font}.txt`);
+      assert.ok(existsSync(ofl), `${font} OFL text present`);
+      assert.match(readFileSync(ofl, "utf8"), /SIL OPEN FONT LICENSE Version 1\.1/, `${font} OFL text is the OFL`);
     }
   });
 });

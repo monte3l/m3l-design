@@ -101,6 +101,14 @@ practical target yet. Where the accent already clears AAA in light mode
   further from the background; in dark that is the `200` step, the OKLab
   midpoint of 100 and 300. Every slot that carries text is at least 4.5:1 on
   `color-surface-default`.
+- **Neutral ground and ink:** `color-ground-neutral` and `color-ink-neutral`
+  are pure white and pure black with no warm tint, swapped between themes
+  (white ground in light, black ground in dark), at 21:1. They are for pages
+  that want a stark black and white base under the plum accent. Every text,
+  accent, border and focus token still passes on the neutral ground. The
+  neutral ground is almost the same as `color-surface-default` (1.02:1 in
+  light, 1.10:1 in dark), so use one or the other on a page, never both as
+  an edge.
 - Every text/surface and UI/surface pairing, per theme, is in
   **Contrast** (`foundations/contrast.md`). All pass WCAG 2.2 AA.
 - Light-mode accent on `color-neutral-0` (`#fefcfd`, the warm page white) is
@@ -180,6 +188,21 @@ normal`, tabular lining figures (`tnum`, which Atkinson Next has but
   doesn't enable by default), no ligatures, left-aligned.
 - Headings get more tracking only because they are bolder (the same 35% rule
   measured at 700). No separate heading treatment.
+
+### Display type (added 2026-12-14)
+
+- **Face: Inter Tight**, self-hosted from `fonts/` under the SIL OFL 1.1
+  (`licenses/OFL-inter-tight.txt`), variable weight 100–900. Token:
+  `font-display` (`"Inter Tight", system-ui, sans-serif`).
+- **Only for very large titles**, from 4rem up, where Atkinson's open,
+  wide letterforms take too much room. Never for running text, labels or
+  anything under the `display` style's 3rem. Readable content stays in
+  Atkinson Hyperlegible Next.
+- Sizes: `display-size-sm` 4rem · `-md` 5rem · `-lg` 6rem · `-xl` 8rem.
+  Weights: `display-weight-semibold` 600 · `-bold` 700 · `-extrabold` 800.
+- These are tokens, not a type style class: the fixed style set above is
+  unchanged. Line height and tracking for display titles are not set by a
+  token yet.
 
 ---
 

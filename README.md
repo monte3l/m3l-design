@@ -119,7 +119,7 @@ adopting a release is a plain copy.
 | `source/components/` | `bundle.css` and a README per component: Callout, CodeBlock, Badge, Button, Input, Card, Nav |
 | `source/foundations/contrast.md` | Every text and UI pairing, per theme |
 | `source/brand-book.md` | The design brief and what v1 shipped |
-| `source/fonts/`, `source/licenses/` | Atkinson Hyperlegible Next and Mono, with their OFL texts and `FONTLOG.md` |
+| `source/fonts/`, `source/licenses/` | Atkinson Hyperlegible Next and Mono, and Inter Tight for display titles, with their OFL texts and `FONTLOG.md` |
 | `source/lib/design-tokens.mjs` | The one DTCG resolver. Zero dependencies |
 | `source/docs-kit/` | The docs kit: the builder, the renderer and the checks that keep a project's docs site in step with its repository. See [its README](source/docs-kit/README.md) |
 | `source/LICENSE`, `source/AUTHORS.md` | The notice that has to travel with every copy |
