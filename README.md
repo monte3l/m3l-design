@@ -12,7 +12,7 @@ covers the colour, type, shape and motion tokens, seven plain HTML and CSS
 components, and the contrast tables that show every pairing passes WCAG 2.2 AA.
 
 - **Version:** `v1.8.0` (the system's "v1, signed off 2026-09-26") <!-- x-release-please-version -->
-- **Docs:** [design.monte3l.com](https://design.monte3l.com), built from this repository by its own docs kit
+- **Docs:** the Markdown in this repository, as GitHub shows it. Start with the [brand book](source/brand-book.md)
 - **License:** MIT, with the two bundled fonts under SIL OFL-1.1. See [License](#license).
 - **Credits:** Enrico Lionello ([`enri3l`](https://github.com/enri3l)) and Giulia Montevecchi ([`giulmonte`](https://github.com/giulmonte)), for monte3l. See [AUTHORS.md](AUTHORS.md).
 
@@ -125,8 +125,7 @@ adopting a release is a plain copy.
 | `source/LICENSE`, `source/AUTHORS.md` | The notice that has to travel with every copy |
 | `tokens.css` | Generated from `source/dtcg/` |
 | `SHA256SUMS` | The hash of every file in `source/` and of `tokens.css` |
-| `bin/` | `sync-design.sh`, `package-release.sh` and `build-design-tokens.mjs` |
-| `docs.config.mjs`, `scripts/` | This repository's own docs site: its config, the token and gallery page generators, and the doc-versus-payload parity check |
+| `bin/` | `sync-design.sh`, `package-release.sh`, `build-design-tokens.mjs`, and `check.mjs` with the doc-versus-payload parity check it runs |
 | `avatars/` | The two founders' GitHub avatars as SVG and PNG, made by `bin/build-brand.mjs`. Not part of a release's payload |
 | `artifact/` | The preview pages for the claude.ai design-system artifact. Not part of a release's payload |
 
@@ -204,8 +203,7 @@ and run:
 | `node bin/build-design-tokens.mjs` | Regenerate `tokens.css` and `SHA256SUMS` |
 | `node bin/build-design-tokens.mjs --check` | Fail if either is stale. CI runs this |
 | `node --test` | Resolver parity with `tokens.json`, the credit-file checks and the docs kit tests |
-| `node source/docs-kit/build.mjs --check` | Build the docs site and fail on a broken link, an unlisted page, a hand-edited payload file or doc-versus-payload drift. CI runs this |
-| `node source/docs-kit/build.mjs --out _site` | Write the docs site |
+| `node bin/check.mjs` | Fail on a broken link or anchor in the Markdown, italics, an unclosed fence, three alerts in a row, a payload file that does not match `SHA256SUMS`, or doc-versus-payload drift. CI runs this |
 | `bash -n bin/*.sh && shellcheck bin/*.sh` | Lint the shell scripts |
 | `npm ci --ignore-scripts --prefix tools/lint`, then `tools/lint/node_modules/.bin/biome lint .` | Lint the JavaScript. CI runs this |
 | `reuse lint` | The REUSE licensing check |

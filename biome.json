@@ -4,11 +4,9 @@
   "files": {
     "includes": [
       "bin/**/*.mjs",
-      "scripts/**/*.mjs",
       "test/**/*.mjs",
       "source/lib/**/*.mjs",
       "source/docs-kit/**/*.mjs",
-      "docs.config.mjs",
       "tools/fuzz/*.js"
     ]
   },

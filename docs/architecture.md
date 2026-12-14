@@ -13,10 +13,11 @@ This page shows the actors and actions in the system, how a design token becomes
 | **`source/lib/design-tokens.mjs`** | The one resolver: merges the token sets and modifiers and derives the type styles. It has no dependency and does no I/O beyond reading the token files it is given |
 | **`bin/package-release.sh`** | Builds the three release assets from a commit, not from the working tree |
 | **`bin/sync-design.sh`** | Downloads a release, verifies it, and replaces `design/source/`, `design/tokens.css` and `design/SHA256SUMS` in a consumer |
-| **Docs kit** (`source/docs-kit/`) | Builds and gates a docs site from a repository's markdown and config. It is also what builds this project's own site |
+| **Docs kit** (`source/docs-kit/`) | Builds and gates a docs site from a repository's markdown and config. This project ships it to consumers but no longer publishes a site with it |
+| **`bin/check.mjs`** | Checks this repository's own docs: links and anchors, the markdown rules, `SHA256SUMS`, and `bin/doc-parity.mjs`, which compares the docs with the payload |
 | **CI (GitHub Actions)** | Runs the checks, the scanners and the weekly Scorecard. Jobs start from read-only tokens. The ones that hold more, and the secrets they use, are listed in [`SECURITY.md`](../SECURITY.md#secrets-and-credentials) |
 | **Release workflow** | Opens a release pull request, and on merge tags the commit, builds the assets, attests them, publishes an immutable release and tells `monte3l/.github` |
-| **GitHub and Cloudflare** | GitHub hosts the code and the releases. Cloudflare Workers Static Assets serves the docs site at `design.monte3l.com` |
+| **GitHub** | Hosts the code, the releases and the docs, which are the Markdown in the repository |
 
 ## Data flow
 
@@ -60,8 +61,6 @@ Nothing is sent anywhere except to GitHub. From a consumer the script reads its 
 
 **Interface 5: the docs kit.** `source/docs-kit/build.mjs` (`--check` gates a site, `--out <dir>` writes it) and `check-live.mjs` (compares a live site with a build, byte for byte, headers included). Its contract is [`source/docs-kit/README.md`](../source/docs-kit/README.md).
 
-**Interface 6: the docs site.** Static HTML served from Cloudflare Workers Static Assets under a content security policy that allows one hashed inline script, no external script and no framing of the site. The daily `docs-live.yml` fails if what is served differs from what is built.
-
 ## Trust boundaries
 
 | Party | Trust | Why |
@@ -69,6 +68,5 @@ Nothing is sent anywhere except to GitHub. From a consumer the script reads its 
 | Maintainers (two owners) | Trusted, and reviewed | Every change needs an approval from the other owner and passes the required checks. The bypass list is empty |
 | Contributors without access | Untrusted | They can open an issue and nothing else |
 | GitHub (repository, releases, Actions) | Trusted infrastructure | The project cannot defend against its compromise. Releases are immutable and attested to narrow what it could change after the fact |
-| Cloudflare | Trusted infrastructure, for the docs site only | A compromise could change the site, not a release. `check-live.mjs` would notice a difference from the build |
 | Third-party actions and tools | Trusted only when pinned | Every action is pinned to a commit SHA, and the npm tools install from lockfiles with integrity hashes |
 | A consumer's repository | Not trusted by the script | The script writes only the paths above and executes no file from the consumer. It does run `git status` there to print what changed, and `git` reads the consumer's own git configuration |

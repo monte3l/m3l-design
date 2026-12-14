@@ -7,10 +7,10 @@ name: Verify
 #
 # Lanes are separate jobs, never a matrix, so a failure names its concern:
 # `checks` (what this repository ships: the generated tokens, SHA256SUMS, the
-# docs site and its parity, the resolver tests, the scripts and the JSON
-# files), `node-lts-1` and `node-lts-2` (the checks that depend on the Node
-# version, on Node's Maintenance lines: see "Node LTS policy" in the org
-# blueprint), `payload-commits` (a payload change needs a commit the release
+# docs' links and their parity with the payload, the resolver and docs kit
+# tests, the scripts and the JSON files), `node-lts-1` and `node-lts-2` (the
+# checks that depend on the Node version, on Node's Maintenance lines: see
+# "Node LTS policy" in the org blueprint), `payload-commits` (a payload change needs a commit the release
 # workflow would release) and `dco`. Workflow linting and the REUSE check run from their own
 # workflows, copied from the org's `workflow-templates/`.
 on:
@@ -49,8 +49,8 @@ jobs:
       - name: SHA256SUMS matches the payload
         run: sha256sum -c --quiet SHA256SUMS
 
-      - name: Docs site builds, links resolve and docs match the payload
-        run: node source/docs-kit/build.mjs --check
+      - name: Docs links resolve and docs match the payload
+        run: node bin/check.mjs
 
       # The tests, with an 80% floor on lines and branches over the project's
       # JavaScript: the scripts, the resolver and the docs kit. The gate is
@@ -90,7 +90,7 @@ jobs:
   # than a number because the org's `Node pin` item refuses a number after
   # `node-version:`. `lts/-1` is Node 24 and `lts/-2` is Node 22 (end of life
   # 2027-04-30; delete its lane and drop it from `needs` then). They run what
-  # depends on the Node version: the generator, the docs kit and the tests.
+  # depends on the Node version: the generator, the docs check and the tests.
   # The shell, lint and JSON checks do not, so they stay in `checks`.
   node-lts-1:
     name: Verify (Node 24, previous LTS)
@@ -105,8 +105,8 @@ jobs:
           node-version: lts/-1
       - name: Generated files are current
         run: node bin/build-design-tokens.mjs --check
-      - name: Docs site builds, links resolve and docs match the payload
-        run: node source/docs-kit/build.mjs --check
+      - name: Docs links resolve and docs match the payload
+        run: node bin/check.mjs
       - name: Tests and coverage
         run: node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80
 
@@ -123,8 +123,8 @@ jobs:
           node-version: lts/-2
       - name: Generated files are current
         run: node bin/build-design-tokens.mjs --check
-      - name: Docs site builds, links resolve and docs match the payload
-        run: node source/docs-kit/build.mjs --check
+      - name: Docs links resolve and docs match the payload
+        run: node bin/check.mjs
       - name: Tests and coverage
         run: node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80
 
