@@ -17,6 +17,8 @@ Node 26 (`.node-version`), also run on Node 24 and 22 by the `node-lts-1` and `n
 | `node bin/build-brand.mjs` | Regenerate the brand pack in `source/brand/` and the two personal avatars in `avatars/` (outside the payload): SVGs from `bin/lib/brand-geometry.mjs`, PNGs and the ICO through headless Chrome (`CHROME` overrides the path), and `bin/brand-rasters.sha256`. Never run it just to look: the PNG bytes change, which changes `SHA256SUMS` and the payload |
 | `node bin/build-brand.mjs --check` | Fail if an SVG or the manifest is stale, a raster is missing, or the rasters' inputs no longer match `bin/brand-rasters.sha256`. CI runs it through `node --test` |
 | `node bin/build-brand.mjs --social <dir>` | Render one 1280x640 card per repository into `<dir>`, outside the repo, for upload in each repository's settings |
+| `node bin/build-icons.mjs` | Regenerate the icon set in `source/icons/` (one SVG per glyph, `icons.json` and the `m3l-icons.woff` font) from `bin/lib/icon-geometry.mjs`. Then run `node bin/build-design-tokens.mjs`, because `SHA256SUMS` covers `source/` |
+| `node bin/build-icons.mjs --check` | Fail if an icon file is stale, missing or not in the set. CI runs it through `node --test` |
 | `node --test` | Resolver parity tests, credit-file checks and the docs kit tests |
 | `node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80` | What the `Checks` lane runs: the same tests, failing below 80% of lines or branches. Coverage was about 85% of lines and 87% of branches when the gate was added. It counts JavaScript only, so the shell scripts are covered by `test/scripts.test.mjs` behavior tests and not by line coverage |
 | `tools/lint/node_modules/.bin/biome lint .` | Lint all the JavaScript with the version pinned in `tools/lint` (run `npm ci --ignore-scripts --prefix tools/lint` first). CI runs this with `--error-on-warnings`. Biome is a linter only here: `biome.json` turns its formatter off. A finding in `source/` is a payload change, so it ships as a `fix` |
@@ -31,7 +33,7 @@ Node 26 (`.node-version`), also run on Node 24 and 22 by the `node-lts-1` and `n
 | `bash -n bin/*.sh && shellcheck bin/*.sh` | Lint the shell scripts |
 | `reuse lint` | REUSE licensing check (CI runs it from `reuse.yml` with `fsfe/reuse-action`) |
 
-CI (`.github/workflows/verify.yml`) also runs `jq empty` on every JSON file under `source/` and `artifact/`, and a `dco` lane for sign-offs. `commit-lint.yml` also checks the pull request title, because a squash merge turns it into the commit message release-please reads. `docs.yml` deploys the site to Cloudflare on every push to `main`, then runs `check-live.mjs` against it. actionlint and zizmor run from `workflow-lint.yml` when a workflow changes.
+CI (`.github/workflows/verify.yml`) also runs `jq empty` on every JSON file under `source/` and `artifact/`, and a `dco` lane for sign-offs. `commit-lint.yml` also checks the pull request title, because a squash merge turns it into the commit message release-please reads. `docs.yml` deploys the site to Cloudflare on every push to `main`, then runs `check-live.mjs` against it, and `docs-live.yml` repeats that check once a day to catch drift without a deploy. actionlint and zizmor run from `workflow-lint.yml` when a workflow changes.
 
 ## How the pieces fit
 
