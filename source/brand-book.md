@@ -203,11 +203,12 @@ normal`, tabular lining figures (`tnum`, which Atkinson Next has but
 - Line height, one per size: `display-line-height-sm` 1.1 · `-md` 1.08 ·
   `-lg` 1.05 · `-xl` 1.0. Large type needs less leading than body text, and
   the bigger the title, the less it needs. Tracking: `display-tracking`
-  −0.02em at every size, in em so it scales with the title. Both follow the
-  display scales of the major design systems and Inter's own tracking curve.
-- **Display titles are the one exception to the 1.5 line-height floor**,
-  because a title is one or two lines that are read as a shape, not running
-  text. WCAG 1.4.12 still applies: a user override to line height 1.5 and
+  −0.02em at every size, in em so it scales with the title. The values are
+  in the range common display scales use for sizes this large, and were
+  checked by eye on Inter Tight at each step.
+- **Display titles are the one exception to the 1.5 line-height floor and
+  to the BDA tracking rule above**, because a title is one or two lines that
+  are read as a shape, not running text. WCAG 1.4.12 still applies: a user override to line height 1.5 and
   letter spacing 0.12em must not clip or overlap. So never give a display
   title a fixed `height`, `max-height` or `overflow: hidden`; let its box
   grow with its lines.

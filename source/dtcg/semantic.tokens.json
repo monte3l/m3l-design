@@ -323,7 +323,7 @@
   },
   "display-line-height": {
     "$type": "number",
-    "$description": "Line height for titles set in font-display, one per display-size step: tighter as the size grows. Titles only, never running text, which keeps the 1.5 floor. Never pair with a fixed height, so a user override to 1.5 (WCAG 1.4.12) does not clip.",
+    "$description": "Line height for titles set in font-display, one per display-size step: tighter as the size grows. Titles only, never running text, which keeps the 1.5 floor. Never pair with a fixed height, max-height or overflow: hidden, so a user override to 1.5 (WCAG 1.4.12) does not clip.",
     "sm": {
       "$value": 1.1
     },
