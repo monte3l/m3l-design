@@ -6,6 +6,14 @@ All notable changes to m3l-design. The format follows
 the release workflow from the Conventional Commits since the last release,
 grouped as Added, Changed and Fixed; the sections before them are as written.
 
+## [1.8.0](https://github.com/monte3l/m3l-design/compare/v1.7.0...v1.8.0) (2026-12-14)
+
+
+### Added
+
+* **tokens:** add `font-display`, `display-size-*`, `display-weight-*` and `color-ground-neutral`/`color-ink-neutral` ([086e6e3](https://github.com/monte3l/m3l-design/commit/086e6e35d452cd6ceefbddaffc93eef4098a6004))
+* **tokens:** add display-line-height-* and display-tracking ([#150](https://github.com/monte3l/m3l-design/issues/150)) ([d48279a](https://github.com/monte3l/m3l-design/commit/d48279af1e34a6c183276a1588972393a8ec2220))
+
 ## [1.7.0](https://github.com/monte3l/m3l-design/compare/v1.6.1...v1.7.0) (2026-12-08)
 
 
