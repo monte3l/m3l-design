@@ -59,4 +59,4 @@ These files in `.claude/rules/` load only when Claude reads or edits a file thei
 | `.claude/rules/harness.md` | `.claude/**` | The hook table, the agents and skills, and how to add a hook |
 | `.claude/rules/tokens.md` | `source/dtcg/**`, `source/tokens.json`, the resolver, `bin/build-design-tokens.mjs` | Where tokens live, the test oracle, the resolver's public API, the fixed type styles, the token commit rule and `/add-token` |
 | `.claude/rules/docs-kit.md` | `source/docs-kit/**`, `source/components/**`, `docs.config.mjs`, `scripts/**`, `artifact/**` | The docs kit's public API and this repository's site build and gates |
-| `.claude/rules/tests.md` | `test/**`, `tools/fuzz/**`, `bin/*.sh`, `source/docs-kit/check-live.mjs` | The three sandbox rules: no signing in a fixture commit, temporary files under `$TMPDIR`, `NODE_USE_ENV_PROXY=1` only on the command that needs the network |
+| `.claude/rules/tests.md` | `test/**`, `tools/fuzz/**`, `bin/*.sh`, `source/docs-kit/check-live.mjs` | How this repository meets the three sandbox rules, which live in the synced `.claude/rules/sandbox-tests.md` |
