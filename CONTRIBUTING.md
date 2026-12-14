@@ -69,7 +69,7 @@ force-push your own branch.
    `node bin/build-design-tokens.mjs --check`,
    `node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80`,
    `sha256sum -c --quiet SHA256SUMS` (`shasum -a 256 -c` on macOS),
-   `node source/docs-kit/build.mjs --check`, `tools/lint/node_modules/.bin/biome lint .`,
+   `node bin/check.mjs`, `tools/lint/node_modules/.bin/biome lint .`,
    `shellcheck bin/*.sh` and `reuse lint`.
 4. Add tests for new behavior and a regression test for a fix. A token change
    also needs its `source/tokens.json` entry and a Conventional Commit whose
@@ -102,8 +102,8 @@ by the gate, so loading it from a test is part of adding it.
 
 | Where | How | Triggered by |
 | --- | --- | --- |
-| CI: the `Checks` lane of `verify.yml`, on `ubuntu-latest` with the Node version in `.node-version` | `node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80`, then the generated-file, checksum, docs-site, shell and JSON checks | Every pull request and every push to `main` |
-| CI: the `node-lts-1` and `node-lts-2` lanes, on Node 24 and Node 22 | The generated-file, checksum and docs-site checks and the same `node --test` run, so a Node 26 feature that an older line lacks fails the pull request | Every pull request and every push to `main` |
+| CI: the `Checks` lane of `verify.yml`, on `ubuntu-latest` with the Node version in `.node-version` | `node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80`, then the generated-file, checksum, docs, shell and JSON checks | Every pull request and every push to `main` |
+| CI: the `node-lts-1` and `node-lts-2` lanes, on Node 24 and Node 22 | The generated-file and docs checks (`node bin/check.mjs`, which also checks `SHA256SUMS`) and the same `node --test` run, so a Node 26 feature that an older line lacks fails the pull request | Every pull request and every push to `main` |
 | CI: the `DCO sign-off` and `Payload commit types` lanes | A commit-message check and `bin/check-payload-commits.mjs` | Every pull request |
 | Your machine, any OS with Node 22 or later | `node --test`, and the commands in [Pull requests](#pull-requests) | By hand |
 
@@ -159,7 +159,7 @@ Every pull request needs one approval from someone other than its author, and ev
 
 The resolver and the docs kit have none, and that is a rule of the project: both are copied into every consumer. A tool for CI lives in its own directory under `tools/` with a committed lockfile, installs with `npm ci --ignore-scripts`, and is explained in `SECURITY.md` if it holds a secret. Open an issue first.
 
-**How a dependency is selected, obtained and tracked.** It is selected in the issue, by whether the project can do without it, whether it is maintained and whether its license is on the allow-list in `dependency-review.yml`. It is obtained from the npm registry through the lockfile, which pins an exact version and an integrity hash. It is tracked by Dependabot, which proposes updates weekly after a cooldown, and by Dependency Review, which fails a pull request that adds a vulnerable or disallowed one. Today the only ones are the deploy tool in `tools/deploy`, the fuzz library in `tools/fuzz` and the linter in `tools/lint`.
+**How a dependency is selected, obtained and tracked.** It is selected in the issue, by whether the project can do without it, whether it is maintained and whether its license is on the allow-list in `dependency-review.yml`. It is obtained from the npm registry through the lockfile, which pins an exact version and an integrity hash. It is tracked by Dependabot, which proposes updates weekly after a cooldown, and by Dependency Review, which fails a pull request that adds a vulnerable or disallowed one. Today the only ones are the fuzz library in `tools/fuzz` and the linter in `tools/lint`.
 
 ## Account security
 

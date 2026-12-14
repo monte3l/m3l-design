@@ -42,7 +42,7 @@ Report what you find. Do not change commits yourself.
 
 The release pull request must change **only** `CHANGELOG.md`, `README.md`, `design/README.md` and `.release-please-manifest.json`. Anything else, and above all `SHA256SUMS`, `tokens.css` or `source/`, means something was edited by hand.
 
-Check that the `Version:` line in `README.md`, the `Version adopted:` line in `design/README.md` and the manifest all name the proposed version, and that the new `CHANGELOG.md` section lists what the commits say. `scripts/doc-parity.mjs` compares the changelog with `Version adopted`, and CI runs it.
+Check that the `Version:` line in `README.md`, the `Version adopted:` line in `design/README.md` and the manifest all name the proposed version, and that the new `CHANGELOG.md` section lists what the commits say. `bin/doc-parity.mjs` compares the changelog with `Version adopted`, and CI runs it through `bin/check.mjs`.
 
 ## 4. Verify the pull request head
 
@@ -51,7 +51,7 @@ In a scratch worktree of the pull request's head commit, never the working clone
 ```sh
 node bin/build-design-tokens.mjs --check
 node --test
-node source/docs-kit/build.mjs --check
+node bin/check.mjs
 pipx run --spec 'reuse[charset-normalizer]==6.2.0' reuse lint
 ```
 

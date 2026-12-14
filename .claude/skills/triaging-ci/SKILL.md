@@ -84,7 +84,7 @@ output by job and step), then reproduce with the matching command:
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Generated files are current (`Checks`)                                          | `node bin/build-design-tokens.mjs --check`; fix by running it without `--check` and committing `tokens.css` and `SHA256SUMS` |
 | SHA256SUMS matches the payload (`Checks`)                                       | `sha256sum -c --quiet SHA256SUMS` (`shasum -a 256 -c SHA256SUMS` on macOS) |
-| Docs site builds, links resolve and docs match the payload (`Checks`)           | `node source/docs-kit/build.mjs --check`                                  |
+| Docs links resolve and docs match the payload (`Checks`, `node-lts-1`, `node-lts-2`) | `node bin/check.mjs`                                                 |
 | Resolver parity and credit files (`Checks`)                                     | `node --test` (add `--test-name-pattern=<name>` to isolate one)           |
 | Script syntax and shellcheck (`Checks`)                                         | `bash -n bin/*.sh && shellcheck bin/*.sh`                                 |
 | JSON files parse (`Checks`)                                                     | `find source artifact -name '*.json' -print0 \| xargs -0 -n1 jq empty`    |
@@ -98,9 +98,6 @@ The other workflows are separate checks, not part of `verify`:
   changes) → `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7 -color`
 - `Dependency Review`, `Gitleaks`, `Scorecard` and `CodeQL` have no local
   command; read the action's own log and the alert it links
-- `docs.yml` (post-merge deploy) and `docs-live.yml` (daily drift check) →
-  `node source/docs-kit/build.mjs --out _site` and
-  `node source/docs-kit/check-live.mjs --site _site`
 
 If the failing step is not in the table, the workflow changed since this was
 written; read the step's `run:` line in the workflow file and use that.

@@ -22,7 +22,7 @@ CONTRIBUTING.md, and `source/docs-kit/README.md` for the docs kit's contract).
 ## Budget your turns for reading, not for gates
 
 **Do not re-run `node --test`, `node bin/build-design-tokens.mjs --check` or
-`node source/docs-kit/build.mjs --check` when the dispatcher says it already
+`node bin/check.mjs` when the dispatcher says it already
 ran them.** You are a read-only reviewer on a turn budget; re-running a suite
 to confirm a result you were handed is the single most common way a review
 agent burns its whole budget and returns no findings. Read the diff, form

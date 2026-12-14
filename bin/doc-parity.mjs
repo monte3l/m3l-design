@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * m3l-design's documentation-versus-payload parity, run by the docs kit's
- * `--check` (listed in `docs.config.mjs` `parity`). It fails when:
+ * m3l-design's documentation-versus-payload parity, run by `bin/check.mjs`
+ * (listed in its `PARITY`). It fails when:
  *
  * - a `.m3l-*` block in `bundle.css` has no component README, no
  *   `artifact/components/<Name>/preview.html`, or the reverse;
@@ -14,7 +14,7 @@
  */
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-import { assertSame, assertSameSet, codeSpans } from "../source/docs-kit/lib/parity.mjs";
+import { assertSame, assertSameSet, codeSpans } from "./lib/parity.mjs";
 
 /** Classes in `bundle.css` that are helpers or parts of a component, not components. */
 export const HELPER_CLASSES = new Set([

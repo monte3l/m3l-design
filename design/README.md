@@ -2,8 +2,8 @@
 
 This repository **is** m3l-design, the design system of the `monte3l` GitHub
 organization, so it adopts itself at the source tier: the repository root is the
-release payload, its docs site (design.monte3l.com) builds straight from it, and
-it follows the markdown rules.
+release payload, `bin/check.mjs` checks its docs against it, and it follows the
+markdown rules.
 
 - **Source:** [github.com/monte3l/m3l-design](https://github.com/monte3l/m3l-design)
 - **Version adopted:** `v1.8.0` <!-- x-release-please-version -->

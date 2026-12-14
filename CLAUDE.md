@@ -23,9 +23,7 @@ Node 26 (`.node-version`), also run on Node 24 and 22 by the `node-lts-1` and `n
 | `node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80` | What the `Checks` lane runs: the same tests, failing below 80% of lines or branches. Coverage was about 85% of lines and 87% of branches when the gate was added. It counts JavaScript only, so the shell scripts are covered by `test/scripts.test.mjs` behavior tests and not by line coverage |
 | `tools/lint/node_modules/.bin/biome lint .` | Lint all the JavaScript with the version pinned in `tools/lint` (run `npm ci --ignore-scripts --prefix tools/lint` first). CI runs this with `--error-on-warnings`. Biome is a linter only here: `biome.json` turns its formatter off. A finding in `source/` is a payload change, so it ships as a `fix` |
 | `npm ci --ignore-scripts --prefix tools/fuzz`, then `node --test tools/fuzz/properties.js` | The property-based fuzz tests with fast-check, over commit-message parsing and the Markdown renderer. CI runs this in the `Checks` lane. The file is `.js`, not `.mjs`, because OpenSSF Scorecard's Fuzzing check only looks for a `fast-check` import in `.js` files, and its name keeps it out of the root `node --test` |
-| `node source/docs-kit/build.mjs --check` | Build this repository's docs site and gate it: links, page coverage, `SHA256SUMS`, local CSS, parity with the payload. CI runs this |
-| `node source/docs-kit/build.mjs --out _site` | Write the docs site |
-| `node source/docs-kit/check-live.mjs --site _site` | Fetch every page and asset from design.monte3l.com and fail unless each matches `_site` byte for byte, headers included. `--metadata` compares the manifest with the GitHub repository's settings |
+| `node bin/check.mjs` | Check this repository's docs: links and anchors in every Markdown file, no italics, no open fence, at most two alerts in a row, `SHA256SUMS`, and the parity modules in its `PARITY` list (`bin/doc-parity.mjs`). CI runs this. This repository publishes no docs site |
 | `bin/sync-design.sh --dry-run --from <ref> <tag> <consumer-dir>` | Rehearse a consumer sync from a local ref before the tag exists (`/release` does this) |
 | `node --test --test-name-pattern="shadow"` | Run one test |
 | `EVENT_NAME=pull_request BASE_SHA=<sha> HEAD_SHA=<sha> node bin/check-payload-commits.mjs` | What the `payload-commits` lane runs: fails if the range changes `source/`, `tokens.css` or `SHA256SUMS` without a `feat` or `fix` commit, deletes or renames a payload file without a breaking one, or has a `feat` or `fix` commit that changes no payload file |
@@ -33,14 +31,14 @@ Node 26 (`.node-version`), also run on Node 24 and 22 by the `node-lts-1` and `n
 | `bash -n bin/*.sh && shellcheck bin/*.sh` | Lint the shell scripts |
 | `reuse lint` | REUSE licensing check (CI runs it from `reuse.yml` with `fsfe/reuse-action`) |
 
-CI (`.github/workflows/verify.yml`) also runs `jq empty` on every JSON file under `source/` and `artifact/`, and a `dco` lane for sign-offs. `commit-lint.yml` also checks the pull request title, because a squash merge turns it into the commit message release-please reads. `docs.yml` deploys the site to Cloudflare on every push to `main`, then runs `check-live.mjs` against it, and `docs-live.yml` repeats that check once a day to catch drift without a deploy. actionlint and zizmor run from `workflow-lint.yml` when a workflow changes.
+CI (`.github/workflows/verify.yml`) also runs `jq empty` on every JSON file under `source/` and `artifact/`, and a `dco` lane for sign-offs. `commit-lint.yml` also checks the pull request title, because a squash merge turns it into the commit message release-please reads. actionlint and zizmor run from `workflow-lint.yml` when a workflow changes.
 
 ## How the pieces fit
 
 - **`tokens.css` and `SHA256SUMS` are generated.** Never edit them by hand. `SHA256SUMS` hashes every file under `source/`, docs and fonts included, so a change to any `source/` file (a component README, `brand-book.md`) needs a rebuild and a commit of the new `SHA256SUMS`.
 - **Credit files are duplicated on purpose.** `source/LICENSE` and `source/AUTHORS.md` must equal the root `LICENSE` and `AUTHORS.md`, and a test enforces it. Edit both copies together.
 - **Line endings are never normalised** (`.gitattributes`: `* -text`), because `SHA256SUMS` covers raw bytes.
-- **A new `.md` file must be added to `pages` or `exclude` in `docs.config.mjs`.** The docs kit and site notes are in `.claude/rules/docs-kit.md`.
+- **The docs kit stays in `source/docs-kit/`** because consumers still sync it, but this repository no longer builds a site with it. Its notes are in `.claude/rules/docs-kit.md`.
 - **`artifact/`** holds the preview pages for the claude.ai design-system artifact. It is not part of the release payload and is not hashed.
 
 ## Conventions
@@ -60,5 +58,5 @@ These files in `.claude/rules/` load only when Claude reads or edits a file thei
 | --- | --- | --- |
 | `.claude/rules/harness.md` | `.claude/**` | The hook table, the agents and skills, and how to add a hook |
 | `.claude/rules/tokens.md` | `source/dtcg/**`, `source/tokens.json`, the resolver, `bin/build-design-tokens.mjs` | Where tokens live, the test oracle, the resolver's public API, the fixed type styles, the token commit rule and `/add-token` |
-| `.claude/rules/docs-kit.md` | `source/docs-kit/**`, `source/components/**`, `docs.config.mjs`, `scripts/**`, `artifact/**` | The docs kit's public API and this repository's site build and gates |
+| `.claude/rules/docs-kit.md` | `source/docs-kit/**`, `source/components/**`, `bin/check.mjs`, `bin/doc-parity.mjs`, `artifact/**` | The docs kit's public API and this repository's docs check |
 | `.claude/rules/tests.md` | `test/**`, `tools/fuzz/**`, `bin/*.sh`, `source/docs-kit/check-live.mjs` | How this repository meets the three sandbox rules, which live in the synced `.claude/rules/sandbox-tests.md` |

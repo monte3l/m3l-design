@@ -19,26 +19,9 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
 
-  # tools/deploy/ pins the exact wrangler version docs.yml installs,
-  # through a committed lockfile. Its job holds a Cloudflare API token, so it
-  # gets a one-day cooldown.
-  - package-ecosystem: npm
-    directory: /tools/deploy
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 1
-    commit-message:
-      prefix: ci
-    labels:
-      - dependencies
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
-
   # tools/fuzz/ pins the exact fast-check version the Checks lane runs the
   # property-based fuzz tests with, through a committed lockfile. It holds no
-  # secret, so it gets the same one-day cooldown.
+  # secret, so it gets a one-day cooldown.
   - package-ecosystem: npm
     directory: /tools/fuzz
     schedule:

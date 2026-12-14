@@ -39,7 +39,7 @@ surfacing at merge time instead of now, when it's cheaper to resolve.
 ```bash
 node bin/build-design-tokens.mjs --check
 sha256sum -c --quiet SHA256SUMS      # shasum -a 256 -c SHA256SUMS on macOS
-node source/docs-kit/build.mjs --check
+node bin/check.mjs
 node --test
 bash -n bin/*.sh && shellcheck bin/*.sh
 find source artifact -name '*.json' -print0 | xargs -0 -n1 jq empty
