@@ -643,6 +643,11 @@
   --display-weight-bold: 700;
   --display-weight-extrabold: 800;
   --display-weight-semibold: 600;
+  --display-line-height-lg: 1.05;
+  --display-line-height-md: 1.08;
+  --display-line-height-sm: 1.1;
+  --display-line-height-xl: 1;
+  --display-tracking: -0.02em;
   --paragraph-spacing: 1.5em;
   --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
