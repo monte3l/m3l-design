@@ -87,7 +87,7 @@ sha_check() {
   if command -v sha256sum >/dev/null 2>&1; then sha256sum -c --quiet "$@"; else shasum -a 256 -c --quiet "$@"; fi
 }
 
-tmp="$(mktemp -d)"
+tmp="$(mktemp -d "${TMPDIR:-/tmp}/m3l-sync.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 
 if ((vendored)); then
