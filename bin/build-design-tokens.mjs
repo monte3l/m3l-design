@@ -89,6 +89,8 @@ function renderSharedVars(light, text) {
     flattenFamily(light, "measure", "measure", formatDimension),
     flattenFamily(light, "shape", "shape", formatDimension),
     flattenFamily(light, "inset", "inset", formatDimension),
+    flattenFamily(light, "display-size", "display-size", formatDimension),
+    flattenFamily(light, "display-weight", "display-weight", (v) => String(v)),
   ].flat();
 
   const paragraphSpacingNode = light["paragraph-spacing"];
@@ -105,6 +107,7 @@ function renderSharedVars(light, text) {
     `  --paragraph-spacing: ${formatEm(paragraphSpacingEm)};`,
     `  --font-sans: ${renderFontFamilyList(requireLeafValue(light, "font-family.sans"))};`,
     `  --font-mono: ${renderFontFamilyList(requireLeafValue(light, "font-family.mono"))};`,
+    `  --font-display: ${renderFontFamilyList(requireLeafValue(light, "font-family.display"))};`,
     `  --text-align: ${text.textAlign};`,
     `  --text-emphasis-style: ${text.fontStyle};`,
     `  --text-emphasis-weight: ${text.emphasisWeight};`,
@@ -141,29 +144,36 @@ function renderStyleClass(name, text) {
   ].join("\n");
 }
 
+// `weight` is the range of the variable font's wght axis in that file.
 const FONT_FACES = [
   {
     family: "Atkinson Hyperlegible Next",
     file: "fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+    weight: "200 800",
   },
   {
     family: "Atkinson Hyperlegible Mono",
     file: "fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2",
+    weight: "200 800",
+  },
+  {
+    family: "Inter Tight",
+    file: "fonts/inter-tight-latin-wght-normal.woff2",
+    weight: "100 900",
   },
 ];
-const FONT_WEIGHT_RANGE = "200 800";
 
 /**
  * Renders one `@font-face` rule. `file` is a path relative to `source/`
  * (`fonts/atkinson-…-normal.woff2`). The URL is relative to this file, so it
  * resolves the same in this repository and in a consumer's `design/`.
  */
-function renderFontFace({ family, file }) {
+function renderFontFace({ family, file, weight }) {
   return [
     `@font-face {`,
     `  font-family: "${family}";`,
     `  src: url("source/${file}") format("woff2");`,
-    `  font-weight: ${FONT_WEIGHT_RANGE};`,
+    `  font-weight: ${weight};`,
     `  font-style: normal;`,
     `  font-display: swap;`,
     `}`,

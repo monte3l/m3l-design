@@ -292,6 +292,35 @@
       }
     }
   },
+  "display-size": {
+    "$type": "dimension",
+    "$description": "Sizes for very large titles set in font-display. Larger than the display type style (3rem); never for running text.",
+    "sm": {
+      "$value": "{font-size.64}"
+    },
+    "md": {
+      "$value": "{font-size.80}"
+    },
+    "lg": {
+      "$value": "{font-size.96}"
+    },
+    "xl": {
+      "$value": "{font-size.128}"
+    }
+  },
+  "display-weight": {
+    "$type": "fontWeight",
+    "$description": "Weights for titles set in font-display. The vendored Inter Tight file covers 100-900.",
+    "semibold": {
+      "$value": "{font-weight.semibold}"
+    },
+    "bold": {
+      "$value": "{font-weight.bold}"
+    },
+    "extrabold": {
+      "$value": "{font-weight.extrabold}"
+    }
+  },
   "focus-ring": {
     "width": {
       "$type": "dimension",
