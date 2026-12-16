@@ -1,6 +1,6 @@
 # Architecture
 
-This page shows the actors and actions in the system, how a design token becomes a file in another repository, and every external interface the project has. The repository layout is in the [README](../README.md#what-is-in-here), and the maintainer reference is [`CLAUDE.md`](../CLAUDE.md#how-the-pieces-fit). The threat analysis is in the [assurance case](assurance-case.md).
+This page shows the actors and actions in the system, how a design token becomes a file in another repository, and every external interface the project has. The repository layout is in the [README](../README.md#what-is-in-here), and the maintainer reference is [`CLAUDE.md`](../CLAUDE.md#decisions). The threat analysis is in the [assurance case](assurance-case.md).
 
 ## Actors and actions
 

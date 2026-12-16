@@ -252,7 +252,7 @@ Releases are automatic and need no command. For maintainers:
 - [`docs/architecture.md`](docs/architecture.md): the actors, the data flow and every external interface.
 - [`docs/assurance-case.md`](docs/assurance-case.md): the threat model and why it holds.
 - [`CLAUDE.md`](CLAUDE.md): the full maintainer reference for agents: commands,
-  how the pieces fit, conventions.
+  conventions, the git workflow and the decisions behind the structure.
 - [`AUTHORS.md`](AUTHORS.md): who made it.
 - [`design/README.md`](design/README.md): this repository's own adoption marker.
 - [`source/docs-kit/README.md`](source/docs-kit/README.md): the docs kit contract.
