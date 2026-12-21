@@ -21,7 +21,7 @@
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   escapeCommandData,
   isBreaking,
@@ -49,8 +49,8 @@ function unescapeCommandData(text) {
 }
 
 describe("escapeCommandData: no line break survives, and nothing is lost", () => {
-  it("never emits CR or LF, and the runner's decoding gives the input back", () => {
-    fc.assert(
+  it("never emits CR or LF, and the runner's decoding gives the input back", async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: "binary", maxLength: 120 }), (text) => {
         const escaped = escapeCommandData(text);
         assert.ok(!/[\r\n]/.test(escaped), "a CR or LF would end the workflow command early");
@@ -62,8 +62,8 @@ describe("escapeCommandData: no line break survives, and nothing is lost", () =>
 });
 
 describe("parseCommits: reads back what git log writes", () => {
-  it("returns each commit's trimmed subject and its body, in order", () => {
-    fc.assert(
+  it("returns each commit's trimmed subject and its body, in order", async () => {
+    await fc.assert(
       fc.property(fc.array(fc.record({ subject: messageText, body: messageText }), { maxLength: 6 }), (commits) => {
         const out = commits.map((c) => `\x1e${c.subject}\x1f${c.body}`).join("");
         const kept = commits.filter((c) => `${c.subject}\x1f${c.body}`.trim());
@@ -78,10 +78,10 @@ describe("parseCommits: reads back what git log writes", () => {
 });
 
 describe("parseNameStatus: reads back what git diff writes", () => {
-  it("returns each line's status and paths", () => {
+  it("returns each line's status and paths", async () => {
     const path = fc.string({ unit: "grapheme", minLength: 1, maxLength: 30 }).filter((s) => !/[\t\n]/.test(s));
     const line = fc.record({ status: fc.constantFrom("A", "M", "D", "R100", "C075"), paths: fc.array(path, { minLength: 1, maxLength: 2 }) });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(line, { maxLength: 8 }), (lines) => {
         const out = lines.map((l) => [l.status, ...l.paths].join("\t")).join("\n");
         assert.deepEqual(parseNameStatus(out), lines.map((l) => ({ status: l.status, paths: l.paths })));
@@ -104,8 +104,8 @@ describe("payloadProblems: total over arbitrary pull requests", () => {
     { requiredKeys: ["subject", "body"] },
   );
 
-  it("never throws, returns only strings, and passes a pull request that leaves the payload alone with no feat or fix", () => {
-    fc.assert(
+  it("never throws, returns only strings, and passes a pull request that leaves the payload alone with no feat or fix", async () => {
+    await fc.assert(
       fc.property(fc.array(file, { maxLength: 6 }), fc.array(commit, { maxLength: 4 }), (files, commits) => {
         const problems = payloadProblems(files, commits);
         assert.ok(Array.isArray(problems));
@@ -117,8 +117,8 @@ describe("payloadProblems: total over arbitrary pull requests", () => {
     );
   });
 
-  it("treats a breaking commit as releasable", () => {
-    fc.assert(
+  it("treats a breaking commit as releasable", async () => {
+    await fc.assert(
       fc.property(commit, (c) => {
         if (isBreaking(c)) assert.ok(isReleasable(c));
       }),
@@ -128,8 +128,8 @@ describe("payloadProblems: total over arbitrary pull requests", () => {
 });
 
 describe("renderMarkdown and slugifyHeading: total over arbitrary text", () => {
-  it("renderMarkdown throws nothing but MarkdownError", () => {
-    fc.assert(
+  it("renderMarkdown throws nothing but MarkdownError", async () => {
+    await fc.assert(
       fc.property(fc.oneof(markdownish, fc.string({ unit: "grapheme", maxLength: 80 })), (source) => {
         try {
           const result = renderMarkdown(source);
@@ -143,8 +143,8 @@ describe("renderMarkdown and slugifyHeading: total over arbitrary text", () => {
     );
   });
 
-  it("slugifyHeading never throws and never emits whitespace", () => {
-    fc.assert(
+  it("slugifyHeading never throws and never emits whitespace", async () => {
+    await fc.assert(
       fc.property(fc.oneof(markdownish, fc.string({ unit: "grapheme", maxLength: 80 })), (text) => {
         assert.ok(!/\s/.test(slugifyHeading(text)));
       }),
