@@ -44,7 +44,7 @@ Pick the tier that matches your repository:
 | Your repository has | Tier | What to do |
 | --- | --- | --- |
 | Markdown only | Content | Follow the markdown rules in the [org blueprint](https://github.com/monte3l/.github/blob/main/blueprint/README.md#design-system) and add a `design/README.md` with ``- **Version adopted:** `vX.Y.Z` `` |
-| Any CSS, HTML, docs site or coloured terminal output | Vendored | Add the marker, then run the sync script below. A docs site also gets the [docs kit](source/docs-kit/README.md) that builds and gates it |
+| Any CSS, HTML, docs site or coloured terminal output | Vendored | Add the marker, then run the sync script below. Do not build a new docs site on the [docs kit](source/docs-kit/README.md): it is deprecated |
 
 For the vendored tier, first create `design/README.md` in your repository with
 the line ``- **Version copied:** `vX.Y.Z` ``. The script never creates this
@@ -121,7 +121,7 @@ adopting a release is a plain copy.
 | `source/brand-book.md` | The design brief and what v1 shipped |
 | `source/fonts/`, `source/licenses/` | Atkinson Hyperlegible Next and Mono, and Inter Tight for display titles, with their OFL texts and `FONTLOG.md` |
 | `source/lib/design-tokens.mjs` | The one DTCG resolver. Zero dependencies |
-| `source/docs-kit/` | The docs kit: the builder, the renderer and the checks that keep a project's docs site in step with its repository. See [its README](source/docs-kit/README.md) |
+| `source/docs-kit/` | **Deprecated**, with removal planned for the next major release. The docs kit: the builder, the renderer and the checks that keep a project's docs site in step with its repository. See [its README](source/docs-kit/README.md) |
 | `source/LICENSE`, `source/AUTHORS.md` | The notice that has to travel with every copy |
 | `tokens.css` | Generated from `source/dtcg/` |
 | `SHA256SUMS` | The hash of every file in `source/` and of `tokens.css` |
@@ -134,7 +134,7 @@ adopting a release is a plain copy.
 | Who | Needs |
 | --- | --- |
 | Consumers running a sync | bash, `git`, [`gh`](https://cli.github.com/) 2.81 or later (for release verification), and `sha256sum` or `shasum` |
-| Consumers building a docs site | Node 22 or later and `git`, for the docs kit |
+| Consumers building a docs site | Node 22 or later and `git`, for the deprecated docs kit |
 | Maintainers | Node 26 (`.node-version` is the authority; CI also runs 24 and 22), [`reuse`](https://reuse.software/), `shellcheck` and `jq`. There is no `package.json` at the root. The linter installs from `tools/lint` with `npm ci --ignore-scripts` |
 
 ## Versioning policy
@@ -164,7 +164,8 @@ The public API is:
    the resolver.
 5. **The docs kit**: the keys of `docs.config.mjs`, the commands and flags of
    `build.mjs` and `check-live.mjs`, and the exit codes. Removing or renaming one
-   is a major release.
+   is a major release. The kit is deprecated, and stays covered until the next
+   major release, which is planned to remove it.
 
 **Not covered:** `artifact/`, the internals of `bin/`, the internals of
 `source/docs-kit/lib/`, and the prose of the docs.
@@ -255,7 +256,7 @@ Releases are automatic and need no command. For maintainers:
   conventions, the git workflow and the decisions behind the structure.
 - [`AUTHORS.md`](AUTHORS.md): who made it.
 - [`design/README.md`](design/README.md): this repository's own adoption marker.
-- [`source/docs-kit/README.md`](source/docs-kit/README.md): the docs kit contract.
+- [`source/docs-kit/README.md`](source/docs-kit/README.md): the contract of the deprecated docs kit.
 
 ## License
 
