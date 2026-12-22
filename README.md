@@ -11,7 +11,7 @@ organization: warm, legible foundations for everything monte3l builds. It
 covers the colour, type, shape and motion tokens, seven plain HTML and CSS
 components, and the contrast tables that show every pairing passes WCAG 2.2 AA.
 
-- **Version:** `v1.8.0` (the system's "v1, signed off 2026-09-26") <!-- x-release-please-version -->
+- **Version:** `v1.8.1` (the system's "v1, signed off 2026-09-26") <!-- x-release-please-version -->
 - **Docs:** the Markdown in this repository, as GitHub shows it. Start with the [brand book](source/brand-book.md)
 - **License:** MIT, with the two bundled fonts under SIL OFL-1.1. See [License](#license).
 - **Credits:** Enrico Lionello ([`enri3l`](https://github.com/enri3l)) and Giulia Montevecchi ([`giulmonte`](https://github.com/giulmonte)), for monte3l. See [AUTHORS.md](AUTHORS.md).
