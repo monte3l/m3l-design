@@ -6,6 +6,13 @@ All notable changes to m3l-design. The format follows
 the release workflow from the Conventional Commits since the last release,
 grouped as Added, Changed and Fixed; the sections before them are as written.
 
+## [1.8.1](https://github.com/monte3l/m3l-design/compare/v1.8.0...v1.8.1) (2026-12-22)
+
+
+### Fixed
+
+* **docs:** mark the docs kit as deprecated ([#163](https://github.com/monte3l/m3l-design/issues/163)) ([2638623](https://github.com/monte3l/m3l-design/commit/2638623d1c56ba3a6ed2a2559c0c1e46528e8507))
+
 ## [1.8.0](https://github.com/monte3l/m3l-design/compare/v1.7.0...v1.8.0) (2026-12-14)
 
 
