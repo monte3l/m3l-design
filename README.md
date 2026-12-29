@@ -231,7 +231,7 @@ Releases are automatic and need no command. For maintainers:
    `bin/sync-design.sh --dry-run --from <commit> vX.Y.Z <consumer>` in a scratch
    copy of each consumer. In Claude Code, `/release` reviews the pull request and
    does this.
-4. Merge it with a merge commit. The workflow builds the assets with
+4. Merge it. The merge queue squashes it into one commit. The workflow builds the assets with
    `bin/package-release.sh`, attaches them to a draft, attests them and
    publishes. `gh release verify vX.Y.Z` checks the result.
 5. The workflow then tells `monte3l/.github`, whose `design-resync.yml` opens a

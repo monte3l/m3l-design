@@ -2,8 +2,8 @@
 name: creating-prs
 description: >-
   Verify quality gates, push the branch, open a PR with a Conventional Commit
-  title and body from commit history, then decide and execute its merge
-  path. Use for /creating-prs, "open a PR", "create a pull request", "ship
+  title and body from commit history, then report its merge path and ask
+  before arming auto-merge. Use for /creating-prs, "open a PR", "create a pull request", "ship
   this for review", "get this merged", or after finishing a fix. Requires gh
   CLI auth.
 disable-model-invocation: true
@@ -12,7 +12,7 @@ disable-model-invocation: true
 # creating-prs
 
 Takes a branch with committed work from "ready" to "opened, gated, and
-merged (or left for human review)". Assumes you are already on a
+waiting for the user's merge decision". Assumes you are already on a
 `feat/<slug>` or `fix/<slug>` branch cut from `main`.
 
 ## Steps
@@ -40,17 +40,23 @@ surfacing at merge time instead of now, when it's cheaper to resolve.
 node bin/build-design-tokens.mjs --check
 sha256sum -c --quiet SHA256SUMS      # shasum -a 256 -c SHA256SUMS on macOS
 node bin/check.mjs
-node --test
+node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80
 bash -n bin/*.sh && shellcheck bin/*.sh
+tools/lint/node_modules/.bin/biome lint --error-on-warnings .
+node --test tools/fuzz/properties.js
 find source artifact -name '*.json' -print0 | xargs -0 -n1 jq empty
+EVENT_NAME=pull_request BASE_SHA=<sha> HEAD_SHA=<sha> node bin/check-payload-commits.mjs
 reuse lint
 ```
 
-These reproduce the `Checks` lane of `verify.yml` (the required `verify` check)
-plus the `REUSE` workflow. The `DCO sign-off` lane only runs in CI, so check
-it by hand in step 5. Fix everything the commands report before pushing — a
-red check becomes a red CI run and a round-trip that costs more than fixing
-it now.
+These reproduce the `Checks` and `Payload commit types` lanes of `verify.yml`
+(the required `verify` check) plus the `REUSE` workflow. Biome and the fuzz
+tests need their one-time installs, and the payload check takes full 40-character
+SHAs (`git rev-parse origin/main` and `git rev-parse HEAD`): see CLAUDE.md. CI
+also repeats the generated-file, docs and test checks on Node 24 and 22. The
+`DCO sign-off` lane only runs in CI, so check it by hand in step 5. Fix
+everything the commands report before pushing — a red check becomes a red CI run
+and a round-trip that costs more than fixing it now.
 
 ### 4 — Pre-push review (optional but recommended)
 
@@ -134,21 +140,23 @@ gh pr view --json mergeable,mergeStateStatus
 ```
 
 If `mergeable: "CONFLICTING"`, resolve the conflict before proceeding to the
-next step — don't arm auto-merge on a PR that can't merge.
+next step — don't offer auto-merge on a PR that can't merge.
 
 ### 11 — Decide the merge path
 
-- **CI is required and passing, and the change is low-risk** (docs, a
-  mechanical chore, a well-reviewed small fix): arm auto-merge
-  (`gh pr merge --auto --squash`) and move on — `finishing-work` picks up
-  once it actually merges. The ruleset also needs every review thread
-  resolved and approval from a code owner other than the author, so
-  auto-merge waits for that too; say so in your report.
+A merge is the user's decision, and so is arming auto-merge, because it merges
+without another question. Asking for a PR is not approval to merge it.
+
+- **The change is low-risk** (docs, a mechanical chore, a well-reviewed small
+  fix) and CI is passing or still running: report the PR URL and ask whether to
+  arm auto-merge (`gh pr merge --auto --squash`). Run it only after an explicit
+  yes for this PR. `finishing-work` picks up once it actually merges.
 - **The change is substantive** (a new or changed token, class or public
   export, a behavior change, a breaking change): leave the PR open for human
   review. Report the PR URL and stop here.
-- **CI is still running and the change is low-risk**: arm auto-merge anyway
-  — it fires the moment checks pass, no need to poll.
+- **Either way**, the `main` ruleset also needs every review thread resolved
+  and one approval from someone other than the author of the last push, so
+  auto-merge waits for that too. Say so in your report.
 - **Never publish a release from here.** A release is a separate, draft-first
   flow (`/release`) and its tag can never be reused.
 

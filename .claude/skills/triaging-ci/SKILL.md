@@ -75,8 +75,10 @@ the first failure, typically the last 50–100 lines before the run aborted.
 ### 3 — Map to the pipeline step
 
 `.github/workflows/verify.yml` is the required gate: its `Checks` job runs the
-steps below in order, `DCO sign-off` checks the commits, and the aggregate
-`verify` job only reports which of the two failed. Find the step name the
+steps below in order, `node-lts-1` and `node-lts-2` repeat the generated-file,
+docs and test steps on Node 24 and 22, `Payload commit types` and `DCO sign-off`
+check the commits, and the aggregate `verify` job only reports that a lane
+failed. Find the step name the
 log prints just before the failure (`gh run view <id> --log-failed` groups
 output by job and step), then reproduce with the matching command:
 
@@ -85,17 +87,23 @@ output by job and step), then reproduce with the matching command:
 | Generated files are current (`Checks`)                                          | `node bin/build-design-tokens.mjs --check`; fix by running it without `--check` and committing `tokens.css` and `SHA256SUMS` |
 | SHA256SUMS matches the payload (`Checks`)                                       | `sha256sum -c --quiet SHA256SUMS` (`shasum -a 256 -c SHA256SUMS` on macOS) |
 | Docs links resolve and docs match the payload (`Checks`, `node-lts-1`, `node-lts-2`) | `node bin/check.mjs`                                                 |
-| Resolver parity and credit files (`Checks`)                                     | `node --test` (add `--test-name-pattern=<name>` to isolate one)           |
+| Tests and coverage (`Checks`, `node-lts-1`, `node-lts-2`)                       | `node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80` (add `--test-name-pattern=<name>` to a plain `node --test` to isolate one) |
 | Script syntax and shellcheck (`Checks`)                                         | `bash -n bin/*.sh && shellcheck bin/*.sh`                                 |
+| JavaScript lint (`Checks`)                                                      | `npm ci --ignore-scripts --prefix tools/lint` once, then `tools/lint/node_modules/.bin/biome lint --error-on-warnings .` |
+| Property-based fuzz tests (`Checks`)                                            | `npm ci --ignore-scripts --prefix tools/fuzz` once, then `node --test tools/fuzz/properties.js` |
 | JSON files parse (`Checks`)                                                     | `find source artifact -name '*.json' -print0 \| xargs -0 -n1 jq empty`    |
 | Check every commit in the pull request is signed off (`DCO sign-off`)           | `git log --no-merges --format='%h %(trailers:key=Signed-off-by,valueonly)' origin/main..HEAD`; fix with `git rebase --signoff origin/main` |
-| Check lane results (`verify`)                                                   | Aggregate only. Read the failing `Checks` or `DCO sign-off` job instead    |
+| Check the commit types against the files changed (`Payload commit types`)       | `EVENT_NAME=pull_request BASE_SHA=<sha> HEAD_SHA=<sha> node bin/check-payload-commits.mjs`, with full SHAs |
+| Check lane results (`verify`)                                                   | Aggregate only. Read the job that failed instead                          |
 
 The other workflows are separate checks, not part of `verify`:
 
 - `REUSE` → `reuse lint`
+- `Commit lint` → no local command; compare the pull request title and each
+  commit subject with the `pattern` in `.github/workflows/commit-lint.yml`
 - `Workflow lint` (actionlint, zizmor; runs only when `.github/workflows/**`
-  changes) → `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7 -color`
+  changes) → run actionlint with the `docker run` line in
+  `.github/workflows/workflow-lint.yml`, which holds the pinned version
 - `Dependency Review`, `Gitleaks`, `Scorecard` and `CodeQL` have no local
   command; read the action's own log and the alert it links
 

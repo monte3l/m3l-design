@@ -69,6 +69,6 @@ Summarise what would change per consumer. Flag anything that looks like a breaki
 
 ## 6. Stop
 
-Report the pull request URL, the proposed version, and the results of steps 2 to 5. Then say the merge is theirs: merging with a merge commit publishes an immutable release. Publishing also makes `monte3l/.github` open a re-sync pull request in each consumer. If the user asks for it afterwards, `gh release verify vX.Y.Z` checks the attestation.
+Report the pull request URL, the proposed version, and the results of steps 2 to 5. Then say the merge is theirs: the merge queue squashes it into one commit, and that publishes an immutable release. Publishing also makes `monte3l/.github` open a re-sync pull request in each consumer. If the user asks for it afterwards, `gh release verify vX.Y.Z` checks the attestation.
 
 Do not merge the pull request, and do not run `gh release edit --draft=false` or `gh release create`. The release guard hook asks before either.
