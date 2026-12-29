@@ -1,7 +1,7 @@
 
 # Harness refresh tracker
 
-<!-- harness-refresh: last-verified=2026-11-30 claude-code-version=2.1.332 -->
+<!-- harness-refresh: last-verified=2026-12-29 claude-code-version=2.1.358 -->
 
 Living record of `harness-guidance` (refresh mode) sweeps — the per-facet,
 per-source state a run diffs against, so each sweep reports what
@@ -14,9 +14,34 @@ from `/customize`. Third sweep: 2026-11-29, from `/customize` (groundwork 1.6.1)
 The Claude Code CHANGELOG was read for 2.1.295 to 2.1.308, and on 2026-11-29 for
 2.1.316 to 2.1.332 (`changelog read back to 2.1.295`), and on 2026-11-30 for
 2.1.309 to 2.1.314 (2.1.313 and 2.1.315 have no section). Anything older is covered through
-the docs pages below, not the changelog.
+the docs pages below, not the changelog. Fourth sweep: 2026-12-29 (tracker: M3L-409), changelog
+2.1.333 to 2.1.358, with the monthly audit of `CLAUDE.md`, rules, skills and agents.
 
 ## Outstanding drift
+
+Fourth sweep, 2026-12-29. Applied in the same change, each approved by the owner:
+
+| Finding | Where | Fix |
+| --- | --- | --- |
+| On macOS and Linux, Claude Code withholds Grep and Glob from an agent that also lists Bash, so every `Explore` search went through Bash and the read-only guard asked | `.claude/agents/Explore.md` | Bash removed from `tools` |
+| `Explore` loaded `CLAUDE.md`, because only the built-in one skips it | `.claude/agents/Explore.md` | `omitClaudeMd: true` |
+| Auto-merge was armed without asking, and the approval rule was described wrongly | `.claude/skills/creating-prs/SKILL.md` | Ask first; one approval from someone other than the last pusher |
+| Comparison with local `main`, model names in the examples, and commit types that contradicted the payload rule | `.claude/skills/writing-commits/SKILL.md` | `origin/main`, a placeholder, and a table split by payload |
+| Fewer checks than CI runs, an old step name and an old actionlint version | `.claude/skills/creating-prs/SKILL.md`, `.claude/skills/triaging-ci/SKILL.md` | Matched to `verify.yml`; the actionlint version is read from its workflow |
+| Three skills were said to hold inline shell commands, and none does | `.claude/rules/harness.md` | Text corrected. The `PreSkillShellCommand` registration stays, for a skill that gets one later |
+| `disallowedTools: Agent` was given as the only thing that stops subagents | `.claude/skills/harness-guidance/SKILL.md` | A `tools` list without `Agent` does the same |
+| One typed error base class was required, and this repository has none | `.claude/agents/silent-failure-hunter.md` | Rules matched to the code |
+| Releases were said to use a merge commit, and the merge queue squashes | `.claude/skills/release/SKILL.md`, `README.md` | Text corrected |
+
+Decided, with no change here:
+
+| Item | Decision |
+| --- | --- |
+| Opus 5.6 and Sonnet 5.6 are out, and four agents pin 5.5 | Keep the 5.5 pins for now. The 5.6 models need Claude Code 2.1.354 or later, and Opus 5.6 needs 30-day data retention unless the organization qualifies for an exception |
+| `working-tracker-items` opens draft pull requests by default | Open. To be changed at its source in monte3l/.github (tracker: M3L-413) |
+| `formatContextHeadroomSegment` in `statusline.mjs` multiplies `remaining_percentage` by the full window, but from 2.1.336 that percentage is of the auto-compact window | Open. To be fixed upstream in m3l-groundwork (tracker: M3L-414) |
+| This repository is on groundwork 1.7.0 and 1.11.0 is out | Separate update (tracker: M3L-415) |
+| Guards that match `Bash` do not cover the PowerShell tool, which is opt-in on macOS and Linux. The `Edit\|Write` guards without a `NotebookEdit` entry judge files a notebook cannot be | Left to the guard work already planned (tracker: M3L-410) |
 
 Third sweep, 2026-11-29. Applied in the same run: the deprecated `subagentStatusLine` key and
 `.claude/hooks/subagent-statusline.mjs` are gone, because Claude Code removed the setting (raw CHANGELOG, under 2.1.323;
@@ -27,7 +52,7 @@ and `repair-core-bare.mjs` were installed from the groundwork packs, and the two
 
 Also applied in this run, each confirmed by the owner:
 
-- **`PreSkillShellCommand`.** `guard-shell-portability.mjs` is registered on it (matcher `Bash|PowerShell`, `timeout: 30`, `onFailure: block`). A skill's inline shell commands bypass `PreToolUse`, and `creating-prs`, `writing-commits` and `release` use them. The event's input carries the command in `tool_input.command`, the same field the hook already reads (verified on the hooks page, which gives no example payload), and `test/harness-shell-portability.test.mjs` covers a payload of that shape. It needs Claude Code 2.1.332 or later: v2.1.331 and older show an "Unknown hook event" warning dialog. `guard-secret-writes.mjs` is not registered on this event.
+- **`PreSkillShellCommand`.** `guard-shell-portability.mjs` is registered on it (matcher `Bash|PowerShell`, `timeout: 30`, `onFailure: block`). A skill's inline shell commands bypass `PreToolUse`, and `creating-prs`, `writing-commits` and `release` were thought to use them (the fourth sweep found that none does). The event's input carries the command in `tool_input.command`, the same field the hook already reads (verified on the hooks page, which gives no example payload), and `test/harness-shell-portability.test.mjs` covers a payload of that shape. It needs Claude Code 2.1.332 or later: v2.1.331 and older show an "Unknown hook event" warning dialog. `guard-secret-writes.mjs` is not registered on this event.
 - **Read denies.** `permissions.deny` gains `Read(**/.env)`, `Read(**/.env.*)`, `Read(**/secrets/**)` and the matching `Edit(...)` rules. The old `./` rules matched the working directory only, and a `Read` deny does not cover `NotebookEdit`, which needs an `Edit` deny. No tracked file matches the new globs. `.env.*` also matches `.env.example`, as the existing rule already did at the repository root.
 
 Open from this sweep:
@@ -75,11 +100,11 @@ Resolved on 2026-10-22: the fail-open guards (all four now set `onFailure`), sid
 
 | Facet | Last verified | Notes |
 | --- | --- | --- |
-| `models-tiering` | 2026-11-29 | The three pinned ids are still Active with the same retirement floors. `CLAUDE_CODE_SUBAGENT_EFFORT` (2.1.316) is new and is the lowest-priority effort source, so the pinned `effort` fields outrank it. Subagents on a different model use that model's saved effort (2.1.317). No official writer-role guidance: Sonnet 5.5 at `medium` fits the effort page, Opus 5.5 at `medium` for `code-implementer` is a judgment call. No file change |
-| `cc-features-settings` | 2026-11-29 | Drift: `subagentStatusLine` removed and the Read deny rules widened (both applied above). The hooks page now lists 34 events. `permissions.blockWritesOutsideWorkingDirectories` (2.1.314) is opt-in and not recommended by Anthropic |
-| `agent-subagent-design` | 2026-11-29 | No drift in the fields in use. An omitted `permissionMode` inherits the session mode. The field list gains `experimental`. The docs do not say that `claude --debug` reports unknown frontmatter fields (the 2026-10-22 claim was not confirmed). The Bash read-only gap stays covered by `guard-readonly-agent-bash.mjs` |
-| `skills-context-engineering` | 2026-11-29 | No drift. All 11 skill bodies are under 500 lines (maximum 305) and the longest description, `customize`, is about 940 characters. `PreSkillShellCommand` (2.1.332) is new. The `subagent-rows` mod loads as `subagent-rows@skills-dir` after the trust dialog and `claude plugin validate` passes |
-| `hooks-lifecycle` | 2026-11-29 | No drift in the registered hooks. Exit 2 with stderr is still the block path, and `if: "Bash(git *)"` is current. `PreToolUse` does not fire for a skill's inline shell commands (handled by the `PreSkillShellCommand` registration, applied in the third sweep). Compaction-hook `agent_type` support is version-unconfirmed (2.1.321 or 2.1.324) |
+| `models-tiering` | 2026-12-29 | The three pinned ids are still Active. Opus 5.6 and Sonnet 5.6 are new and not adopted yet (see Outstanding drift). `medium` is the documented default for Opus 5.5 and later in Claude Code. From the third sweep: `CLAUDE_CODE_SUBAGENT_EFFORT` (2.1.316) is new and is the lowest-priority effort source, so the pinned `effort` fields outrank it. Subagents on a different model use that model's saved effort (2.1.317). No official writer-role guidance: Sonnet 5.5 at `medium` fits the effort page, Opus 5.5 at `medium` for `code-implementer` is a judgment call. No file change |
+| `cc-features-settings` | 2026-12-29 | No drift in `.claude/settings.json`. The `subagent-rows` mod matches the documented `AgentRow` render site, manifest and `modules` shape; the pages read do not list the row's field names. From the third sweep: `subagentStatusLine` removed and the Read deny rules widened (both applied above). The hooks page now lists 34 events. `permissions.blockWritesOutsideWorkingDirectories` (2.1.314) is opt-in and not recommended by Anthropic |
+| `agent-subagent-design` | 2026-12-29 | Drift in `Explore`, fixed above. The docs now say that `claude --debug` logs an unknown frontmatter field (2.1.296 or later). An omitted `permissionMode` inherits the session mode. The Bash read-only gap stays covered by `guard-readonly-agent-bash.mjs` |
+| `skills-context-engineering` | 2026-12-29 | No drift in frontmatter. `CLAUDE.md` is 104 lines, under the 200 the docs suggest. All 12 skill bodies are under 500 lines (maximum 330, `customize`) and the longest description, `customize`, is about 940 characters. `PreSkillShellCommand` (2.1.332) is new. The `subagent-rows` mod loads as `subagent-rows@skills-dir` after the trust dialog and `claude plugin validate` passes |
+| `hooks-lifecycle` | 2026-12-29 | No drift in the registered hooks. The page now lists 35 events (`Interrupt` is new in 2.1.335). Exit 2 with stderr is still the block path, and `if: "Bash(git *)"` is current. `PreToolUse` does not fire for a skill's inline shell commands (handled by the `PreSkillShellCommand` registration, applied in the third sweep). Compaction-hook `agent_type` support is version-unconfirmed (2.1.321 or 2.1.324) |
 
 ## Claims by facet
 
@@ -140,8 +165,21 @@ Closes three coverage gaps from the third sweep. Nothing here changes `.claude/`
 - CHANGELOG 2.1.309 to 2.1.314, read from raw text and recorded here in paraphrase. 2.1.309 to 2.1.312 and 2.1.314 mention no `SessionStart` change. 2.1.314 cuts a `PreCompact` hook's output at 10,000 characters, which `write-compact-handoff.mjs` should stay under. 2.1.314 adds `permissions.blockWritesOutsideWorkingDirectories`, which this repository does not set. 2.1.312 lets a subagent's `autoCompactWindow` lower, never raise, the session's window, and makes a hook `timeout` under 1 second count as 1. 2.1.309 and 2.1.311 fix Bash permission checks, including an `Edit(path)` deny that missed a Bash redirect. Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (retrieved 2026-11-30).
 - The sub-agents page was read to its end. A plugin subagent ignores `hooks`, `mcpServers` and `permissionMode`. A project agent's frontmatter hooks and inline `mcpServers` load only after the folder is trusted. Nested subagents run up to three layers deep by default (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`), and 20 run at once by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). Fork mode is on by default from 2.1.302. Source: https://code.claude.com/docs/en/sub-agents (retrieved 2026-11-30).
 
+## Fourth-sweep claims (2026-12-29)
+
+All retrieved 2026-12-29. Where one differs from an older claim above, this one is current.
+
+- Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. Opus 5.5 retires no sooner than 2027-09-22, Sonnet 5.5 no sooner than 2027-09-28, and Haiku 5.5 no sooner than 2027-10-07. Sources: https://code.claude.com/docs/en/model-config and https://platform.claude.com/docs/en/about-claude/model-deprecations.
+- Opus 5.6 is a Covered Model: it needs 30-day data retention unless the organization qualifies to use it with zero data retention. Source: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention.
+- On macOS, Linux and WSL, Grep and Glob are absent by default. A subagent gets them when its `tools` field lists either one and leaves out `Bash`. The PowerShell tool is opt-in on those platforms, and a hook that inspects shell commands should match `Bash|PowerShell`. Sources: https://code.claude.com/docs/en/tools-reference and https://code.claude.com/docs/en/hooks.
+- A custom subagent loads `CLAUDE.md`, and the built-in Explore and Plan agents skip it. `omitClaudeMd: true` (2.1.271) skips the user, project and local files, while managed policy files still load. An agent whose `tools` list omits `Agent` cannot start subagents. From 2.1.349, 64 subagents run at once by default, or 32 on a machine with 4 GB of memory or less. Source: https://code.claude.com/docs/en/sub-agents.
+- A skill runs a shell command inline only from `` !`cmd` `` or a fenced block opened with three backticks and `!`. The page now recommends `disable-model-invocation: true` for workflows with side effects. After a compaction, Claude Code keeps the first 5,000 tokens of each skill, within 25,000 for all. Source: https://code.claude.com/docs/en/skills.
+- From 2.1.336, the status line's `used_percentage` is a share of the auto-compact window, not of `context_window_size`. Source: https://code.claude.com/docs/en/statusline.
+- From 2.1.349, startup does not download an uninstalled plugin that only the project enables when the project also sets custom environment variables, as this one does. Each contributor still runs `claude plugin install`. Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md.
+
 ## Coverage gaps
 
+- Fourth sweep: `/doctor prompt-audit` is interactive and was not run; the two blueprint pages in monte3l/.github were applied by reading. The Anthropic news, engineering and blog index pages and the settings reference were not read.
 - The CHANGELOG was read for 2.1.295 to 2.1.314 and 2.1.316 to 2.1.332. Several 2.1.316 to 2.1.332 items came from a summarizing fetch (the compaction-hook `agent_type` fix is 2.1.321 or 2.1.324, unconfirmed).
 - The settings reference was truncated before the `extraKnownMarketplaces` schema and the `sandbox` page, and the permissions reference was not read in full. The Code Review general-availability date has no source on its page.
 - `https://claude.com/resources/articles/skills-over-mcp-tasks-and-more` (2026-11-24) was not fetched.

@@ -35,24 +35,31 @@ the message, so the type is not cosmetic.
 ```bash
 git diff --staged          # the files about to be committed
 git diff                   # unstaged context (reference only)
-git log main..HEAD --oneline  # commits already on this branch
+git log origin/main..HEAD --oneline  # commits already on this branch
 ```
 
-Read all three outputs before drafting anything. The staged diff is the
+Compare with `origin/main`, not `main`: in a worktree the local `main` is often
+behind. Read all three outputs before drafting anything. The staged diff is the
 source of truth; the log prevents duplicate subjects when multiple commits
 are planned.
 
 ## Step 2 — Select the commit type
 
-| Type        | Use when                                                          | Public-API impact |
-| ----------- | ----------------------------------------------------------------- | ----------------- |
-| `feat:`     | A new token, class or public export reaches consumers             | Additive (minor)  |
-| `fix:`      | A bug in a token value, script or generator is corrected          | Behavioural       |
-| `docs:`     | Documentation only: READMEs, the brand book, comments             | None              |
-| `chore:`    | Tooling, config, hooks, CLAUDE.md, formatting                     | None              |
-| `ci:`       | GitHub Actions workflows only                                     | None              |
-| `refactor:` | Internal restructuring with no public-API change                  | None              |
-| `feat!:`    | A token, class, file or public export is removed or renamed       | Breaking (major)  |
+First ask whether the commit changes the payload: `source/`, `tokens.css` or
+`SHA256SUMS`. A payload change is always `feat` or `fix`, because no other type
+is released, and a commit that changes no payload file is never either. The
+`payload-commits` lane fails a pull request that breaks this.
+
+| Type        | Payload | Use when                                                                 | Release |
+| ----------- | ------- | ------------------------------------------------------------------------ | ------- |
+| `feat:`     | Yes     | A token, class or public export is added, or a value changes and still passes AA | Minor |
+| `fix:`      | Yes     | A docs or generator change inside the payload, such as the brand book, a component README or a lint finding in `source/` | Patch |
+| `feat!:` or `fix!:` | Yes | A token, class, file or public export is removed or renamed          | Major   |
+| `docs:`     | No      | The repository's own docs: `README.md`, `CONTRIBUTING.md`, `docs/`       | None    |
+| `chore:`    | No      | Tooling, config, hooks, CLAUDE.md, a script in `bin/`                    | None    |
+| `ci:`       | No      | GitHub Actions workflows only                                            | None    |
+| `test:`     | No      | Tests only                                                               | None    |
+| `refactor:` | No      | Restructuring outside the payload with no change in behaviour            | None    |
 
 The public surface is: token names, CSS class names, file paths under
 `source/`, the exports of `source/lib/design-tokens.mjs`, and the docs kit's
@@ -114,9 +121,8 @@ Co-Authored-By: <exact model name from your environment> <noreply@anthropic.com>
 ```
 
 **Co-Authored-By footer**: include whenever Claude authored or substantially
-assisted the commit. Use the exact model name from the environment (e.g.,
-`Claude Sonnet 5.5`, `Claude Opus 5.5`) — never copy a model name from an example
-or template. The trailer is a provenance marker, not a legal authorship
+assisted the commit. Use the exact name your environment gives, and replace the
+`<exact model name>` placeholder in the examples below with it. The trailer is a provenance marker, not a legal authorship
 claim.
 
 **Sign-off and signature**: `git commit -s` appends `Signed-off-by: <name>
@@ -186,7 +192,7 @@ lines and still prints every failure.
 
 One new flag; no existing flag, command or exit code changed.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: <exact model name> <noreply@anthropic.com>
 Signed-off-by: Jane Doe <jane@example.com>
 ```
 
@@ -238,7 +244,7 @@ the PostToolUse hook always exited 0, and only exit code 2 delivers stderr.
 
 No token, class or export changes; zero semver impact.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: <exact model name> <noreply@anthropic.com>
 Signed-off-by: Jane Doe <jane@example.com>
 ```
 
@@ -269,6 +275,6 @@ name collided with the `--out` flag's meaning.
 
 BREAKING CHANGE: docs.config.mjs key outDir removed; use siteDir instead.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: <exact model name> <noreply@anthropic.com>
 Signed-off-by: Jane Doe <jane@example.com>
 ```

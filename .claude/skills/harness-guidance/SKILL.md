@@ -29,9 +29,10 @@ the question turns out to implicate more than the one facet asked about.
 
 **Must only run in the main (hub) agent, never inside a subagent** — it ends
 in `EnterPlanMode` (refresh) or dispatches other agents (either mode), which a
-review agent should not do here: `code-reviewer` sets `disallowedTools: Agent`, and Claude Code otherwise
-lets a subagent spawn its own, three layers deep by default
-(`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`).
+review agent cannot do here. An agent whose `tools` list omits `Agent` cannot start
+subagents, and `disallowedTools: Agent` does the same and nothing more; the agents
+here use one or both. An agent that inherits every tool can start its own, three
+layers deep by default (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`).
 
 **No files are written by this skill itself** in research mode by default;
 refresh mode writes to exactly one file, the tracker, in Step 5.
