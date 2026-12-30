@@ -68,5 +68,5 @@ Nothing is sent anywhere except to GitHub. From a consumer the script reads its 
 | Maintainers (two owners) | Trusted, and reviewed | Every change needs an approval from the other owner and passes the required checks. The bypass list is empty |
 | Contributors without access | Untrusted | They can open an issue and nothing else |
 | GitHub (repository, releases, Actions) | Trusted infrastructure | The project cannot defend against its compromise. Releases are immutable and attested to narrow what it could change after the fact |
-| Third-party actions and tools | Trusted only when pinned | Every action is pinned to a commit SHA, and the npm tools install from lockfiles with integrity hashes |
+| Third-party actions and tools | Trusted only when pinned | Every action is pinned to a commit SHA, the npm tools install from lockfiles with integrity hashes, and the Betterleaks archive is checked against a SHA-256 in `secret-scan.yml` |
 | A consumer's repository | Not trusted by the script | The script writes only the paths above and executes no file from the consumer. It does run `git status` there to print what changed, and `git` reads the consumer's own git configuration |

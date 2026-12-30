@@ -304,7 +304,7 @@
   "osps_br_04_01_status": "Met",
   "osps_br_04_01_justification": "https://github.com/monte3l/m3l-design/blob/main/CHANGELOG.md is written by release-please from Conventional Commits for every release, grouped as Added, Changed and Fixed, with a BREAKING CHANGE footer for anything removed or renamed.",
   "osps_br_05_01_status": "Met",
-  "osps_br_05_01_justification": "The only dependencies are two CI tools, the fuzz library and the linter, each in a package.json and a committed package-lock.json under tools/, installed with npm ci --ignore-scripts. The release payload has none.",
+  "osps_br_05_01_justification": "The only dependencies are CI tools. The fuzz library and the linter each have a package.json and a committed package-lock.json under tools/, installed with npm ci --ignore-scripts. The Betterleaks release archive is checked against a SHA-256 in secret-scan.yml before it is unpacked. The release payload has none.",
   "osps_br_06_01_status": "Met",
   "osps_br_06_01_justification": "Every release asset carries a Sigstore-backed attestation, and SHA256SUMS lists the hash of every payload file: https://github.com/monte3l/m3l-design/blob/main/README.md#verifying-a-release.",
   "osps_br_07_02_status": "Met",
@@ -370,9 +370,9 @@
   "osps_vm_06_02_status": "Met",
   "osps_vm_06_02_justification": "CodeQL default setup analyzes every push and PR, and the CodeQL check is required on main. By GitHub's default it fails on a new alert of error severity or critical or high security severity.",
   "external_dependencies_status": "Met",
-  "external_dependencies_justification": "The release payload, the resolver and the docs kit have no dependency. The external dependencies are two CI tools, the fuzz library (fast-check) and the linter (Biome), listed in https://github.com/monte3l/m3l-design/blob/main/tools/fuzz/package.json and https://github.com/monte3l/m3l-design/blob/main/tools/lint/package.json and pinned with integrity hashes in each package-lock.json.",
+  "external_dependencies_justification": "The release payload, the resolver and the docs kit have no dependency. The external dependencies are CI tools: the fuzz library (fast-check) and the linter (Biome), listed in https://github.com/monte3l/m3l-design/blob/main/tools/fuzz/package.json and https://github.com/monte3l/m3l-design/blob/main/tools/lint/package.json and pinned with integrity hashes in each package-lock.json, and the Betterleaks scanner, pinned by version and SHA-256 in https://github.com/monte3l/m3l-design/blob/main/.github/workflows/secret-scan.yml.",
   "updateable_reused_components_status": "Met",
-  "updateable_reused_components_justification": "The two CI tools are pinned by committed lockfiles and updated through Dependabot pull requests (weekly, after a one-day cooldown), and every GitHub Action is pinned to a commit SHA that Dependabot also updates: https://github.com/monte3l/m3l-design/blob/main/.github/dependabot.yml.",
+  "updateable_reused_components_justification": "The two npm CI tools are pinned by committed lockfiles and updated through Dependabot pull requests (weekly, after a one-day cooldown). The Betterleaks scanner is pinned by version and SHA-256 in .github/workflows/secret-scan.yml and updated by hand. Every GitHub Action is pinned to a commit SHA that Dependabot also updates: https://github.com/monte3l/m3l-design/blob/main/.github/dependabot.yml.",
   "osps_vm_05_01_status": "Met",
   "osps_vm_05_01_justification": "The release payload has no dependency. The two npm tools (tools/fuzz and tools/lint) are watched by Dependabot weekly (https://github.com/monte3l/m3l-design/blob/main/.github/dependabot.yml), and https://github.com/monte3l/m3l-design/blob/main/.github/workflows/dependency-review.yml fails a PR that adds a high-severity vulnerability. https://github.com/monte3l/m3l-design/blob/main/SECURITY.md#dependency-and-code-scanning-findings is the policy. [dependency_monitoring]"
 }
