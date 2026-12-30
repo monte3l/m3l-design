@@ -87,6 +87,7 @@ static analysis (SAST), meaning CodeQL. It describes what is enforced today.
 | Dependency Review (`dependency-review.yml`), required on `main` | Every pull request | Fails the PR if it adds or updates a dependency with a high or critical known vulnerability, or a license outside the allow-list in that file |
 | CodeQL default setup, `javascript-typescript` and `actions`. Its `CodeQL` check is required on `main` | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
 | Gitleaks and GitHub secret scanning with push protection | Every push and pull request, and weekly in full | Fails the PR, or blocks the push |
+| Secret scan (`secret-scan.yml`), run by Betterleaks. Not required on `main` yet | Every pull request and push to `main`, and weekly in full | Fails its check. It runs beside Gitleaks, which stays the required one |
 | ScanCode (`scancode.yml`) with `policies.yml` | Every push and pull request | Fails the check on a license in a file that the policy does not list. Not a required check, because the action is still beta |
 | Dependabot alerts, security updates and version updates (`dependabot.yml`) | Weekly, for GitHub Actions and the `tools/fuzz` and `tools/lint` npm directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
 | zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails the check. It runs only when a workflow changes, so it cannot be a required check |
@@ -103,8 +104,14 @@ static analysis (SAST), meaning CodeQL. It describes what is enforced today.
 
 Dependency Review, CodeQL and Gitleaks are required checks in the `main`
 ruleset, so a pull request that fails one cannot merge. A release is cut from
-`main`, so nothing that failed them reaches a release. ScanCode and the workflow
-linters are not required, and a reviewer treats a failure in either as blocking.
+`main`, so nothing that failed them reaches a release. Secret scan, ScanCode and
+the workflow linters are not required, and a reviewer treats a failure in any of
+them as blocking.
+
+`secret-scan.yml` downloads the Betterleaks release archive and checks it against
+a SHA-256 written in the workflow before it unpacks it. The job holds a read-only
+token and no secret. Dependabot does not read that pin, so it is moved by hand,
+version and digest together.
 
 ### Process
 
@@ -148,7 +155,7 @@ As of 2026-12-16, read from the workflows and from the GitHub API, which lists s
 ### Storing
 
 - A secret lives only in GitHub Actions secrets, at the narrowest scope that works. It never goes in a file, a repository variable or a log.
-- Secret scanning and push protection are on, and Gitleaks scans every push and pull request (`.gitleaks.toml`).
+- Secret scanning and push protection are on, and Gitleaks scans every push and pull request (`.gitleaks.toml`). Betterleaks runs beside it in `secret-scan.yml` (`.betterleaks.toml`) and needs no secret.
 
 > [!NOTE]
 > The janitor and release App secrets, and the unused Cloudflare ones, are secrets of the `env-janitor`, `release` and `docs-cloudflare` environments, each limited to `main`, so only a job running on `main` in that environment can read them. No organization secret of those names is shared with this repository. `GITLEAKS_LICENSE` is the one **organization** secret still shared with selected repositories: GitHub makes it available to every workflow in the repository, on any branch. For it the controls are the required review of every workflow change and the rule that it is named only in the workflow that needs it.

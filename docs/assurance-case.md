@@ -18,7 +18,7 @@ The asset is the integrity of what lands in other repositories: `design/source/`
 | A release of an unchanged payload, or a payload change that is not released | A `chore:` commit changes `source/`, or a `feat:` changes nothing in it | The `Payload commit types` lane fails both | `bin/check-payload-commits.mjs`, `test/check-payload-commits.test.mjs` |
 | A malicious change merges | A compromised or careless account | Two-person review with no bypass, signed commits, two-factor authentication for the organization, required checks | `main` ruleset, `GOVERNANCE.md` |
 | CI is turned against the repository | Template injection, a pinned action replaced, a leaked token | Every workflow starts from `permissions: {}`, read-only or `read-all` and widens per job. Every checkout sets `persist-credentials: false`, every action is pinned to a commit SHA, no workflow uses `pull_request_target` or `workflow_run`, and zizmor and actionlint run on every workflow change | `.github/workflows/`, `workflow-lint.yml` |
-| A secret leaks | A token committed or logged | Secret scanning with push protection, and Gitleaks on every push and pull request. The inventory is in `SECURITY.md` | `SECURITY.md#secrets-and-credentials` |
+| A secret leaks | A token committed or logged | Secret scanning with push protection, and Gitleaks and Betterleaks on every pull request and push to `main`. The inventory is in `SECURITY.md` | `SECURITY.md#secrets-and-credentials` |
 | A dependency of a CI tool is compromised | A malicious version of Biome or fast-check | An exact version and integrity hashes in a committed lockfile, installed with `npm ci --ignore-scripts`, and a one-day Dependabot cooldown. Both run only in the `Checks` lane, which holds a read-only token and no secret | `tools/lint/`, `tools/fuzz/`, `verify.yml`, `.github/dependabot.yml` |
 
 ## Trust boundaries
@@ -47,7 +47,7 @@ The boundaries are drawn in [`architecture.md`](architecture.md#trust-boundaries
 | CWE-78, OS command injection | The shell scripts | Variables are quoted, nothing is built into an `eval` or a command string, and `shellcheck` runs in CI. Workflow values reach `run:` only through `env:` |
 | CWE-94, code injection in CI | Template expansion in workflows | zizmor reports no unsuppressed finding on the repository's workflows. No workflow interpolates event data into a script |
 | CWE-200, exposure of sensitive information | Logs and error messages | No secret is written to a log, and the scripts print paths and versions only |
-| CWE-494, download of code without integrity check | Fetching a release, installing a CI tool | Attestation, `gh release verify` and `SHA256SUMS` for the release, and a lockfile with integrity hashes for each tool |
+| CWE-494, download of code without integrity check | Fetching a release, installing a CI tool | Attestation, `gh release verify` and `SHA256SUMS` for the release, a lockfile with integrity hashes for each npm tool, and a SHA-256 in `secret-scan.yml` that the Betterleaks archive must match before it is unpacked |
 | CWE-829, inclusion of functionality from an untrusted source | Third-party actions | Every action is pinned to a commit SHA, and Dependabot proposes bumps after a cooldown |
 
 ## Residual risks
