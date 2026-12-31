@@ -15,7 +15,8 @@
  *
  * It also writes the two personal avatars to `avatars/`, outside the payload:
  * the same contour peaks for `enri3l` and `giulmonte`, as SVG and as 1024 and
- * 500 px PNGs.
+ * 500 px PNGs. The GitHub App avatars go to `avatars/apps/` as SVG and 500 px
+ * PNG, and the Slack app icons to `avatars/slack/` as SVG and 1024 px PNG.
  *
  * The SVG, JSON and manifest files are plain text and are compared byte for
  * byte under `--check`. The PNG and ICO files are rendered by headless Chrome
@@ -42,6 +43,7 @@ import {
 } from "../source/lib/design-tokens.mjs";
 import {
   APP_EMBLEMS,
+  SLACK_EMBLEMS,
   appAvatarSvg,
   avatarSvg,
   cardSvg,
@@ -109,6 +111,9 @@ async function loadColours() {
 /** The organization's GitHub Apps, named as `monte3l-<name>`. */
 const APP_NAMES = Object.keys(APP_EMBLEMS);
 
+/** The organization's Slack apps, named the same way. */
+const SLACK_NAMES = Object.keys(SLACK_EMBLEMS);
+
 const fill = (value) => `fill="${value}"`;
 
 /** Every text file of the pack, as `[path relative to source/brand, content]`. */
@@ -168,7 +173,15 @@ function textFiles({ light, dark }) {
   for (const name of APP_NAMES) {
     files.set(
       `@avatars/apps/${name}.svg`,
-      SPDX + appAvatarSvg({ id: `m3l-app-${name}`, title: `monte3l-${name}`, name, ground: light.wine, peak: light.ground }),
+      SPDX + appAvatarSvg({ id: `m3l-app-${name}`, title: `monte3l-${name}`, emblem: APP_EMBLEMS[name], ground: light.wine, peak: light.ground }),
+    );
+  }
+
+  // The Slack apps share the GitHub Apps' frame. The square has no rounded corners, because Slack rounds them itself.
+  for (const name of SLACK_NAMES) {
+    files.set(
+      `@avatars/slack/${name}.svg`,
+      SPDX + appAvatarSvg({ id: `m3l-slack-${name}`, title: `monte3l-${name}`, emblem: SLACK_EMBLEMS[name], ground: light.wine, peak: light.ground }),
     );
   }
 
@@ -301,6 +314,8 @@ function rasterJobs(colours, texts, fontCss = "") {
     ["social/social-preview.png", { body: strip(texts.get("social/social-preview.svg")), width: 1280, height: 640, fontCss }],
     ["social/og-image.png", { body: strip(texts.get("social/og-image.svg")), width: 1200, height: 630, fontCss }],
     ...APP_NAMES.map((name) => [`@avatars/apps/${name}-500.png`, { body: strip(texts.get(`@avatars/apps/${name}.svg`)), width: 500, height: 500 }]),
+    // Slack accepts an icon from 512 to 2000 px square.
+    ...SLACK_NAMES.map((name) => [`@avatars/slack/${name}-1024.png`, { body: strip(texts.get(`@avatars/slack/${name}.svg`)), width: 1024, height: 1024 }]),
     ...["enri3l", "giulmonte"].flatMap((name) =>
       [1024, 500].map((size) => [`@avatars/${name}-${size}.png`, { body: strip(texts.get(`@avatars/${name}.svg`)), width: size, height: size }]),
     ),

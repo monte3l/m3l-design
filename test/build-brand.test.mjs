@@ -143,6 +143,39 @@ describe("brand pack", () => {
     });
   });
 
+  describe("Slack app icon", () => {
+    const text = readFileSync(path.join(root, "avatars/slack/alerts.svg"), "utf8");
+    const emblem = (svg) => svg.match(/<g transform="translate\(500 565\)[\s\S]*<\/g>\n<\/svg>/)?.[0];
+
+    it("is an accessible SVG with a license tag and a square PNG within Slack's 512 to 2000 px", () => {
+      assert.ok(text.includes(`SPDX-License-${"Identifier"}: LicenseRef-MONTE3L-Brand`));
+      assert.match(text, /<title id="[\w-]+">monte3l-alerts<\/title>/);
+      const png = readFileSync(path.join(root, "avatars/slack/alerts-1024.png"));
+      assert.equal(png.readUInt32BE(16), 1024);
+      assert.equal(png.readUInt32BE(20), 1024);
+    });
+
+    it("shares the GitHub Apps' ground and peak, and none of their emblems", () => {
+      const frame = (svg) => svg.match(/<rect [\s\S]*?(?=<g )/)?.[0];
+      assert.ok(emblem(text));
+      for (const name of ["release", "sync", "env-janitor", "audit", "planning"]) {
+        const app = readFileSync(path.join(root, "avatars/apps", `${name}.svg`), "utf8");
+        assert.equal(frame(text), frame(app), name);
+        assert.notEqual(emblem(text), emblem(app), name);
+      }
+    });
+
+    it("fills the square to its corners, because Slack rounds them itself", () => {
+      assert.match(text, /<rect width="1000" height="1000" fill="#[0-9a-f]{6}"\/>/);
+    });
+
+    it("sits on the background color the README gives for the Slack settings page", () => {
+      const ground = text.match(/<rect [^>]*fill="(#[0-9a-f]{6})"/)[1];
+      const readme = readFileSync(path.join(root, "avatars/README.md"), "utf8");
+      assert.ok(readme.includes(`| Background color | \`${ground}\``), ground);
+    });
+  });
+
   it("is up to date with the build", () => {
     execFileSync(process.execPath, [path.join(root, "bin/build-brand.mjs"), "--check"], { stdio: "pipe" });
   });

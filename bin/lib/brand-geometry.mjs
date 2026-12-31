@@ -133,18 +133,27 @@ export const APP_EMBLEMS = {
 };
 
 /**
- * A GitHub App avatar: one large peak in the `peak` colour on the `ground`, with
- * the App's emblem cut out of it in the ground colour. The solid ground tells the
- * Apps from the two personal avatars (contours, no emblem), and the emblem alone
- * tells each App from its siblings.
+ * The emblems of the organization's Slack apps, on the same 300-unit box. Alerts
+ * is an exclamation mark, so the peak around it reads as a warning sign. Its bar
+ * is heavier than the App strokes because Slack shows an icon as small as 36 px.
  */
-export function appAvatarSvg({ id, title, name, ground, peak }) {
+export const SLACK_EMBLEMS = {
+  alerts: (c) => `${stroked(c, 60, "M0 -130V-8")}<circle cx="0" cy="92" r="35" fill="${c}"/>`,
+};
+
+/**
+ * The avatar of a GitHub App or a Slack app: one large peak in the `peak` colour
+ * on the `ground`, with the app's `emblem` cut out of it in the ground colour. The
+ * solid ground tells the apps from the two personal avatars (contours, no emblem),
+ * and the emblem alone tells each app from its siblings.
+ */
+export function appAvatarSvg({ id, title, emblem, ground, peak }) {
   const scale = 1.3;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="${id}-t">
 <title id="${id}-t">${title}</title>
 <rect width="1000" height="1000" fill="${ground}"/>
 <path fill="${peak}" transform="translate(${round(500 - 500 * scale)} ${round(455 - 495 * scale)}) scale(${scale})" d="${peakPath(500)}"/>
-<g transform="translate(500 565) scale(1.2)">${APP_EMBLEMS[name](ground)}</g>
+<g transform="translate(500 565) scale(1.2)">${emblem(ground)}</g>
 </svg>
 `;
 }
