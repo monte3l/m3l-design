@@ -85,7 +85,7 @@ static analysis (SAST), meaning CodeQL. It describes what is enforced today.
 | Check | When | On a finding |
 | --- | --- | --- |
 | Dependency Review (`dependency-review.yml`), required on `main` | Every pull request | Fails the PR if it adds or updates a dependency with a high or critical known vulnerability, or a license outside the allow-list in that file |
-| CodeQL default setup, `javascript-typescript` and `actions`. Its `CodeQL` check is required on `main` | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
+| CodeQL default setup, `javascript-typescript` and `actions`. The `main` ruleset's code-scanning rule requires its results | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
 | GitHub secret scanning with push protection | Every push | Push protection blocks a push that holds a secret it recognizes. Secret scanning opens an alert on one already in the repository |
 | Secret scan (`secret-scan.yml`), run by Betterleaks. Its `Secret scan` check is required on `main` | Every pull request and push to `main`, and weekly over the full history, with merge commits and commit messages | Fails the PR. After a push to `main` or in the weekly run, fails that run |
 | ScanCode (`scancode.yml`) with `policies.yml` | Every push and pull request | Fails the check on a license in a file that the policy does not list. Not a required check, because the action is still beta |
