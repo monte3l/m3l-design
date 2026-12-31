@@ -134,7 +134,7 @@ but checking them does not, so no test depends on it.
 | Commit messages | Conventional Commits, signed off and signed | The `Commit lint` and `DCO sign-off` jobs, and the `main` ruleset |
 | Markdown | The m3l-design rules: bold, never italics or underlines, an alert matched to severity and never more than two in a row, tables for tabular data | Review, and the docs kit's `--check` |
 
-A change that breaks a row with an enforcing check fails a required check. Biome runs as a linter only: its formatter is off, so layout follows `.editorconfig` and is checked in review.
+A change that breaks a rule the `Checks` lane, `Commit lint` or `DCO sign-off` enforces fails a required check. `workflow-lint.yml` and `reuse.yml` fail their own checks, which the `main` ruleset does not require. Biome runs as a linter only: its formatter is off, so layout follows `.editorconfig` and is checked in review.
 
 ## Decision records
 

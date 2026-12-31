@@ -65,7 +65,7 @@ Nothing is sent anywhere except to GitHub. From a consumer the script reads its 
 
 | Party | Trust | Why |
 | --- | --- | --- |
-| Maintainers (two owners) | Trusted, and reviewed | Every change needs an approval from the other owner and passes the required checks. The bypass list is empty |
+| Maintainers (two owners) | Trusted, and reviewed | Every change an owner writes needs an approval from the other owner and passes the required checks. The bypass list is empty |
 | Contributors without access | Untrusted | They can open an issue and nothing else |
 | GitHub (repository, releases, Actions) | Trusted infrastructure | The project cannot defend against its compromise. Releases are immutable and attested to narrow what it could change after the fact |
 | Third-party actions and tools | Trusted only when pinned | Every action is pinned to a commit SHA, the npm tools install from lockfiles with integrity hashes, and the Betterleaks archive is checked against a SHA-256 in `secret-scan.yml` |
