@@ -86,8 +86,8 @@ static analysis (SAST), meaning CodeQL. It describes what is enforced today.
 | --- | --- | --- |
 | Dependency Review (`dependency-review.yml`), required on `main` | Every pull request | Fails the PR if it adds or updates a dependency with a high or critical known vulnerability, or a license outside the allow-list in that file |
 | CodeQL default setup, `javascript-typescript` and `actions`. Its `CodeQL` check is required on `main` | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
-| Gitleaks and GitHub secret scanning with push protection | Every push and pull request, and weekly in full | Fails the PR, or blocks the push |
-| Secret scan (`secret-scan.yml`), run by Betterleaks. Not required on `main` yet | Every pull request and push to `main`, and weekly in full | Fails its check. It runs beside Gitleaks, which stays the required one |
+| GitHub secret scanning with push protection | Every push | Push protection blocks a push that holds a secret it recognizes. Secret scanning opens an alert on one already in the repository |
+| Secret scan (`secret-scan.yml`), run by Betterleaks. Its `Secret scan` check is required on `main` | Every pull request and push to `main`, and weekly over the full history, with merge commits and commit messages | Fails the PR. After a push to `main` or in the weekly run, fails that run |
 | ScanCode (`scancode.yml`) with `policies.yml` | Every push and pull request | Fails the check on a license in a file that the policy does not list. Not a required check, because the action is still beta |
 | Dependabot alerts, security updates and version updates (`dependabot.yml`) | Weekly, for GitHub Actions and the `tools/fuzz` and `tools/lint` npm directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
 | zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails the check. It runs only when a workflow changes, so it cannot be a required check |
@@ -102,11 +102,11 @@ static analysis (SAST), meaning CodeQL. It describes what is enforced today.
 | A license outside the allow-list | A PR that adds one does not merge. Either the dependency is removed, or the license is added to the allow-list in the same PR with the reason in its description |
 | A SAST (CodeQL) alert | A new alert of error severity or critical or high security severity blocks the PR. One in merged code at medium or higher is fixed within 60 days of triage. A dismissed alert records its reason in GitHub |
 
-Dependency Review, CodeQL and Gitleaks are required checks in the `main`
-ruleset, so a pull request that fails one cannot merge. A release is cut from
-`main`, so nothing that failed them reaches a release. Secret scan, ScanCode and
-the workflow linters are not required, and a reviewer treats a failure in any of
-them as blocking.
+Dependency Review and Secret scan are required checks in the `main` ruleset, and
+its code-scanning rule requires CodeQL, so a pull request that fails one cannot
+merge. A release is cut from `main`, so nothing that failed them reaches a
+release. ScanCode and the workflow linters are not required, and a reviewer
+treats a failure in any of them as blocking.
 
 `secret-scan.yml` downloads the Betterleaks release archive and checks it against
 a SHA-256 written in the workflow before it unpacks it. The job holds a read-only
@@ -142,7 +142,7 @@ This is the policy for the secrets this repository uses: how they are stored, wh
 
 ### Inventory
 
-As of 2026-12-16, read from the workflows and from the GitHub API, which lists secret names and never values. The rows for `DEPENDABOT_APP_*` and `SLACK_ALERTS_WEBHOOK_URL` were added on 2026-12-30, from the workflows and `blueprint/` in `monte3l/.github`:
+As of 2026-12-16, read from the workflows and from the GitHub API, which lists secret names and never values. The rows for `DEPENDABOT_APP_*` and `SLACK_ALERTS_WEBHOOK_URL` were added on 2026-12-30, from the workflows and `blueprint/` in `monte3l/.github`. The `GITLEAKS_LICENSE` row was checked again on 2026-12-31:
 
 | Secret | What it is | Stored at | Used by | Scope and expiry |
 | --- | --- | --- | --- | --- |
@@ -151,16 +151,16 @@ As of 2026-12-16, read from the workflows and from the GitHub API, which lists s
 | `DEPENDABOT_APP_CLIENT_ID`, `DEPENDABOT_APP_PRIVATE_KEY` | Client ID and private key of the organization's Dependabot auto-merge GitHub App | Organization Dependabot secrets, with access for all repositories. GitHub gives a Dependabot secret only to a run that Dependabot starts | `dependabot-automerge.yml`, which passes them by name to the shared `dependabot-merge.yml` in `monte3l/.github`, to approve a patch or minor Dependabot update and turn on auto-merge | The token it mints is limited to this repository: `contents: write`, `pull-requests: write`, `workflows: write`. The private key has no expiry date in GitHub and is rotated by hand every year |
 | `SLACK_ALERTS_WEBHOOK_URL` | An incoming webhook of a Slack channel | Secret of the `slack-alerts` environment, which deploys from `main` only | `failure-notice.yml`, to post one line when a workflow run on `main` fails or times out | It posts to that channel and reads nothing |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | A Cloudflare API token and the account id | Secrets of the `docs-cloudflare` environment, limited to `main` | Nothing. No workflow reads them since this repository stopped publishing a docs site (tracker: M3L-298). They are deleted with the environment | The token is limited to Workers Scripts and Routes on the `monte3l.com` zone, and is issued with a TTL of one year at most |
-| `GITLEAKS_LICENSE` | The license key the Gitleaks action needs for an organization-owned repository | Organization secret, visible to selected repositories | `gitleaks.yml` | It licenses a scanner and authenticates to nothing else. Annual renewal |
+| `GITLEAKS_LICENSE` | The license key of a scanner this repository no longer runs | Organization secret, visible to selected repositories, this one included | Nothing. No workflow here reads it since Betterleaks became the only scanner (tracker: M3L-285) | It licenses a scanner and authenticates to nothing else. It is not renewed, and exists until the organization deletes it |
 | `GITHUB_TOKEN` | GitHub's automatic per-run token | Created for each run | Every workflow except `failure-notice.yml`, whose token has no permission | Every workflow sets `permissions:` at the top, a job that needs more sets its own, and the repository default is read-only. In `release.yml` the `package` job holds `contents: write` to attach assets to the draft, and the finalize job holds `id-token: write` and `attestations: write` to attest them, and `contents: write` to attach the attestation bundle. Publishing uses the release App's token instead. In `release-queue.yml` the one job holds `actions: write` to cancel older `Release` runs that still wait for an approval at `Prepare`. In `labeler.yml` the one job holds `pull-requests: write` to add labels, and in `scorecard.yml` the one job holds `security-events: write` to upload its results and `id-token: write` to publish them |
 
 ### Storing
 
 - A secret lives only in GitHub's Actions or Dependabot secrets, at the narrowest scope that works. It never goes in a file, a repository variable or a log.
-- Secret scanning and push protection are on, and Gitleaks scans every push and pull request (`.gitleaks.toml`). Betterleaks runs beside it in `secret-scan.yml` (`.betterleaks.toml`) and needs no secret.
+- Secret scanning and push protection are on, and Betterleaks scans every pull request and push to `main` in `secret-scan.yml` (`.betterleaks.toml`). It needs no secret.
 
 > [!NOTE]
-> The janitor and release App secrets, the Slack webhook and the unused Cloudflare secrets are secrets of the `env-janitor`, `release`, `slack-alerts` and `docs-cloudflare` environments, each limited to `main`, so only a job running on `main` in that environment can read them. No organization secret of those names is shared with this repository. The Dependabot App keys are **organization Dependabot secrets**, because a run that Dependabot starts reads no Actions or environment secret. No other run can read them. `GITLEAKS_LICENSE` is the one **organization** Actions secret still shared with selected repositories: GitHub makes it available to every workflow in the repository, on any branch. For it the controls are the rule that it is named only in the workflow that needs it, and review: the `main` ruleset requires one approval from someone with write access other than the author, so one owner cannot merge a workflow change alone. The exception is a patch or minor Dependabot update, which can move the commit an action is pinned to: the auto-merge App approves it, and it merges once the required checks pass.
+> The janitor and release App secrets, the Slack webhook and the unused Cloudflare secrets are secrets of the `env-janitor`, `release`, `slack-alerts` and `docs-cloudflare` environments, each limited to `main`, so only a job running on `main` in that environment can read them. No organization secret of those names is shared with this repository. The Dependabot App keys are **organization Dependabot secrets**, because a run that Dependabot starts reads no Actions or environment secret. No other run can read them. `GITLEAKS_LICENSE` is the one **organization** Actions secret still shared with selected repositories: GitHub makes it available to every workflow in the repository, on any branch. No workflow here names it any more, and until it is deleted the control against a change that would is review: the `main` ruleset requires one approval from someone with write access other than the author, so one owner cannot merge a workflow change alone. The exception is a patch or minor Dependabot update, which can move the commit an action is pinned to: the auto-merge App approves it, and it merges once the required checks pass.
 
 ### Accessing
 
@@ -172,7 +172,7 @@ As of 2026-12-16, read from the workflows and from the GitHub API, which lists s
 1. **At once** when a secret is exposed or suspected to be, or when someone with access to it leaves or loses a device that held a key.
 2. **A credential that can expire is issued with an expiry of at most one year.** That is the Cloudflare token, until it is deleted with its environment.
 3. **A credential that cannot expire is replaced at least once a year.** That is the three GitHub App private keys. For the janitor and release Apps, generate a new key in the App's settings, store it with [`bin/env-secrets.sh`](https://github.com/monte3l/.github/blob/main/bin/env-secrets.sh)` set JANITOR_APP_PRIVATE_KEY` or `set RELEASE_APP_PRIVATE_KEY`, which writes it to the `env-janitor` or `release` environment of every repository that has one, delete the old key, then run the workflow that uses it to prove the new one works. Those two keys and the Cloudflare token were last rotated on 2026-12-01, and the two keys are next due on 2027-12-01. The Dependabot App's key is replaced the same way, except that an owner stores it in the organization's Dependabot secrets, which that script does not write. No workflow reads the Cloudflare token any more, so it is deleted rather than rotated.
-4. **`GITLEAKS_LICENSE`** is replaced when the license renews, or on exposure.
+4. **`GITLEAKS_LICENSE`** is deleted rather than replaced, because no workflow here reads it any more.
 5. A rotation is recorded in the PR or issue that makes it, never with the value.
 
 To compare this inventory with what is set, list names and dates with `gh api orgs/monte3l/actions/secrets`, `gh api orgs/monte3l/dependabot/secrets`, `gh api repos/monte3l/m3l-design/actions/organization-secrets` and `gh api repos/monte3l/m3l-design/environments/ENVIRONMENT/secrets` for `release`, `env-janitor`, `slack-alerts` and `docs-cloudflare`. `bin/env-secrets.sh check` in `monte3l/.github` does the same for the environment secrets of every repository and flags a copy a rotation missed.

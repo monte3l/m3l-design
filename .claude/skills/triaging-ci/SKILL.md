@@ -104,7 +104,7 @@ The other workflows are separate checks, not part of `verify`:
 - `Workflow lint` (actionlint, zizmor; runs only when `.github/workflows/**`
   changes) → run actionlint with the `docker run` line in
   `.github/workflows/workflow-lint.yml`, which holds the pinned version
-- `Dependency Review`, `Gitleaks`, `Scorecard` and `CodeQL` have no local
+- `Dependency Review`, `Secret scan`, `Scorecard` and `CodeQL` have no local
   command; read the action's own log and the alert it links
 
 If the failing step is not in the table, the workflow changed since this was
