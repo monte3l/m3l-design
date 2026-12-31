@@ -51,6 +51,8 @@ path = [
   "avatars/*.png",
   "avatars/apps/*.svg",
   "avatars/apps/*.png",
+  "avatars/slack/*.svg",
+  "avatars/slack/*.png",
   "bin/lib/brand-glyphs.mjs",
 ]
 precedence = "override"
