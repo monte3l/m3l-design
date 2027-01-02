@@ -145,7 +145,7 @@ says so in its description.
 
 ## Code review
 
-Every pull request needs one approval from someone other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. For a change by one owner, that is the other owner. A Dependabot minor or patch update is approved by the dependency-update App, and a major update waits for an owner. What a reviewer checks:
+Every pull request needs one approval from someone other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. For a change by one owner, that is the other owner. A Dependabot minor or patch update is approved by the dependency-update App. A major update waits for an owner, and so does any update to a [sensitive tool or folder](https://github.com/monte3l/.github/blob/main/blueprint/README.md#dependabot-auto-merge). What a reviewer checks:
 
 - **Correctness.** The change does what it says, with tests.
 - **Fail-closed behavior.** A check that fails is reported, never swallowed.
